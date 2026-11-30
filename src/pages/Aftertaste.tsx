@@ -59,6 +59,14 @@ const ASK_NOTES: Note[] = [
 ]
 
 
+const REPLY_NOTES: Note[] = [
+    { side: "left", phone: 0, top: 30, dot: [8, 30], title: "Follow the crumbs", text: "Clues are pinned like notes on a board: ingredients, taste, where and when." },
+    { side: "left", phone: 0, top: 78, dot: [8, 80], title: "Replies under the clues", text: "Helpers read the clues and answer in the same place." },
+    { side: "right", phone: 1, top: 46, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
+    { side: "right", phone: 1, top: 64, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
+    { side: "right", phone: 1, top: 82, dot: [84, 71], title: "Mark as found", text: "Once the dish is found, the post says so and the search is closed." },
+]
+
 export default function Aftertaste() {
     const deck = useRowScroll<HTMLDivElement>()
     return (
@@ -129,6 +137,16 @@ export default function Aftertaste() {
 
                 <Caption id="prototype" label="05 - Prototype" body="A clickable Figma prototype of the main flow: from a fuzzy memory to a found dish, kept with its story." />
 
+                <div className="feature feature--flip">
+                    <div className="feature__shots"><img src={phone(2)} alt="Home feed screen" width={560} height={1149} loading="lazy" /></div>
+                    <div className="feature__text">
+                        <p className="t-meta">Every dish has a story</p>
+                        <h3 className="t-section">Recipes that come with a memory</h3>
+                        <p className="t-body">On the home feed, every dish is posted with the memory behind it. Grandma's scallion pancakes come with the smell of her kitchen in the morning. Cards marked Recipe &amp; Story share both the recipe and the story; cards marked Help me remember are still waiting for someone who knows.</p>
+                    </div>
+                </div>
+
+
                 <div className="at-sub">
                     <p className="t-meta">The main flow</p>
                     <h3 className="t-section">Finding a lost dish, with Sophia</h3>
@@ -158,6 +176,13 @@ export default function Aftertaste() {
                     <p className="t-body">The hardest step is turning a feeling into something searchable. The request screen breaks a memory into parts anyone can respond to.</p>
                 </div>
                 <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+
+                <div className="at-sub">
+                    <p className="t-meta">A closer look</p>
+                    <h3 className="t-section">From clues to an answer</h3>
+                    <p className="t-body">Once a request is live, the post becomes a small board: the clues on top, the community underneath, and a clear moment when the dish is found.</p>
+                </div>
+                <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
                 <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
