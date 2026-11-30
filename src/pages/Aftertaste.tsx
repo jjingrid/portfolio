@@ -40,38 +40,19 @@ const MARKET: [string, string, string, string][] = [
     ["Social apps", "Food content on Rednote, Instagram, Threads", "Fragmented conversations, no memory matching", "Low-commitment, memory-based connection at your own pace"],
 ]
 
-type Feature = { title: string; body: string; solves: string; shots: number[] }
-const FEATURES: Feature[] = [
-    {
-        title: "Story of the day",
-        body: "The app opens on one person's food memory, shown as a Polaroid: a street snack from Shanghai, the vendor, the story. It sets the tone before you search for anything, and reminds you that someone else misses a taste too.",
-        solves: "Shared experience over content",
-        shots: [1],
-    },
-    {
-        title: "Search by memory",
-        body: "The search bar asks what you remember, not what it's called. Below it, other people's open requests (\"What was this dessert called?\") let you help someone else while you look.",
-        solves: "Can't remember the name",
-        shots: [2],
-    },
-    {
-        title: "Ask with clues",
-        body: "A request is built from clues: how it tasted (sweet, sticky, crispy), where you had it and roughly when. Clue chips make vague memories structured enough for someone to recognise.",
-        solves: "Can't remember the name",
-        shots: [3, 4],
-    },
-    {
-        title: "Follow the crumbs, then the replies",
-        body: "Your clues are pinned like notes on a board. People reply with what the dish might be, their family recipe and their own story, and you mark the answer as found.",
-        solves: "Recipes that don't taste like home",
-        shots: [5, 6],
-    },
-    {
-        title: "Build your own memory space",
-        body: "Everything you rediscover goes into a scrapbook of your own: photos, ratings, the recipe and a note about who you made it for. It's the part of the app that grows with you.",
-        solves: "Recipes and stories scattered",
-        shots: [7, 8],
-    },
+const FLOW: [number, string, string][] = [
+    [2, "Search by memory", "Start from what you remember, not a dish name."],
+    [3, "Ask with clues", "Add the taste, the place and roughly when. Clue chips do the structuring."],
+    [4, "Request goes live", "Your clues are pinned like notes, for others to follow the crumbs."],
+    [6, "Replies that reconnect", "People who know the taste reply with recipes and stories. Mark it found."],
+]
+
+// numbered spots on the "Ask with clues" screen: [side, top % of the phone, x % of the phone, title, text]
+const NOTES: ["left" | "right", number, number, string, string][] = [
+    ["right", 23, 91, "A photo, if you have one", "Even a half-remembered picture gives people something to recognise."],
+    ["left", 47, 9, "Your own words", "The story comes first: who bought it for you, where, and why it matters."],
+    ["right", 65, 91, "Clue chips", "Sweet, sticky, crispy. Taste and texture become tags someone can match."],
+    ["left", 79, 9, "Where you had it", "Location tags (China, Changsha, Hunan) find people from the same place."],
 ]
 
 export default function Aftertaste() {
@@ -138,21 +119,57 @@ export default function Aftertaste() {
                     </table>
                 </div>
 
-                <Caption id="features" label="06 - Key features" body="Five screens carry the whole idea, from opening the app to keeping what you found." />
-                <div className="features">
-                    {FEATURES.map((f, i) => (
-                        <div className={"feature" + (i % 2 ? " feature--flip" : "")} key={f.title}>
-                            <div className="feature__shots">
-                                {f.shots.map((n) => <img key={n} src={phone(n)} alt={f.title + " screen"} width={560} height={1149} loading="lazy" />)}
-                            </div>
-                            <div className="feature__text">
-                                <p className="t-meta">Feature {String(i + 1).padStart(2, "0")}</p>
-                                <h3 className="t-section">{f.title}</h3>
-                                <p className="t-body">{f.body}</p>
-                                <p className="feature__solves"><span className="t-meta">Solves</span>{f.solves}</p>
-                            </div>
+                <Caption id="features" label="06 - Key features" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
+                <div className="feature">
+                    <div className="feature__shots"><img src={phone(1)} alt="Story of the day screen" width={560} height={1149} loading="lazy" /></div>
+                    <div className="feature__text">
+                        <p className="t-meta">It opens on a story</p>
+                        <h3 className="t-section">Story of the day</h3>
+                        <p className="t-body">The app opens on one person's food memory, shown as a Polaroid: a street snack from Shanghai, the vendor, the story. It sets the tone before you search for anything, and reminds you that someone else misses a taste too.</p>
+                    </div>
+                </div>
+
+                <div className="at-sub">
+                    <p className="t-meta">The main flow</p>
+                    <h3 className="t-section">Finding a lost dish, step by step</h3>
+                </div>
+                <div className="flow">
+                    {FLOW.map(([n, title, text], i) => (
+                        <div className="flow__step" key={title}>
+                            <span className="flow__num">{i + 1}</span>
+                            <p className="flow__title">{title}</p>
+                            <p className="flow__text">{text}</p>
+                            <img src={phone(n)} alt={title + " screen"} width={560} height={1149} loading="lazy" />
                         </div>
                     ))}
+                    <div className="flow__step flow__step--end">
+                        <span className="flow__num">5</span>
+                        <p className="flow__title">Keep it in your memory space</p>
+                        <p className="flow__text">The dish, the recipe and who you made it for, kept together in a scrapbook of your own.</p>
+                        <img src={phone(7)} alt="Memory space screen" width={560} height={1149} loading="lazy" />
+                    </div>
+                </div>
+
+                <div className="at-sub">
+                    <p className="t-meta">A closer look</p>
+                    <h3 className="t-section">Asking with clues</h3>
+                    <p className="t-body">The hardest step is turning a feeling into something searchable. The request screen breaks a memory into parts anyone can respond to.</p>
+                </div>
+                <div className="anno">
+                    {(["left", "right"] as const).map((side) => (
+                        <div className={"anno__side anno__side--" + side} key={side}>
+                            {NOTES.map(([s, top, , title, text], i) => s === side && (
+                                <div className="anno__note" style={{ top: top + "%", order: i + 2 }} key={title}>
+                                    <p className="anno__title"><span className="anno__badge">{i + 1}</span>{title}</p>
+                                    <p className="anno__text">{text}</p>
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                    <div className="anno__phone">
+                        <img src={phone(3)} alt="Ask with clues screen" width={560} height={1149} loading="lazy" />
+                        {NOTES.map(([, top, x], i) => <span className="anno__badge anno__dot" style={{ top: top + "%", left: x + "%" }} key={i}>{i + 1}</span>)}
+                    </div>
                 </div>
 
                 <Caption id="identity" label="07 - Visual identity" body="We kept it warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine." />
