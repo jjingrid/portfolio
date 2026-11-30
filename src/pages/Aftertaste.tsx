@@ -12,7 +12,7 @@ const TOC = [
     { id: "challenge", label: "The challenge" },
     { id: "problem", label: "The problem" },
     { id: "users", label: "Who it's for" },
-    { id: "pain-points", label: "Pain points" },
+    { id: "pain-points", label: "What we designed for" },
     { id: "market", label: "What's out there" },
     { id: "features", label: "Key features" },
     { id: "identity", label: "Visual identity" },
@@ -95,14 +95,14 @@ export default function Aftertaste() {
                 <Caption id="users" label="03 - Who it's for" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
                 <JourneyBoard />
 
-                <Caption id="pain-points" label="04 - Pain points → solutions" body="Each pain point from the research became one part of the app." />
+                <Caption id="pain-points" label="04 - What we designed for" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
                 <div className="pairs">
                     {PAIRS.map(([pain, title, body], i) => (
                         <div key={title}>
                             <p className="t-meta pairs__num">{String(i + 1).padStart(2, "0")}</p>
                             <div className="pairs__pain"><p className="t-meta">Pain point</p><p className="t-title">“{pain}”</p></div>
                             <span className="pairs__arrow" aria-hidden="true">→</span>
-                            <div className="pairs__sol"><p className="t-meta at-accent">Solution</p><p className="t-title">{title}</p><p className="t-muted">{body}</p></div>
+                            <div className="pairs__sol"><p className="t-meta at-accent">So we designed</p><p className="t-title">{title}</p><p className="t-muted">{body}</p></div>
                         </div>
                     ))}
                 </div>
