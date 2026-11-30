@@ -34,8 +34,8 @@ export default function About() {
                         <p className="t-meta">About</p>
                         <h1 className="t-display">Hi, I’m Ingrid</h1>
                         <div className="about__body t-body">
-                            <p>I’m a Master of Information student in UX Design at the University of Toronto. Before that I studied Communication (CCIT) and Geography at UTM, and worked in content and marketing.</p>
-                            <p style={{ marginTop: 0 }}>Geography taught me to read maps and data. Marketing taught me what makes people stop, and what makes them leave. Now I put the two together in UX.</p>
+                            <p>I’m a Master of Information student in UX Design at the University of Toronto. At UTM I double-majored in CCIT, where I learned web design and HCI, and Geography.</p>
+                            <p style={{ marginTop: 0 }}>Geography is where my research comes from: I built GIS maps to analyse population data, transportation and how people move through a city. Before UX I worked in marketing, which taught me what makes people stop, and what makes them leave.</p>
                             <p style={{ marginTop: 0 }}>I’m looking for a UX co-op for Summer &amp; Fall 2027.</p>
                         </div>
                         <div className="about__links t-nav">
