@@ -83,11 +83,14 @@ export function SiteBar({ back }: { back?: string }) {
     )
 }
 
-export function SiteFooter() {
+export function SiteFooter({ toTop = false }: { toTop?: boolean }) {
     return (
         <footer className="site-footer">
             <p>© 2026 Yuezhou Ingrid Jiang</p>
-            <p>Toronto, Canada</p>
+            <div className="site-footer__end">
+                <p>Toronto, Canada</p>
+                {toTop && <BackToTop />}
+            </div>
         </footer>
     )
 }
@@ -241,7 +244,7 @@ export function CaseLayout(props: { letter: string; toc: TocItem[]; decor?: Reac
                     </div>
                 </div>
             </main>
-            <SiteFooter />
+            <SiteFooter toTop />
         </>
     )
 }
