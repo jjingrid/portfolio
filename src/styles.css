@@ -387,8 +387,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* JourneyBoard: personas + journey maps on one board */
 .jb { display: flex; flex-direction: column; gap: 20px; padding: 0; }
 .jb__personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.jb__chip { align-self: flex-start; display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--c, #e8962e); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; }
-.jb__chip--plain { background: #2e1f1e; }
+.jb__chip { align-self: flex-start; display: inline-block; padding: 0 0 6px; border-bottom: 1.5px solid currentColor; color: var(--c, #e8962e); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+.jb__chip--plain { color: #2e1f1e; }
 .jb-card { display: flex; flex-direction: column; gap: 18px; }
 .jb-card__body { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; }
 .jb-card__who { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
