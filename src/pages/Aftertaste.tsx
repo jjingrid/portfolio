@@ -1,5 +1,4 @@
-import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
-import { BrandMark } from "../components/Marks"
+import { AllWorkLink, CaseLayout, Caption, Info, useRowScroll } from "../components/Site"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
 import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
@@ -75,25 +74,23 @@ export default function Aftertaste() {
         <CaseLayout
             letter="A"
             toc={TOC}
-            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 356" color="#2E1F1E" opacity={0.05} rotate={-8} shiftX={24} shiftY={22} scale={71} /></div>}
         >
-            <CaseHead
-                label="UX Design · Designathon · 2nd place"
-                title="Aftertaste"
-                intro={"Some dishes you can't look up. You remember the taste, the street, the person who made it, just not the name. Aftertaste is a community app for finding those dishes again, and keeping the story that comes with them.\n\nWe built it in one day at Rekindle, the UW/UX × UW Blueprint designathon, as a team of four. I worked on the research and the UI."}
-                info={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle 2026 · 2nd place"], ["Tools", "Figma", true]]}
-            />
-
-            <div className="at-intro">
-                <div className="at-intro__text">
-                    <span className="at-intro__logo" role="img" aria-label="Aftertaste, looking for home" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }} />
-                    <p className="t-body">A community app for the dishes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
-                    <p className="t-meta">Mobile app · Rekindle Designathon 2026 · 2nd place</p>
+            <section className="case-head" id="overview">
+                <div className="at-intro">
+                    <div className="at-intro__text">
+                        <p className="t-meta">UX Design · Designathon · 2nd place</p>
+                        <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
+                        <div className="t-body">
+                            <p>A community app for the dishes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
+                            <p>We built it in one day at Rekindle, the UW/UX × UW Blueprint designathon, as a team of four. I worked on the research and the UI.</p>
+                        </div>
+                    </div>
+                    <div className="at-hero">
+                        <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
+                    </div>
                 </div>
-                <div className="at-hero">
-                    <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
-                </div>
-            </div>
+                <Info items={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle 2026 · 2nd place"], ["Tools", "Figma", true]]} />
+            </section>
 
             <div className="case-stack">
                 <Caption id="challenge" label="01 - Challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
