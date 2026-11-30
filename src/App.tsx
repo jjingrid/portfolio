@@ -8,7 +8,7 @@ import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
 
-const NAME = "Yuezhou Ingrid Jiang"
+const NAME = "Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
     "/": { page: Home, title: NAME },
     "/work": { page: Work, title: "Work" },
