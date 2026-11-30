@@ -92,7 +92,7 @@ export default function TwinPaths() {
                 </div>
                 <Fig file="lIT0sgV5aS2EFSglJ4hsqnqdI.jpg" alt="Rulebook setup spread with the HP/Qi dial" max={640} />
 
-                <Caption id="outcome" label="06 - Outcome" body="A finished, printed game. Sessions went from 85 minutes to under an hour, and by the last round people could play a whole game without us. The biggest lesson: complexity wasn’t the problem, guesswork was. Next time I’d test a one-page quick-start guide much earlier." />
+                <Caption id="outcome" label="06 - Outcome" body="A finished, printed game. Sessions went from 85 minutes to 50, and by the last round people could play a whole game without us. The biggest lesson: complexity wasn’t the problem, guesswork was. Next time I’d test a one-page quick-start guide much earlier." />
             </div>
 
             <AllWorkLink />

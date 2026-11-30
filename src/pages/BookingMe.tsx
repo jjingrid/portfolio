@@ -15,7 +15,7 @@ const TOC = [
 const STATS: [string, string][] = [
     ["12", "people answered our screener"],
     ["8", "were recruited for interviews (I ran and coded 2)"],
-    ["8 → 6", "insights, turned into 6 product implications"],
+    ["8", "insights, which we synthesized into 6 design implications"],
 ]
 
 const HEARD: [string, string][] = [
@@ -71,7 +71,7 @@ export default function BookingMe() {
             </section>
 
             <section className="bm-section" id="testing">
-                <Caption label="05 - Testing" heading="15 screens, 8 rounds of testing." body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. We tested it one-on-one, one person per round, and changed it between rounds until 90% of tasks were completed." />
+                <Caption label="05 - Testing" heading="15 screens, 8 rounds of testing." body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. We tested it one-on-one with 8 people, one per round, and changed it between rounds until 90% of tasks were completed." />
             </section>
 
             <section className="bm-section" id="next">
