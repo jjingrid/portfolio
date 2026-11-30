@@ -129,6 +129,15 @@ export default function Aftertaste() {
                     </div>
                 </div>
 
+                <div className="feature feature--flip">
+                    <div className="feature__shots"><img src={phone(2)} alt="Home feed screen" width={560} height={1149} loading="lazy" /></div>
+                    <div className="feature__text">
+                        <p className="t-meta">Every dish has a story</p>
+                        <h3 className="t-section">Recipes that come with a memory</h3>
+                        <p className="t-body">On the home feed, every dish is posted with the memory behind it. Grandma's scallion pancakes come with the smell of her kitchen in the morning. Cards marked Recipe &amp; Story share both the recipe and the story; cards marked Help me remember are still waiting for someone who knows.</p>
+                    </div>
+                </div>
+
                 <div className="at-sub">
                     <p className="t-meta">The main flow</p>
                     <h3 className="t-section">Finding a lost dish, step by step</h3>
