@@ -68,7 +68,7 @@ export default function Home() {
                                 <div className="tags"><span className="tag">Product design</span><span className="tag">UI design</span><span className="tag">UX research</span><span className="tag">Brand identity</span></div>
                                 <a className="work-row__more" href="/work/aftertaste"><span>More details</span></a>
                             </div>
-                            <div className="work-row__cover" role="img" aria-label="Aftertaste app screens" style={{ backgroundImage: "url(/assets/aftertaste/cover-grey.jpg)" }} />
+                            <div className="work-row__cover" role="img" aria-label="Aftertaste app screens" style={{ backgroundImage: "url(/assets/aftertaste/cover-white.jpg)" }} />
                         </article>
                         <article className="work-row">
                             <div className="work-row__cover work-row__cover--preview">
