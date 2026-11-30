@@ -572,3 +572,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes adToss { 0% { transform: none; } 50% { transform: translate(45%, -10%) rotate(16deg); opacity: 1; } 51% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes adWiggle { 0%, 86%, 100% { transform: none; } 89% { transform: rotate(-6deg); } 92% { transform: rotate(5deg); } 95% { transform: rotate(-3deg); } }
 @keyframes adBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* All work page */
+.wp__body { padding: 40px 80px 96px; }
+.wp__title { position: static; margin-bottom: 48px; }
+.wp__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+.wp-card { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+.wp-card__cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #f3f1ec; margin-bottom: 8px; }
+.wp-card__cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.wp-card:hover .wp-card__cover img { transform: scale(1.03); }
+.wp-card__preview { position: absolute; inset: 0; }
+.wp-card__meta { margin: 0; }
+.wp-card:hover .work-row__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 760px) {
+  .wp__body { padding: 24px 20px 64px; }
+  .wp__title { margin-bottom: 28px; }
+  .wp__grid { grid-template-columns: 1fr; gap: 44px; }
+}
+.cg-note { margin-top: 16px; font-size: 13px; text-align: center; }
+.at-did { margin-top: 18px; }
+.at-did ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }

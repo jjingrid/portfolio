@@ -138,8 +138,6 @@ export default function JourneyBoard() {
                                     <div className="jr__span"><Curve stages={stages} color={p.color} /></div>
                                     <p className="jr__label">Pain point</p>
                                     {stages.map((s) => <p className="jr__pain" key={s.pain}>{s.pain}</p>)}
-                                    <p className="jr__label jr__label--sol">Aftertaste</p>
-                                    {stages.map((s) => <p className="jr__sol" key={s.solution}><span aria-hidden="true">↓</span>{s.solution}</p>)}
                                 </div>
                             </div>
                         )

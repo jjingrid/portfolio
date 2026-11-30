@@ -10,11 +10,10 @@ const phone = (n: number) => a("phone-" + n + ".webp")
 const TOC = [
     { id: "overview", label: "Overview" },
     { id: "challenge", label: "Challenge" },
-    { id: "problem", label: "Problem" },
-    { id: "users", label: "Personas & journeys" },
-    { id: "pain-points", label: "Pain points" },
-    { id: "market", label: "Competitive analysis" },
-    { id: "features", label: "Key features" },
+    { id: "research", label: "Research" },
+    { id: "users", label: "Who it’s for" },
+    { id: "findings", label: "Findings → decisions" },
+    { id: "features", label: "The prototype" },
     { id: "identity", label: "Visual identity" },
     { id: "outcome", label: "Outcome" },
     { id: "slides", label: "Slides" },
@@ -82,21 +81,29 @@ export default function Aftertaste() {
                         <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
                         <div className="t-body">
                             <p>A community app for the dishes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
-                            <p>We built it in one day at Rekindle Designathon, UW/UX × UW Blueprint @University of Waterloo, as a team of four. I worked on the UX research and the UI design.</p>
+                            <p>We built it in one day at Rekindle Designathon, UW/UX × UW Blueprint @University of Waterloo, as a team of four.</p>
+                        </div>
+                        <div className="at-did">
+                            <p className="t-meta">What I did</p>
+                            <ul>
+                                <li>Wrote the research questions and pulled the data behind the problem</li>
+                                <li>Compared six existing tools in the competitive analysis</li>
+                                <li>Designed the 8 high-fidelity screens in Figma</li>
+                            </ul>
                         </div>
                     </div>
                     <div className="at-hero">
                         <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
                     </div>
                 </div>
-                <Info items={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day"], ["Tools", "Figma", true]]} />
+                <Info items={[["My role", "UX research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day"], ["Tools", "Figma", true]]} />
             </section>
 
             <div className="case-stack at-stack">
                 <Caption first id="challenge" label="01 - Challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
                 <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
 
-                <Caption id="problem" label="02 - Problem" body="We wrote eight problem statements, from newcomers who can't find familiar food to families whose recipes were never written down, and narrowed them to one:" />
+                <Caption id="research" label="02 - Research" body="With one day, our research was secondary: published data and studies, plus a review of six tools people already use to find food. We wrote eight problem statements, from newcomers who can't find familiar food to families whose recipes were never written down, and narrowed them to one:" />
                 <p className="at-statement">People living away from home struggle to recreate the dishes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
                 <div className="grid-3">
                     {STATS.map(([n, text, src]) => (
@@ -108,22 +115,7 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="users" label="03 - Personas & journeys" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
-                <JourneyBoard />
-
-                <Caption id="pain-points" label="04 - Pain points" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
-                <div className="pairs">
-                    {PAIRS.map(([pain, title, body], i) => (
-                        <div key={title}>
-                            <p className="t-meta pairs__num">{String(i + 1).padStart(2, "0")}</p>
-                            <div className="pairs__pain"><p className="t-meta">Pain point</p><p className="t-title">“{pain}”</p></div>
-                            <span className="pairs__arrow" aria-hidden="true">→</span>
-                            <div className="pairs__sol"><p className="t-meta at-accent">So we designed</p><p className="t-title">{title}</p><p className="t-muted">{body}</p></div>
-                        </div>
-                    ))}
-                </div>
-
-                <Caption id="market" label="05 - Competitive analysis" body="Every tool we looked at either needs a name to start with, or stops once the dish is found. None of them connect you to the people who share the memory." />
+                <div className="at-sub"><p className="t-meta">Competitive analysis</p><h3 className="t-section">Six tools, one gap</h3><p className="t-body">"Every tool we looked at either needs a name to start with, or stops once the dish is found. None of them connect you to the people who share the memory.</p></div>
                 <div className="cmp">
                     <table>
                         <thead><tr><th>Solution</th><th>What it offers</th><th>Where it falls short</th><th>Our opportunity</th></tr></thead>
@@ -135,7 +127,22 @@ export default function Aftertaste() {
                     </table>
                 </div>
 
-                <Caption id="features" label="06 - Key features" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
+                <Caption id="users" label="03 - Who it’s for" body="From the research we drew two personas. Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
+                <JourneyBoard />
+
+                <Caption id="findings" label="04 - Findings → decisions" body="Across both journeys, the same four problems kept coming up. Each one became a design decision." />
+                <div className="pairs">
+                    {PAIRS.map(([pain, title, body], i) => (
+                        <div key={title}>
+                            <p className="t-meta pairs__num">{String(i + 1).padStart(2, "0")}</p>
+                            <div className="pairs__pain"><p className="t-meta">Pain point</p><p className="t-title">“{pain}”</p></div>
+                            <span className="pairs__arrow" aria-hidden="true">→</span>
+                            <div className="pairs__sol"><p className="t-meta at-accent">So we designed</p><p className="t-title">{title}</p><p className="t-muted">{body}</p></div>
+                        </div>
+                    ))}
+                </div>
+
+                <Caption id="features" label="05 - The prototype" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
                 <div className="feature">
                     <div className="feature__shots"><img src={phone(1)} alt="Story of the day screen" width={560} height={1149} loading="lazy" /></div>
                     <div className="feature__text">
@@ -191,12 +198,12 @@ export default function Aftertaste() {
                 </div>
                 <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
-                <Caption id="identity" label="07 - Visual identity" body="We kept it warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine." />
+                <Caption id="identity" label="06 - Visual identity" body="We kept it warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine." />
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
 
-                <Caption id="outcome" label="08 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes." />
+                <Caption id="outcome" label="07 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
 
-                <Caption id="slides" label="09 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
+                <Caption id="slides" label="08 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
                 <div className="deck" ref={deck}>
                     {Array.from({ length: 19 }, (_, i) => {
                         const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"

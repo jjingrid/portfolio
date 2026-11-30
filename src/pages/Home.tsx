@@ -86,9 +86,9 @@ export default function Home() {
                             </div>
                             <div className="work-row__body">
                                 <h3 className="work-row__title">Booking Me</h3>
-                                <p className="work-row__desc">An all-in-one booking app. In progress.</p>
+                                <p className="work-row__desc">A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.</p>
                                 <div className="tags"><span className="tag">UX research</span><span className="tag">UX design</span><span className="tag">Interviews</span><span className="tag">Prototype</span></div>
-                                <p className="work-row__more"><span>Coming soon</span></p>
+                                <a className="work-row__more" href="/work/booking-me"><span>More details</span></a>
                             </div>
                         </article>
                     </div>

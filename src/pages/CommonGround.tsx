@@ -90,6 +90,7 @@ export default function CommonGround() {
                         alt="Common Ground Instagram story"
                     /></div>
                 </div>
+                <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
 
                 <Caption id="poster" label="04 - Poster" body="Then the brand steps outside. The grand-opening poster layers café photos and polaroids over the brand orange, with the offer, the date and the address, for anyone walking past on St. George." />
                 <div className="poster-row">
