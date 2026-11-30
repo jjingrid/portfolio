@@ -268,19 +268,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case-next { padding-top: 80px; }
 .case-next a { font-size: 15px; font-weight: 500; line-height: 1.2; }
 
-/* PhoneTrio: phones riding along a slow belt, side by side */
+/* PhoneTrio: a 3D carousel — centre phone faces you, the two beside it turn away; steps left in order */
 .work-row__cover--phones { background: #fff; overflow: hidden; }
-.phone-trio {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  display: flex; align-items: center;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+.phone-trio { position: absolute; inset: 0; pointer-events: none; perspective: 1100px; }
+.phone-trio__phone {
+  position: absolute; left: 50%; top: 50%; height: 76%; width: auto; aspect-ratio: 560 / 1149;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.1)); user-select: none;
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .9s ease;
 }
-.phone-trio__track { display: flex; height: 78%; width: max-content; animation: phoneBelt linear infinite; }
-.phone-trio__phone { height: 100%; width: auto; margin-right: 32px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.1)); user-select: none; }
-@keyframes phoneBelt { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .phone-trio__track { animation: none; } }
-@media (max-width: 809.98px) { .phone-trio__phone { margin-right: 16px; } }
+.phone-trio__phone.is-centre { z-index: 3; transform: translate(-50%, -50%); }
+.phone-trio__phone.is-left { z-index: 2; transform: translate(-50%, -50%) translateX(-100%) rotateY(32deg) scale(.86); }
+.phone-trio__phone.is-right { z-index: 2; transform: translate(-50%, -50%) translateX(100%) rotateY(-32deg) scale(.86); }
+.phone-trio__phone.is-next { z-index: 1; opacity: 0; transform: translate(-50%, -50%) translateX(210%) rotateY(-45deg) scale(.7); }
+.phone-trio__phone.is-gone { z-index: 1; opacity: 0; transform: translate(-50%, -50%) translateX(-210%) rotateY(45deg) scale(.7); }
+@media (prefers-reduced-motion: reduce) { .phone-trio__phone { transition: none; } }
 
 /* booking me */
 .bm-cover { height: 520px; background: var(--surface); position: relative; overflow: hidden; }

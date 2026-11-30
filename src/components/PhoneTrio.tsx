@@ -1,15 +1,38 @@
+import * as React from "react"
+
 /**
- * The phones ride along a slow belt, side by side, in order (1 → 8, then round again).
- * About three are in view at a time; the list is drawn twice so the loop has no seam.
+ * A 3D carousel of phones: the centre one faces you, the ones either side turn away.
+ * Every few seconds everything steps one place to the left, playing the screens in order.
  */
-export default function PhoneTrio({ screens, seconds = 3.2, label }: { screens: string[]; seconds?: number; label: string }) {
+export default function PhoneTrio({ screens, seconds = 2.6, label }: { screens: string[]; seconds?: number; label: string }) {
+    const [step, setStep] = React.useState(1)
+    const ref = React.useRef<HTMLDivElement>(null)
+    const n = screens.length
+
+    React.useEffect(() => {
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+        let visible = true
+        const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
+        if (ref.current) io.observe(ref.current)
+        const timer = window.setInterval(() => { if (visible && !document.hidden) setStep((s) => s + 1) }, seconds * 1000)
+        return () => { clearInterval(timer); io.disconnect() }
+    }, [seconds])
+
+    // where each phone sits relative to the centre one
+    const place = (j: number) => {
+        const d = (((j - step) % n) + n) % n // 0 = centre, 1 = right, n-1 = left
+        if (d === 0) return "centre"
+        if (d === 1) return "right"
+        if (d === n - 1) return "left"
+        if (d === 2) return "next" // waiting off to the right
+        return "gone"
+    }
+
     return (
-        <div className="phone-trio" role="img" aria-label={label}>
-            <div className="phone-trio__track" style={{ animationDuration: screens.length * seconds + "s" }}>
-                {[...screens, ...screens].map((src, i) => (
-                    <img key={i} src={src} alt="" width={560} height={1149} draggable={false} className="phone-trio__phone" />
-                ))}
-            </div>
+        <div ref={ref} className="phone-trio" role="img" aria-label={label}>
+            {screens.map((src, j) => (
+                <img key={src} src={src} alt="" width={560} height={1149} draggable={false} className={"phone-trio__phone is-" + place(j)} />
+            ))}
         </div>
     )
 }
