@@ -65,7 +65,7 @@ export default function Home() {
                             <div className="work-row__body">
                                 <h3 className="work-row__title">Aftertaste</h3>
                                 <p className="work-row__desc">A taste of home, found through other people’s memories. A way back to the recipe, and to each other. 2nd place at Rekindle Designathon 2026.</p>
-                                <div className="tags"><span className="tag">UX research</span><span className="tag">UI design</span><span className="tag">Designathon</span></div>
+                                <div className="tags"><span className="tag">Product design</span><span className="tag">Brand identity</span><span className="tag">UX research</span></div>
                                 <a className="work-row__more" href="/work/aftertaste"><span>More details</span></a>
                             </div>
                             <div className="work-row__cover work-row__cover--contain" role="img" aria-label="Aftertaste app screens" style={{ backgroundImage: "url(/assets/aftertaste/screens-1.jpg)" }} />
