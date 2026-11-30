@@ -38,10 +38,10 @@ export default function Aftertaste() {
     return (
         <CaseLayout letter="A" toc={TOC}>
             <CaseHead
-                label="UX Design · Designathon"
+                label="UX Design · Designathon · 2nd place"
                 title="Aftertaste"
                 intro={"Some dishes you can't look up. You remember the taste, the street, the person who made it, just not the name. Aftertaste is a community app for finding those dishes again, and keeping the story that comes with them.\n\nWe built it in one day at Rekindle, the UW/UX × UW Blueprint designathon, as a team of four. I worked on the research and the UI."}
-                info={[["My role", "Research\nUI design", true], ["Team", "Ron, Wendy, Alice\nTeam Shift+A"], ["Timeline", "1 day\nRekindle 2026"], ["Tools", "Figma", true]]}
+                info={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle 2026 · 2nd place"], ["Tools", "Figma", true]]}
             />
 
             <div className="case-cover">
@@ -86,7 +86,7 @@ export default function Aftertaste() {
                 <Fig file="brand.jpg" alt="Aftertaste typography, colours, doodles and logo" />
                 <Fig file="screens-2.jpg" alt="Published post, community replies and the collected memories space" caption="Follow the crumbs · Community replies · Build your own memory space" />
 
-                <Caption id="outcome" label="07 - Outcome" body="Our team won an award at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes." />
+                <Caption id="outcome" label="07 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes." />
             </div>
 
             <AllWorkLink />
