@@ -63,15 +63,24 @@ export default function Home() {
                         </article>
                         <article className="work-row">
                             <div className="work-row__body">
-                                <h3 className="work-row__title">Booking Me</h3>
-                                <p className="work-row__desc">An all-in-one booking app. In progress.</p>
-                                <div className="tags"><span className="tag">UX research</span><span className="tag">UX design</span><span className="tag">Interviews</span><span className="tag">Prototype</span></div>
-                                <p className="work-row__more"><span>Coming soon</span></p>
+                                <h3 className="work-row__title">Aftertaste</h3>
+                                <p className="work-row__desc">A community app for finding the dishes you remember but can’t name. 2nd place at Rekindle Designathon 2026.</p>
+                                <div className="tags"><span className="tag">UX research</span><span className="tag">UI design</span><span className="tag">Designathon</span></div>
+                                <a className="work-row__more" href="/work/aftertaste"><span>More details</span></a>
                             </div>
+                            <div className="work-row__cover work-row__cover--contain" role="img" aria-label="Aftertaste app screens" style={{ backgroundImage: "url(/assets/aftertaste/screens-1.jpg)" }} />
+                        </article>
+                        <article className="work-row">
                             <div className="work-row__cover work-row__cover--preview">
                                 <div style={{ position: "absolute", inset: 0 }}>
                                     <BookingPreview speed={0.75} accent="#C2456E" label="Early prototype · New version in progress" />
                                 </div>
+                            </div>
+                            <div className="work-row__body">
+                                <h3 className="work-row__title">Booking Me</h3>
+                                <p className="work-row__desc">An all-in-one booking app. In progress.</p>
+                                <div className="tags"><span className="tag">UX research</span><span className="tag">UX design</span><span className="tag">Interviews</span><span className="tag">Prototype</span></div>
+                                <p className="work-row__more"><span>Coming soon</span></p>
                             </div>
                         </article>
                     </div>
