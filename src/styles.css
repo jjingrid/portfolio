@@ -599,8 +599,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes splashUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .splash__circle { position: relative; width: 124px; height: 124px; }
 .splash__circle svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.splash__circle circle { fill: #ffe1ea; fill-opacity: 0; stroke: #f4a7bf; stroke-width: 2.4; stroke-dasharray: 100; stroke-dashoffset: 100; animation: splashDraw .8s ease-in-out forwards; }
-@keyframes splashDraw { 70% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+.splash__circle circle { fill: #ffe1ea; fill-opacity: 0; stroke: none; stroke-width: 2.4; stroke-dasharray: 100; stroke-dashoffset: 100; animation: splashDraw .8s ease-in-out forwards; }
+@keyframes splashDraw { 0% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 .splash__circle img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 50%; object-fit: cover; transform: scale(0); animation: splashPhoto .55s .75s cubic-bezier(.3, 1.5, .5, 1) forwards; }
 @keyframes splashPhoto { to { transform: scale(1); } }
 @media (max-width: 760px) { .splash__name { font-size: 30px; } .splash__circle { width: 104px; height: 104px; } .splash__piece { zoom: .75; } }
