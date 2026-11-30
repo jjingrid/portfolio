@@ -1,5 +1,7 @@
 import * as React from "react"
 import { AllWorkLink, CaseHead, CaseLayout, Caption } from "../components/Site"
+import { BrandMark } from "../components/Marks"
+import aftertasteMark from "../assets/aftertaste-mark.png"
 
 const a = (f: string) => "/assets/aftertaste/" + f
 
@@ -36,7 +38,11 @@ const Fig = ({ file, alt, caption }: { file: string; alt: string; caption?: stri
 
 export default function Aftertaste() {
     return (
-        <CaseLayout letter="A" toc={TOC}>
+        <CaseLayout
+            letter="A"
+            toc={TOC}
+            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 291" color="#F79A1B" opacity={0.14} rotate={-8} shiftX={0} shiftY={22} scale={86} /></div>}
+        >
             <CaseHead
                 label="UX Design · Designathon · 2nd place"
                 title="Aftertaste"

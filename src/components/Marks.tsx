@@ -1,18 +1,19 @@
 import * as React from "react"
 import markUrl from "../assets/brand-mark.png"
 
-type MarkProps = { color: string; opacity: number; rotate: number; shiftX: number; shiftY: number; scale: number }
+type MarkProps = { color: string; opacity: number; rotate: number; shiftX: number; shiftY: number; scale: number; src: string; ratio: string }
 
 /** Common Ground's three-people mark, as a soft orange shape behind the page header (like the brand deck). */
-export function BrandMark({ color = "#F2A65A", opacity = 0.14, rotate = -10, shiftX = 12, shiftY = 4, scale = 96 }: Partial<MarkProps>) {
+/** A brand mark as a soft tinted shape behind the page header. `src` is a PNG whose alpha is the shape. */
+export function BrandMark({ color = "#F2A65A", opacity = 0.14, rotate = -10, shiftX = 12, shiftY = 4, scale = 96, src = markUrl, ratio = "864 / 540" }: Partial<MarkProps>) {
     return (
         <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", pointerEvents: "none" }}>
             <div
                 aria-hidden
                 style={{
-                    position: "absolute", left: shiftX + "%", top: shiftY + "%", width: scale + "%", aspectRatio: "864 / 540",
+                    position: "absolute", left: shiftX + "%", top: shiftY + "%", width: scale + "%", aspectRatio: ratio,
                     background: color, opacity,
-                    WebkitMaskImage: "url(" + markUrl + ")", maskImage: "url(" + markUrl + ")",
+                    WebkitMaskImage: "url(" + src + ")", maskImage: "url(" + src + ")",
                     WebkitMaskSize: "100% 100%", maskSize: "100% 100%", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
                     transform: "rotate(" + rotate + "deg)",
                 } as React.CSSProperties}
