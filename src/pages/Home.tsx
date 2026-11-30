@@ -28,8 +28,8 @@ export default function Home() {
                 </nav>
                 <MenuButton className="intro__menu" />
 
-                <div className="intro__middle rise" style={rise(0.45, 16)}>
-                    <div className="intro__left rise" style={rise(0.15, 24)}>
+                <div className="intro__middle rise" style={rise(0.2, 16)}>
+                    <div className="intro__left rise" style={rise(0.1, 24)}>
                         <h1 className="intro__name">
                             <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
                             <span className="intro__jiang">
