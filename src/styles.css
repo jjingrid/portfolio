@@ -482,7 +482,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 809.98px) {
   .about { padding: 48px 20px 120px; }
   .about__inner { flex-direction: column; gap: 56px; }
-  .about__desk { width: 100%; height: auto; }
+  .about__desk { width: 100%; height: auto; order: 2; }
+  .about__text { order: 1; }
+  .about__links { flex-wrap: wrap; gap: 14px 24px; }
 }
 
 /* ---------- WORK (under construction) ---------- */

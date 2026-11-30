@@ -40,6 +40,7 @@ export default function About() {
                             <p style={{ marginTop: 0 }}>I’m looking for a UX co-op for Summer &amp; Fall 2027.</p>
                         </div>
                         <div className="about__links t-nav">
+                            <a className="link" href="/#work">View my work</a>
                             <a className="link" href={LINKS.email}>Email</a>
                             <a className="link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                             <a className="link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
