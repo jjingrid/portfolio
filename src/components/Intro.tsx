@@ -3,11 +3,10 @@ import cgMark from "../assets/brand-mark.png"
 import { img } from "../lib/site"
 
 /**
- * Opening animation, once per visit: a circle draws itself, my photo pops in with my name,
+ * Opening animation, every time the homepage is loaded or refreshed: a circle draws itself, my photo pops in with my name,
  * confetti (simple shapes + doodles from Aftertaste and Common Ground) bursts around it,
  * then the whole thing closes into the page. Click anywhere to skip.
  */
-const KEY = "introSeen"
 const INK = "#17150f"
 const COLORS = ["#c2456e", "#f2c14e", "#5aa9e6", "#3a8a4c", "#e8962e", "#BC4BBC"]
 const DOODLES = ["cry", "yum", "meiwei", "laugh", "chef"].map((d) => "/assets/aftertaste/doodles/" + d + ".png")
@@ -57,7 +56,6 @@ export function introWillPlay() {
     try {
         if (typeof window === "undefined") return false
         if (window.location.pathname !== "/") return false
-        if (sessionStorage.getItem(KEY)) return false
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
         return true
     } catch (e) { return false }
@@ -70,7 +68,6 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
 
     React.useEffect(() => {
         if (state === "off") return
-        try { sessionStorage.setItem(KEY, "1") } catch (e) {}
         document.documentElement.style.overflow = "hidden"
         const t1 = window.setTimeout(() => setState("close"), state === "play" ? 3000 : 0)
         return () => { clearTimeout(t1) }
