@@ -3,7 +3,6 @@ import LogoCycle from "../components/LogoCycle"
 import SleeveWrap from "../components/SleeveWrap"
 import IgProfile from "../components/IgProfile"
 import StoryPlayer from "../components/StoryPlayer"
-import PosterStack from "../components/PosterStack"
 import DeviceScroll from "../components/DeviceScroll"
 import { BrandMark } from "../components/Marks"
 import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
@@ -94,10 +93,7 @@ export default function CommonGround() {
 
                 <Caption id="poster" label="04 - Poster" body="Then the brand steps outside. The grand-opening poster layers café photos and polaroids over the brand orange, with the offer, the date and the address, for anyone walking past on St. George." />
                 <div className="poster-row">
-                    <div><PosterStack
-                        base={img("OwpHsBCaBtQOYvNbsyyC5x2Hi0.jpg")} drink={img("KaZqitTBOfN9lp0x9j3lJMzfF9Y.webp")} photos={img("hRN9nYeqREJjqmxi7n6q0k1O1U.webp")}
-                        doodles={img("K29qtKVgnw1UNIVjPNmuxHNjrA.webp")} type={img("6WWZP1tEBJORzEraZpvAtgRYRM.webp")}
-                    /></div>
+                    <img className="poster-flat" src="/assets/common-ground/poster.jpg" alt="Common Ground grand opening poster" loading="lazy" />
                 </div>
 
                 <Caption id="website" label="05 - Website" body="The brief gave us the words and a checklist. My job was to make it feel joyful and friendly, a place students would want to walk into. Scroll inside the screen and the little design decisions pop out as you go." />

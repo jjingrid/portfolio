@@ -251,6 +251,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .phones > * { width: 300px; flex: none; }
 .poster-row { display: flex; justify-content: center; }
 .poster-row > * { width: 380px; max-width: 100%; }
+.poster-flat { height: auto; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
 
 .deck { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; user-select: none; }
 .deck img { width: 460px; flex: none; height: auto; border-radius: 6px; border: 1px solid var(--line); -webkit-user-drag: none; }
