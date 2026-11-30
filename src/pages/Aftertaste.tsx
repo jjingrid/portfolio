@@ -81,15 +81,7 @@ export default function Aftertaste() {
                         <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
                         <div className="t-body">
                             <p>A community app for the dishes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
-                            <p>We built it in one day at Rekindle Designathon, UW/UX × UW Blueprint @University of Waterloo, as a team of four.</p>
-                        </div>
-                        <div className="at-did">
-                            <p className="t-meta">What I did</p>
-                            <ul>
-                                <li>Wrote the research questions and pulled the data behind the problem</li>
-                                <li>Compared six existing tools in the competitive analysis</li>
-                                <li>Designed the 8 high-fidelity screens in Figma</li>
-                            </ul>
+                            <p>We built it in one day at Rekindle Designathon, UW/UX × UW Blueprint @University of Waterloo, as a team of four. I worked on the UX research and the UI design.</p>
                         </div>
                     </div>
                     <div className="at-hero">

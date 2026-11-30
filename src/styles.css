@@ -574,5 +574,3 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes adBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 .cg-note { margin-top: 16px; font-size: 13px; text-align: center; }
-.at-did { margin-top: 18px; }
-.at-did ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }
