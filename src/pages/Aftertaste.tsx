@@ -34,11 +34,36 @@ const PAIRS: [string, string, string][] = [
 const MARKET: [string, string, string, string][] = [
     ["Google Search", "Keyword search for recipes", "Vague descriptions return irrelevant results", "Search by memory clues: taste, place, occasion"],
     ["AI chatbots", "Guesses a recipe from a description", "Can be wrong, and has no lived experience", "Real people who share the memory confirm it"],
-    ["r/TipOfMyFork", "A community names unknown foods", "Unstructured posts; it ends once the recipe is named", "Structured clues, regional matching, ongoing connection"],
+    ["Reddit r/TipOfMyFork", "A community names unknown foods", "Unstructured posts; it ends once the recipe is named", "Structured clues, regional matching, ongoing connection"],
     ["Recipe apps", "Save and share recipes (Heirloom, Nivaala)", "Built for recipes you already know", "Share memories beyond family, with people who relate"],
     ["Cultural restaurants", "Ready-made familiar food", "Their version may not match yours", "Personal versions and stories from people like you"],
     ["Social apps", "Food content on Rednote, Instagram, Threads", "Fragmented conversations, no memory matching", "Low-commitment, memory-based connection at your own pace"],
 ]
+
+// the eight problem statements from our deck, shortened; [3] is the one we picked
+const PROBLEMS = [
+    "Newcomers can’t find, or even name, familiar food",
+    "They remember the taste, not the name, so searches come up empty",
+    "Family recipes are passed down by hand, never written down",
+    "Social apps reward content, not shared memories",
+    "Online recipes are generic and never taste like home",
+    "Stories behind recipes are scattered across notes and photos",
+    "Cooking for one feels pointless, so food rituals fade",
+    "Few people around them relate, so food culture isn’t passed on",
+]
+const PICKED = 2
+
+// where each tool sits: x = how you search (0 name → 100 memory), y = alone (0) → with others (100)
+const MAP: [string, number, number][] = [
+    ["Google Search", 12, 18],
+    ["Recipe apps", 26, 40],
+    ["Cultural restaurants", 14, 58],
+    ["AI chatbots", 64, 14],
+    ["Social apps", 30, 82],
+    ["Reddit r/TipOfMyFork", 66, 62],
+]
+
+const OUTCOME: [string, string][] = [["2nd", "of 30 teams"], ["1 day", "from prompt to pitch"], ["4", "people on the team"], ["8", "high-fidelity screens"]]
 
 const d = (f: string) => a("doodles/" + f + ".png")
 
@@ -96,7 +121,15 @@ export default function Aftertaste() {
                 <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
 
                 <Caption id="research" label="02 - Research" body="We had one day, so all of our research was secondary. We did two things: desk research into published data and studies, and a competitive analysis of six tools people already use to find food." />
-                <div className="at-sub"><p className="t-meta">Desk research</p><p className="t-body">We wrote eight problem statements, from newcomers who can’t find familiar food to families whose recipes were never written down, and narrowed them to one:</p></div>
+                <div className="at-sub"><p className="t-meta">Desk research</p><p className="t-body">Eight problem statements, narrowed to one.</p></div>
+                <div className="pfun">
+                    <div className="pfun__grid">
+                        {PROBLEMS.map((t, i) => <p key={t} className={"pfun__card" + (i === PICKED ? " is-picked" : "")}>{t}</p>)}
+                    </div>
+                    <svg className="pfun__lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                        {[12.5, 37.5, 62.5, 87.5].map((x) => <path key={x} d={`M${x} 0 C ${x} 22, 50 18, 50 40`} />)}
+                    </svg>
+                </div>
                 <p className="at-statement">People living away from home struggle to recreate the recipes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
                 <div className="grid-3">
                     {STATS.map(([n, text, src, href]) => (
@@ -109,6 +142,17 @@ export default function Aftertaste() {
                 </div>
 
                 <div className="at-sub"><p className="t-meta">Competitive analysis</p><h3 className="t-section">Six tools, one gap</h3><p className="t-body">Every tool we looked at either needs a name to start with, or stops once the recipe is found. None of them connect you to the people who share the memory.</p></div>
+                <div className="pmap" role="img" aria-label="Positioning map: existing tools cluster around searching by name or using them alone. Aftertaste sits alone in the corner for searching by memory, together with other people.">
+                    <div className="pmap__plot">
+                        <span className="pmap__corner" />
+                        {MAP.map(([n, x, y]) => <span key={n} className="pmap__dot" style={{ left: x + "%", bottom: y + "%" }}><i />{n}</span>)}
+                        <span className="pmap__dot pmap__dot--us" style={{ left: "84%", bottom: "86%" }}><i />Aftertaste</span>
+                    </div>
+                    <p className="pmap__x"><span>Search by name</span><span>Search by memory →</span></p>
+                    <p className="pmap__y"><span>Alone</span><span>With people who remember →</span></p>
+                </div>
+                <details className="cmp-more">
+                    <summary>See the full comparison</summary>
                 <div className="cmp">
                     <table>
                         <thead><tr><th>Solution</th><th>What it offers</th><th>Where it falls short</th><th>Our opportunity</th></tr></thead>
@@ -119,6 +163,7 @@ export default function Aftertaste() {
                         </tbody>
                     </table>
                 </div>
+                </details>
 
                 <Caption id="findings" label="03 - Key findings" body="We turned the research into two personas, one looking for a recipe and one holding it, and mapped their journeys. Both dip at the same point: when a memory has to become something you can search for." />
                 <JourneyBoard />
@@ -177,7 +222,11 @@ export default function Aftertaste() {
                 <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
 
-                <Caption id="outcome" label="06 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched and branded set of high-fidelity screens, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
+                <Caption id="outcome" label="06 - Outcome" body="2nd place at Rekindle, pitched to the judges in four minutes." />
+                <div className="grid-4 at-outcome">
+                    {OUTCOME.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted ink">{t}</p></div>)}
+                </div>
+                <p className="t-muted at-note">Not tested with users yet: this is a concept, not a validated design. Usability testing with people living away from home would be the next step.</p>
 
                 <Caption id="slides" label="07 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
                 <div className="deck" ref={deck}>
