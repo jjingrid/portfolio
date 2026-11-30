@@ -7,7 +7,7 @@ import { Coords, HomeFooter, MenuButton } from "../components/Site"
 import { img, LINKS } from "../lib/site"
 
 const CURRENTLY = [
-    "designing a booking app | coding custom interactions in TypeScript | interviewing people about their calendars",
+    "seeking a Summer & Fall 2027 UX co-op | designing a booking app | coding custom interactions in TypeScript | interviewing people about their calendars",
     "on my third cold brew | collecting McDonald's Home Alone socks (skipping the burger, just the socks) | wrapping holiday gifts",
     "Tumbler on Spotify | humming Tumbler",
 ]
