@@ -96,7 +96,7 @@ export default function Aftertaste() {
                 <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
 
                 <Caption id="research" label="02 - Research" body="We had one day, so all of our research was secondary. We did two things: desk research into published data and studies, and a competitive analysis of six tools people already use to find food." />
-                <div className="at-sub"><p className="t-meta">Desk research</p><h3 className="t-section">The numbers behind the problem</h3><p className="t-body">We wrote eight problem statements, from newcomers who can’t find familiar food to families whose recipes were never written down, and narrowed them to one:</p></div>
+                <div className="at-sub"><p className="t-meta">Desk research</p><p className="t-body">We wrote eight problem statements, from newcomers who can’t find familiar food to families whose recipes were never written down, and narrowed them to one:</p></div>
                 <p className="at-statement">People living away from home struggle to recreate the recipes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
                 <div className="grid-3">
                     {STATS.map(([n, text, src, href]) => (

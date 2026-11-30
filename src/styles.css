@@ -297,7 +297,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-hero { position: relative; height: 500px; margin-top: 19px; overflow: hidden; }
 .at-accent { color: #d9822b; }
 .at-quote { margin: 0; padding: 4px 0 4px 24px; border-left: 2px solid #e8962e; font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; max-width: 860px; }
-.at-statement { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; max-width: 900px; text-wrap: pretty; }
+.at-statement { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.45; letter-spacing: -0.01em; max-width: 760px; padding-left: 20px; border-left: 2px solid #e8962e; text-wrap: pretty; }
 .at-fig { border: 1px solid var(--line); }
 .persona { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--surface); }
 .persona > div:first-child { display: flex; flex-direction: column; gap: 4px; }
@@ -357,11 +357,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .anno__badge { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e8962e; color: #fff; font-size: 11px; font-weight: 600; }
 .anno__dot { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(232, 150, 46, 0.25); }
 @media (max-width: 1199.98px) { .anno.anno--two { grid-template-columns: minmax(0, 1fr) 440px minmax(0, 1fr); } .anno--two .anno__phone { width: 200px; } .flow { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 14px; padding: 32px 18px 36px; } .anno { grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); } }
-@media (max-width: 1199.98px) { .at-statement { font-size: 26px; } .at-quote { font-size: 22px; } .feature { gap: 36px; } }
+@media (max-width: 1199.98px) { .at-statement { font-size: 20px; } .at-quote { font-size: 22px; } .feature { gap: 36px; } }
 @media (max-width: 809.98px) {
   .at-intro { grid-template-columns: 1fr; gap: 20px; }
   .at-hero { height: 300px; }
-  .at-statement { font-size: 22px; }
+  .at-statement { font-size: 18px; }
   .at-quote { font-size: 19px; padding-left: 16px; }
   .persona { padding: 22px; }
   .pairs > div { grid-template-columns: 1fr; gap: 10px; }
@@ -574,7 +574,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes adBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 .cg-note { margin-top: 16px; font-size: 13px; text-align: center; }
-.at-src { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.at-src { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 12px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.at-src:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* Back to top: the pixel square, fixed to the corner on every page */
 .btt { position: fixed; right: 24px; bottom: 24px; z-index: 90; padding: 6px; background: rgba(255, 255, 255, .85); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; }
