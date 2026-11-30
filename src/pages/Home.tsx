@@ -88,7 +88,7 @@ export default function Home() {
                                 <h3 className="work-row__title">Booking Me</h3>
                                 <p className="work-row__desc">A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.</p>
                                 <div className="tags"><span className="tag">UX research</span><span className="tag">UX design</span><span className="tag">Interviews</span><span className="tag">Prototype</span></div>
-                                <a className="work-row__more" href="/work/booking-me"><span>More details</span></a>
+                                <p className="work-row__more"><span>Coming soon</span></p>
                             </div>
                         </article>
                     </div>
