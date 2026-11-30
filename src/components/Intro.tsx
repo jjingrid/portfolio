@@ -79,17 +79,17 @@ export default function Intro() {
 
     if (state === "off") return null
     return (
-        <div className={"intro" + (state === "close" ? " is-closing" : "")} onClick={() => setState("close")} role="presentation">
-            <div className="intro__confetti" aria-hidden="true">
+        <div className={"splash" + (state === "close" ? " is-closing" : "")} onClick={() => setState("close")} role="presentation">
+            <div className="splash__confetti" aria-hidden="true">
                 {list.map((p, i) => (
-                    <span key={i} className="intro__piece" style={{ left: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", animationDelay: p.d + "s" }}>
+                    <span key={i} className="splash__piece" style={{ left: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", animationDelay: p.d + "s" }}>
                         <Shape p={p} i={i} />
                     </span>
                 ))}
             </div>
-            <div className="intro__center">
-                <p className="intro__name"><span>UX Designer</span>Ingrid Jiang</p>
-                <div className="intro__circle">
+            <div className="splash__center">
+                <p className="splash__name"><span>UX Designer</span>Ingrid Jiang</p>
+                <div className="splash__circle">
                     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" /></svg>
                     <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="" />
                 </div>
