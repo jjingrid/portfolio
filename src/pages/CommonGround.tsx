@@ -55,7 +55,7 @@ export default function CommonGround() {
                 label="Brand Identity · DesignJam · 1st place"
                 title="Common Ground"
                 intro={"7.5 hours, one brief, a team of three. At UDesign’s first DesignJam, we were asked to brand Common Ground: a café between U of T and TMU for students and young creatives who need somewhere to go that isn’t the library and isn’t home.\n\nWe started from the name. Common ground is where people meet halfway, so we built the whole brand around that moment of meeting. It took 1st place."}
-                info={[["My role", "Web Design", true], ["Team", "Ron Luo\nWendy Su"], ["Timeline", "7.5 hours\nDesignJam 2026"], ["Tools", "Figma\nIllustrator", true]]}
+                info={[["My role", "Web Design", true], ["Team", "Ron Luo\nWendy Su"], ["Timeline", "7.5 hours"], ["Tools", "Figma\nIllustrator", true]]}
             />
 
             <div className="case-cover">
