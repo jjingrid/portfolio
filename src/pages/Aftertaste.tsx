@@ -1,5 +1,6 @@
 import { AllWorkLink, CaseHead, CaseLayout, Caption } from "../components/Site"
 import { BrandMark } from "../components/Marks"
+import PhoneTrio from "../components/PhoneTrio"
 import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
 
 const a = (f: string) => "/assets/aftertaste/" + f
@@ -88,7 +89,7 @@ export default function Aftertaste() {
             />
 
             <div className="at-hero">
-                {[2, 1, 4].map((n) => <img key={n} src={phone(n)} alt="" width={560} height={1149} />)}
+                <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
             </div>
 
             <div className="case-stack">
