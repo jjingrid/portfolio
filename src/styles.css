@@ -238,6 +238,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case-stack { display: flex; flex-direction: column; gap: 28px; padding: 56px 0; }
 .case-cover { display: flex; flex-direction: column; gap: 40px; }
 .fig { width: 100%; height: auto; border-radius: 4px; }
+.fig-block { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.fig-block .fig { border: 1px solid var(--line); }
 .row { display: flex; gap: 24px; align-items: center; }
 .row--center { justify-content: center; }
 .row > * { flex: 1 1 0; min-width: 0; }

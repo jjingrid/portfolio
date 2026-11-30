@@ -6,6 +6,7 @@ import About from "./pages/About"
 import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
+import Aftertaste from "./pages/Aftertaste"
 
 const NAME = "Yuezhou Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
@@ -15,6 +16,7 @@ const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> 
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
     "/work/twin-paths-of-fate": { page: TwinPaths, title: "Twin Paths of Fate" },
     "/work/booking-me": { page: BookingMe, title: "Booking Me" },
+    "/work/aftertaste": { page: Aftertaste, title: "Aftertaste" },
 }
 
 function NotFound() {
