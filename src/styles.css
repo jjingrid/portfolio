@@ -293,7 +293,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-intro__text { display: flex; flex-direction: column; gap: 20px; }
 .at-intro__text .t-body p + p { margin-top: 14px; }
 .at-intro__logo { display: block; margin: 0; width: 280px; max-width: 100%; aspect-ratio: 1024 / 356; background: #2e1f1e; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.at-hero { position: relative; height: 500px; margin-top: -24px; overflow: hidden; }
+.at-hero { position: relative; height: 500px; margin-top: 24px; overflow: hidden; }
 .at-accent { color: #d9822b; }
 .at-quote { margin: 0; padding: 4px 0 4px 24px; border-left: 2px solid #e8962e; font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; max-width: 860px; }
 .at-statement { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; max-width: 900px; text-wrap: pretty; }
