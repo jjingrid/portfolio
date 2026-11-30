@@ -1,8 +1,9 @@
 import * as React from "react"
 
 /**
- * A few real things from my desk: a Polaroid, a café receipt, a cassette and a gift box.
- * Drag them around. Click the tape to play the song, the receipt for a scribble, the gift for my resume.
+ * A few real things from my desk: a Polaroid that develops, a receipt, a cassette and a folded map.
+ * Drag them around. Hover the photo to develop it, click the tape to play the song, the receipt for a scribble,
+ * and unfold the map to see where I've studied and competed.
  */
 const INK = "#1a1814", MUTED = "#8a867f"
 const HAND = "'Caveat', 'Bradley Hand', 'Segoe Print', cursive"
@@ -14,9 +15,9 @@ const POS: Record<string, Pos> = {
     photos: { x: 0, y: 2, r: -4, z: 6 },
     receipt: { x: 60, y: 0, r: 5, z: 2 },
     record: { x: -2, y: 63, r: -3, z: 3 },
-    gift: { x: 66, y: 50, r: -4, z: 9 },
+    map: { x: 64, y: 52, r: -5, z: 9 },
 }
-const W: Record<string, number> = { photos: 54, receipt: 36, record: 52, gift: 26 }
+const W: Record<string, number> = { photos: 54, receipt: 36, record: 52, map: 28 }
 
 function Snow() {
     const c = React.useRef<HTMLCanvasElement>(null)
@@ -52,7 +53,7 @@ function Snow() {
 
 export default function AboutDesk(rawProps) {
     const props = { ...AboutDesk.defaultProps, ...rawProps }
-    const { portrait, photos: extra = [], photoCaption, cafe, items: receiptItems, receiptNote, song, artist, songUrl, spotifyUrl, duration, holiday, album, cardNote, playlist, photoY = 20, hint, resumeUrl, giftNote } = props
+    const { portrait, photos: extra = [], photoCaption, cafe, items: receiptItems, receiptNote, song, artist, songUrl, spotifyUrl, duration, holiday, album, cardNote, playlist, photoY = 20, hint, resumeUrl, total: totalLabel } = props
     const photos = (portrait ? [portrait] : []).concat(extra || [])
     const ref = React.useRef<HTMLDivElement>(null)
     const [w, setW] = React.useState(440)
@@ -62,7 +63,9 @@ export default function AboutDesk(rawProps) {
     const [toss, setToss] = React.useState(0)
     const [note, setNote] = React.useState(false)
     const [playing, setPlaying] = React.useState(false)
-    const [gift, setGift] = React.useState(false)
+    const [mapOpen, setMapOpen] = React.useState(false)
+    const [pin, setPin] = React.useState(1)
+    const [developed, setDeveloped] = React.useState(false)
     const [time, setTime] = React.useState(0)
     const parseDur = (s: any) => { const p = String(s || "3:30").split(":").map(Number); return (p[0] || 0) * 60 + (p[1] || 0) || 210 }
     const [pos, setPosS] = React.useState(0)
@@ -88,6 +91,15 @@ export default function AboutDesk(rawProps) {
         return () => cancelAnimationFrame(raf)
     }, [playing, dur])
     React.useEffect(() => () => { audio.current?.pause() }, [])
+    // the Polaroid develops on hover; on touch screens (and if nobody hovers) it develops by itself
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || typeof IntersectionObserver === "undefined") { setDeveloped(true); return }
+        let t = 0
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { t = window.setTimeout(() => setDeveloped(true), stackedRef.current ? 1200 : 4000); io.disconnect() } }, { threshold: 0.3 })
+        io.observe(el)
+        return () => { io.disconnect(); clearTimeout(t) }
+    }, [])
     React.useEffect(() => { setDur(parseDur(duration)) }, [duration])
 
     // Spotify: real playback through Spotify's embed API (30s preview unless the visitor is logged in)
@@ -130,6 +142,8 @@ export default function AboutDesk(rawProps) {
     }, [spotifyUrl])
 
     const stacked = w < 380
+    const stackedRef = React.useRef(stacked)
+    stackedRef.current = stacked
     const u = stacked ? w / 36 : w / 44
     const U = (n: number) => n * u + "px"
 
@@ -190,7 +204,7 @@ export default function AboutDesk(rawProps) {
                   transition: "transform .2s",
                   cursor: lifted ? "grabbing" : onClick ? "pointer" : "grab", touchAction: "none", userSelect: "none",
               }
-        return <div key={id} style={style} onPointerDown={onDown(id, onClick)} onClick={stacked ? onClick : undefined}>{children}</div>
+        return <div key={id} style={{ ...style, zIndex: id === "map" && mapOpen ? 99 : style.zIndex }} onPointerDown={onDown(id, onClick)} onClick={stacked ? onClick : undefined} onMouseEnter={id === "photos" ? () => setDeveloped(true) : undefined}>{children}</div>
     }
 
     const tape = (left: string, rot: number) => (
@@ -207,9 +221,13 @@ export default function AboutDesk(rawProps) {
                 return (
                     <div key={k + "-" + idx + "-" + (isTop ? toss : 0)} style={{ position: "absolute", inset: 0, background: "#fdfcfa", padding: "6% 6% 21%", boxSizing: "border-box", boxShadow: SHADOW, transform: "rotate(" + [0, 5, -4][k] + "deg)", animation: isTop && toss ? "adToss .4s ease" : undefined }}>
                         <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
-                            <div role="img" aria-label="Photo of Yuezhou (Ingrid) Jiang" style={{ width: "100%", height: "100%", background: src ? "url(" + src + ") center " + (idx === 0 && portrait ? photoY : 20) + "% / cover" : "#eeece7" }} />
+                            <div role="img" aria-label="Photo of Yuezhou (Ingrid) Jiang" style={{ width: "100%", height: "100%", background: src ? "url(" + src + ") center " + (idx === 0 && portrait ? photoY : 20) + "% / cover" : "#eeece7", filter: isTop && !developed ? "sepia(.9) saturate(.4) brightness(.55) blur(1.5px)" : "none", transition: "filter 2.6s ease .2s" }} />
+                            {isTop && <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(165deg, #4d4c47, #26251f)", opacity: developed ? 0 : 0.96, transition: "opacity 2.4s ease" }} />}
                         </div>
-                        {isTop && <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "5%", fontFamily: HAND, fontSize: U(2.1), color: "#3b3833" }}>{photoCaption}</div>}
+                        {isTop && <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "5%", fontFamily: HAND, fontSize: U(2.1), color: "#3b3833" }}>
+                            <span style={{ position: "absolute", left: 0, transition: "opacity .8s", opacity: developed ? 0 : 1 }}>developing…</span>
+                            <span style={{ transition: "opacity 1s 1.4s", opacity: developed ? 1 : 0 }}>{photoCaption}</span>
+                        </div>}
                         {isTop && tape("38%", -3)}
                         {isTop && holiday && (
                             <svg viewBox="0 0 40 30" style={{ position: "absolute", right: "-7%", bottom: "8%", width: U(7), transform: "rotate(-12deg)", filter: "drop-shadow(0 1px 1px rgba(0,0,0,.15))", zIndex: 3 }}>
@@ -237,7 +255,7 @@ export default function AboutDesk(rawProps) {
                     <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: U(0.8) }}><span>{l[0]}</span><span>{l[1]}</span></div>
                 ))}
                 <div style={{ borderTop: "1px dashed #bdb8ae", margin: U(0.8) + " 0" }} />
-                <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>TOTAL</span><span>{total.toFixed(2)}</span></div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>TOTAL</span><span>{totalLabel || total.toFixed(2)}</span></div>
                 <div style={{ textAlign: "center", opacity: 0.6, marginTop: U(0.8) }}>THANK YOU</div>
                 <div style={{ position: "absolute", left: "10%", right: "6%", bottom: "9%", fontFamily: HAND, fontSize: U(2.1), color: "#2f4c9a", transform: "rotate(-8deg)", opacity: note ? 1 : 0, clipPath: note ? "inset(0 0 0 0)" : "inset(0 100% 0 0)", transition: "clip-path .6s ease, opacity .1s" }}>{receiptNote}</div>
             </div>
@@ -320,29 +338,68 @@ export default function AboutDesk(rawProps) {
         </div>
     )
 
-    const BOX = holiday ? "#b7322c" : "#c9a97a", LID = holiday ? "#c33a33" : "#d3b487", RIB = holiday ? "#fbf7ee" : "#7a5a33"
-    const openResume = (e: React.MouseEvent) => { e.stopPropagation(); e.preventDefault(); if (resumeUrl) window.open(resumeUrl, "_blank", "noopener") }
-    const giftEl = (
-        <div style={{ position: "relative", width: "100%", aspectRatio: "1.1", animation: gift ? undefined : "adWiggle 4.5s 2s ease-in-out infinite" }} role="button" aria-label="Open the gift">
-            <div style={{ position: "absolute", left: "-42%", right: "-42%", bottom: gift ? "66%" : "12%", opacity: gift ? 1 : 0, transform: gift ? "rotate(-3deg)" : "scale(.6)", transition: "all .6s cubic-bezier(.3,1.4,.5,1) .12s", background: "#fdfbf6", boxShadow: SHADOW, padding: U(1.3) + " " + U(1.5), borderRadius: U(0.4), pointerEvents: gift ? "auto" : "none", zIndex: 5, cursor: "pointer" }} onPointerDown={(e) => e.stopPropagation()} onClick={openResume}>
-                <div style={{ fontFamily: HAND, fontSize: U(1.8), color: holiday ? "#b7322c" : INK, lineHeight: 1 }}>{giftNote}</div>
-                <div style={{ fontSize: U(1.2), fontWeight: 600, marginTop: U(0.6) }}>Yuezhou (Ingrid) Jiang</div>
-                <div style={{ fontSize: U(0.95), color: MUTED, marginTop: 2, lineHeight: 1.35 }}>UX design · open to co-op, Summer & Fall 2027</div>
-                <a href={resumeUrl} target="_blank" rel="noopener" onPointerDown={(e) => e.stopPropagation()} onClick={openResume} style={{ display: "inline-block", marginTop: U(0.8), fontSize: U(1.1), fontWeight: 600, color: INK, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer" }}>Open my resume →</a>
+    const PINS = [
+        { x: 46, y: 44, label: "Waterloo", name: "University of Waterloo", when: "Nov 2026", text: "Rekindle Designathon: built Aftertaste in one day and placed 2nd.", href: "/work/aftertaste" },
+        { x: 238, y: 106, label: "U of T", name: "University of Toronto", when: "2026 – now", text: "Master of Information, UX Design. Where I am now." },
+        { x: 160, y: 134, label: "UTM", name: "University of Toronto Mississauga", when: "2023 – 2026", text: "Studied Geography and Communication, Culture, Information & Technology. Made my first maps here." },
+    ]
+    const cur = PINS[pin]
+    const stop = (e: React.SyntheticEvent) => e.stopPropagation()
+    const fold = (open: boolean) => (
+        <svg viewBox="0 0 300 190" style={{ display: "block", width: "100%", height: "100%" }}>
+            <rect width="300" height="190" fill="#f4eedd" />
+            <path d="M0 0 H300 V190 H0Z" fill="url(#adGrid)" opacity=".5" />
+            <defs><pattern id="adGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 H0 V20" fill="none" stroke="#e2d9c2" strokeWidth=".6" /></pattern></defs>
+            <path d="M95 190 C 120 168, 140 152, 168 146 C 196 140, 214 124, 240 118 C 262 114, 282 116, 300 112 V190Z" fill="#cfe1ea" />
+            <path d="M95 190 C 120 168, 140 152, 168 146 C 196 140, 214 124, 240 118 C 262 114, 282 116, 300 112" fill="none" stroke="#9fbccb" strokeWidth="1" />
+            <path d="M0 70 C 60 78, 110 92, 170 96 S 260 92, 300 88" fill="none" stroke="#e7a35a" strokeWidth="3" strokeLinecap="round" opacity=".75" />
+            <path d="M120 150 C 160 138, 200 124, 300 104" fill="none" stroke="#d9cfb7" strokeWidth="2" />
+            <path d="M200 0 C 205 50, 222 80, 236 118" fill="none" stroke="#d9cfb7" strokeWidth="2" />
+            <path d="M40 150 C 70 120, 110 104, 140 0" fill="none" stroke="#d9cfb7" strokeWidth="1.5" />
+            {open && <path d={"M" + PINS[0].x + " " + PINS[0].y + " C 90 80, 120 120, " + PINS[2].x + " " + PINS[2].y + " S 210 112, " + PINS[1].x + " " + PINS[1].y} fill="none" stroke="#b7322c" strokeWidth="1.4" strokeDasharray="4 4" />}
+            <text x="214" y="168" fontFamily={MONO} fontSize="8" letterSpacing="2" fill="#7f9fb0">LAKE ONTARIO</text>
+            <g transform="translate(276 22)" fill="#5a564f" fontFamily={MONO} fontSize="8"><path d="M0 -10 L4 4 L0 1 L-4 4Z" /><text x="-3" y="15">N</text></g>
+            {open && PINS.map((p, i) => (
+                <g key={i} transform={"translate(" + p.x + " " + p.y + ")"} style={{ cursor: "pointer" }} onPointerDown={stop} onClick={(e) => { stop(e); setPin(i) }}>
+                    <circle r="12" fill="transparent" />
+                    {pin === i && <circle r="9" fill="#b7322c" opacity=".18" style={{ animation: "adPulse 1.6s ease-out infinite", transformBox: "fill-box", transformOrigin: "center" }} />}
+                    <path d="M0 0 C -6 -8, -6 -15, 0 -15 C 6 -15, 6 -8, 0 0Z" fill={pin === i ? "#b7322c" : "#3b3833"} transform="translate(0 -1)" />
+                    <circle cy="-11" r="2.2" fill="#f4eedd" />
+                    <text x="7" y="-8" fontFamily={MONO} fontSize="8" fontWeight="700" fill={pin === i ? "#b7322c" : "#3b3833"} stroke="#f4eedd" strokeWidth="2.5" paintOrder="stroke">{p.label}</text>
+                </g>
+            ))}
+        </svg>
+    )
+    const mapEl = (
+        <div style={{ position: "relative", width: "100%", aspectRatio: "1.25", animation: mapOpen ? undefined : "adWiggle 4.5s 2s ease-in-out infinite" }} role="button" aria-label={mapOpen ? "Fold the map" : "Unfold the map"}>
+            {/* folded map */}
+            <div style={{ position: "absolute", inset: 0, boxShadow: SHADOW, overflow: "hidden", opacity: mapOpen ? 0 : 1, transition: "opacity .25s" }}>
+                {fold(false)}
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.08) 0 33.3%, rgba(255,255,255,.18) 33.3% 66.6%, rgba(0,0,0,.05) 66.6%)" }} />
+                <div style={{ position: "absolute", left: "8%", top: "10%", background: "#b7322c", color: "#fbf7ee", fontFamily: MONO, fontWeight: 700, fontSize: U(1), letterSpacing: ".14em", padding: U(0.35) + " " + U(0.7) }}>TORONTO</div>
+                <div style={{ position: "absolute", left: "8%", top: "31%", fontFamily: MONO, fontSize: U(0.75), color: "#5a564f", letterSpacing: ".08em" }}>& AREA · MY ROUTE</div>
             </div>
-            <div style={{ position: "absolute", left: "6%", right: "6%", bottom: 0, height: "62%", background: BOX, boxShadow: SHADOW, zIndex: 1 }}>
-                <div style={{ position: "absolute", left: "44%", width: "12%", top: 0, bottom: 0, background: RIB }} />
+            <div style={{ position: "absolute", right: "-14%", bottom: "-8%", zIndex: 3, background: "#fdfbf6", padding: U(0.3) + " " + U(0.8), fontFamily: HAND, fontSize: U(1.5), color: "#3b3833", transform: "rotate(9deg)", boxShadow: "0 1px 3px rgba(0,0,0,.15)", opacity: mapOpen ? 0 : 1, transition: "opacity .3s" }}>unfold me</div>
+            {/* unfolded map */}
+            <div onPointerDown={stop} onClick={stop} style={{ position: "absolute", ...(stacked ? { left: "50%", bottom: "-10%", width: "270%" } : { right: "-6%", bottom: "-4%", width: "250%" }), aspectRatio: "300 / 230", transformOrigin: stacked ? "50% 90%" : "88% 90%", transform: (stacked ? "translateX(-50%) " : "") + (mapOpen ? "rotate(2deg) scale(1)" : "rotate(-4deg) scaleX(.36) scaleY(.4)"), opacity: mapOpen ? 1 : 0, pointerEvents: mapOpen ? "auto" : "none", transition: "transform .6s cubic-bezier(.3,1.25,.5,1), opacity .2s", boxShadow: SHADOW, background: "#f4eedd", zIndex: 5, cursor: "default" }}>
+                <div style={{ position: "relative", aspectRatio: "300 / 190" }}>
+                    {fold(true)}
+                    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, transparent 33.2%, rgba(0,0,0,.06) 33.3%, transparent 33.6%, transparent 66.5%, rgba(0,0,0,.06) 66.6%, transparent 66.9%)" }} />
+                    <div style={{ position: "absolute", left: "3%", bottom: "5%", width: "46%", background: "rgba(253,251,246,.95)", boxShadow: "0 1px 3px rgba(0,0,0,.12)", padding: U(0.8) + " " + U(1), fontSize: U(0.95), lineHeight: 1.35, color: INK }}>
+                        <div style={{ fontFamily: MONO, fontSize: U(0.75), color: "#b7322c", letterSpacing: ".06em" }}>{cur.when.toUpperCase()}</div>
+                        <div style={{ fontWeight: 600, marginTop: 2 }}>{cur.name}</div>
+                        <div style={{ color: "#5a564f", marginTop: 2 }}>{cur.text}</div>
+                        {cur.href && <a href={cur.href} onPointerDown={stop} style={{ display: "inline-block", marginTop: 4, color: INK, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>See the project →</a>}
+                    </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 " + U(1.2), height: "17%", borderTop: "1px dashed #d4c9ad" }}>
+                    <span style={{ fontFamily: HAND, fontSize: U(1.7), color: "#3b3833" }}>tap a pin ✦</span>
+                    <span style={{ display: "flex", gap: U(1.4), alignItems: "center" }}>
+                        {resumeUrl && <a href={resumeUrl} target="_blank" rel="noopener" onPointerDown={stop} style={{ fontSize: U(1), fontWeight: 600, color: INK, textDecoration: "underline", textUnderlineOffset: 3 }}>My resume →</a>}
+                        <button type="button" onPointerDown={stop} onClick={(e) => { stop(e); setMapOpen(false) }} style={{ font: "inherit", fontSize: U(1), color: "#5a564f", background: "none", border: 0, cursor: "pointer", padding: 0 }}>fold ✕</button>
+                    </span>
+                </div>
             </div>
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: "58%", height: "18%", background: LID, boxShadow: "0 2px 4px rgba(0,0,0,.14)", zIndex: gift ? 1 : 2, transformOrigin: "95% 100%", transform: gift ? "translate(78%, 30%) rotate(38deg)" : "none", transition: "transform .55s cubic-bezier(.3,1.3,.5,1)" }}>
-                <div style={{ position: "absolute", left: "44%", width: "12%", top: 0, bottom: 0, background: RIB }} />
-                <svg viewBox="0 0 60 30" style={{ position: "absolute", left: "22%", width: "56%", bottom: "75%", overflow: "visible" }}>
-                    <path d="M30 26 C 20 4, 2 6, 7 20 C 10 28, 24 28, 30 26 Z" fill={RIB} stroke="rgba(0,0,0,.15)" strokeWidth=".8" />
-                    <path d="M30 26 C 40 4, 58 6, 53 20 C 50 28, 36 28, 30 26 Z" fill={RIB} stroke="rgba(0,0,0,.15)" strokeWidth=".8" />
-                    <path d="M28 27 L22 38 M32 27 L38 38" stroke={RIB} strokeWidth="3" strokeLinecap="round" />
-                    <circle cx="30" cy="26" r="4" fill={RIB} stroke="rgba(0,0,0,.15)" strokeWidth=".8" />
-                </svg>
-            </div>
-            <div style={{ position: "absolute", right: "-16%", bottom: "14%", zIndex: 3, background: "#fdfbf6", padding: U(0.3) + " " + U(0.8), fontFamily: HAND, fontSize: U(1.5), color: "#3b3833", transform: "rotate(9deg)", boxShadow: "0 1px 3px rgba(0,0,0,.15)", opacity: gift ? 0 : 1, transition: "opacity .3s" }}>open me</div>
         </div>
     )
 
@@ -359,10 +416,10 @@ export default function AboutDesk(rawProps) {
     ) : null
 
     const all = [
-        item("photos", photoCard, nextPhoto),
+        item("photos", photoCard, () => (developed ? nextPhoto() : setDeveloped(true))),
         item("receipt", receipt, () => setNote((n) => !n)),
         item("record", record, togglePlay),
-        item("gift", giftEl, () => setGift((g) => !g)),
+        item("map", mapEl, () => setMapOpen(true)),
     ]
 
     return (
@@ -409,5 +466,5 @@ AboutDesk.defaultProps = {
     holiday: true,
     hint: "psst! drag things around,\nclick the tape to play ✦",
     resumeUrl: "",
-    giftNote: "a little something for you ♡",
+    total: "",
 }

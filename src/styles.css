@@ -572,3 +572,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes adToss { 0% { transform: none; } 50% { transform: translate(45%, -10%) rotate(16deg); opacity: 1; } 51% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes adWiggle { 0%, 86%, 100% { transform: none; } 89% { transform: rotate(-6deg); } 92% { transform: rotate(5deg); } 95% { transform: rotate(-3deg); } }
 @keyframes adBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes adPulse { 0% { transform: scale(.6); opacity: .5; } 100% { transform: scale(1.8); opacity: 0; } }

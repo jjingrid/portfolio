@@ -14,9 +14,10 @@ export default function About() {
                             portrait={img("VybzyNRYnmghzwQ9KaGoQDp1d8c.jpg")}
                             photoCaption="me, toronto 2026"
                             photoY={62}
-                            cafe="Café name"
-                            items="Peppermint mocha | 6.45; Gingerbread cookie | 3.25"
-                            receiptNote="holiday fuel"
+                            cafe="Ingrid’s desk"
+                            items="Peppermint mocha | ×3; Usability tests | ×8; Figma screens | ×15; Hours of sleep | 0"
+                            total="1 portfolio"
+                            receiptNote="worth it ♡"
                             song="Tumbler"
                             artist="NCT DREAM"
                             spotifyUrl="https://open.spotify.com/track/5tdaGCu429DnUvgXuhC2YB"
@@ -25,9 +26,8 @@ export default function About() {
                             cardNote="Warm drink, warm song. Winter on repeat."
                             playlist="Ingrid’s playlist"
                             holiday
-                            hint={"psst! drag things around,\nclick the tape to play ✦"}
+                            hint={"psst! drag things around,\nplay the tape, unfold the map ✦"}
                             resumeUrl={LINKS.resume}
-                            giftNote="a little something for you ♡"
                         />
                     </div>
                     <div className="about__text">
