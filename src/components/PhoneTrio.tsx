@@ -5,7 +5,7 @@ import * as React from "react"
  * Every few seconds everything steps one place to the left, playing the screens in order.
  */
 export default function PhoneTrio({ screens, seconds = 2.6, label }: { screens: string[]; seconds?: number; label: string }) {
-    const [step, setStep] = React.useState(1)
+    const [step, setStep] = React.useState(0)
     const ref = React.useRef<HTMLDivElement>(null)
     const n = screens.length
 
