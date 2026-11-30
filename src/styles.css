@@ -575,3 +575,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .cg-note { margin-top: 16px; font-size: 13px; text-align: center; }
 .at-src { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Back to top: the pixel square, fixed to the corner on every page */
+.btt { position: fixed; right: 24px; bottom: 24px; z-index: 90; padding: 6px; background: rgba(255, 255, 255, .85); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.btt.is-on { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 760px) { .btt { right: 14px; bottom: 14px; } }

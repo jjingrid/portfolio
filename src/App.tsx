@@ -7,6 +7,7 @@ import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
+import BackToTop from "./components/BackToTop"
 
 const NAME = "Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
@@ -37,5 +38,10 @@ export default function App() {
     React.useEffect(() => { document.title = route ? route.title : "Not found" }, [route])
     const Page = route ? route.page : NotFound
     // key: every page starts fresh (state, animations) like a real page load
-    return <Page key={path} />
+    return (
+        <>
+            <Page key={path} />
+            <BackToTop />
+        </>
+    )
 }

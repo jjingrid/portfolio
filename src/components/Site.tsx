@@ -89,7 +89,6 @@ export function SiteFooter({ toTop = false }: { toTop?: boolean }) {
             <p>© 2026 Yuezhou Ingrid Jiang</p>
             <div className="site-footer__end">
                 <p>Toronto, Canada</p>
-                {toTop && <BackToTop />}
             </div>
         </footer>
     )
@@ -157,7 +156,6 @@ export function HomeFooter() {
             <div className="home-footer__meta">
                 <span>© 2026 Yuezhou Ingrid Jiang</span>
                 <span>Toronto, Canada</span>
-                <BackToTop />
             </div>
         </footer>
     )
