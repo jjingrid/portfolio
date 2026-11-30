@@ -134,7 +134,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* the bubbles hang off the photo itself, so they stay beside it whatever width "Jiang" renders at */
 .intro__photo-wrap { position: relative; display: flex; flex: none; }
 .bubble {
-  position: absolute; top: -2px; left: calc(100% + 2px); z-index: 2; white-space: nowrap; pointer-events: none;
+  position: absolute; top: 10px; left: calc(100% + 2px); z-index: 2; white-space: nowrap; pointer-events: none;
   font-family: var(--sans); letter-spacing: 0; text-transform: none;
   padding: 5px 11px; background: #ffe1ea; border: 1.5px solid #f4a7bf; border-radius: 999px 999px 999px 4px;
   font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--pink);
