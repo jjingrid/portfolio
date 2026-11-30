@@ -1,6 +1,6 @@
 import { AllWorkLink, CaseHead, CaseLayout, Caption } from "../components/Site"
 import { BrandMark } from "../components/Marks"
-import aftertasteMark from "../assets/aftertaste-mark-tagline.png"
+import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
 
 const a = (f: string) => "/assets/aftertaste/" + f
 const phone = (n: number) => a("phone-" + n + ".webp")
@@ -78,7 +78,7 @@ export default function Aftertaste() {
         <CaseLayout
             letter="A"
             toc={TOC}
-            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 397" color="#2E1F1E" opacity={0.05} rotate={-8} shiftX={24} shiftY={22} scale={71} /></div>}
+            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 356" color="#2E1F1E" opacity={0.05} rotate={-8} shiftX={24} shiftY={22} scale={71} /></div>}
         >
             <CaseHead
                 label="UX Design · Designathon · 2nd place"
