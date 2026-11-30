@@ -32,7 +32,7 @@ export default function About() {
                     </div>
                     <div className="about__text">
                         <p className="t-meta">About</p>
-                        <h1 className="t-display">Hi, I’m Yuezhou (Ingrid)</h1>
+                        <h1 className="t-display">Hi, I’m Ingrid</h1>
                         <div className="about__body t-body">
                             <p>I’m a Master of Information student in UX Design at the University of Toronto. Before that I studied Communication (CCIT) and Geography at UTM, and worked in content and marketing.</p>
                             <p style={{ marginTop: 0 }}>Geography taught me to read maps and data. Marketing taught me what makes people stop, and what makes them leave. Now I put the two together in UX.</p>
