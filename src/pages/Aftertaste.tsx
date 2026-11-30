@@ -1,4 +1,4 @@
-import { AllWorkLink, CaseHead, CaseLayout, Caption } from "../components/Site"
+import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
 import { BrandMark } from "../components/Marks"
 import PhoneTrio from "../components/PhoneTrio"
 import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
@@ -16,6 +16,7 @@ const TOC = [
     { id: "features", label: "Key features" },
     { id: "identity", label: "Visual identity" },
     { id: "outcome", label: "Outcome" },
+    { id: "slides", label: "The deck" },
 ]
 
 const STATS: [string, string, string][] = [
@@ -56,6 +57,7 @@ const NOTES: ["left" | "right", number, number, string, string][] = [
 ]
 
 export default function Aftertaste() {
+    const deck = useRowScroll<HTMLDivElement>()
     return (
         <CaseLayout
             letter="A"
@@ -176,6 +178,14 @@ export default function Aftertaste() {
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
 
                 <Caption id="outcome" label="08 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes." />
+
+                <Caption id="slides" label="09 - The deck" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
+                <div className="deck" ref={deck}>
+                    {Array.from({ length: 19 }, (_, i) => {
+                        const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
+                        return <img key={f} src={a(f)} alt={"Aftertaste presentation, slide " + (i + 1)} loading="lazy" draggable={false} />
+                    })}
+                </div>
             </div>
 
             <AllWorkLink />
