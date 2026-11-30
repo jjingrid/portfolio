@@ -64,7 +64,7 @@ export default function Home() {
                         <article className="work-row">
                             <div className="work-row__body">
                                 <h3 className="work-row__title">Aftertaste</h3>
-                                <p className="work-row__desc">A taste of home, found through other people’s memories. A way back to the dish, and to each other. 2nd place at Rekindle Designathon 2026.</p>
+                                <p className="work-row__desc">A taste of home, found through other people’s memories. A way back to the recipe, and to each other. 2nd place at Rekindle Designathon 2026.</p>
                                 <div className="tags"><span className="tag">UX research</span><span className="tag">UI design</span><span className="tag">Designathon</span></div>
                                 <a className="work-row__more" href="/work/aftertaste"><span>More details</span></a>
                             </div>
