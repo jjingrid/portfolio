@@ -1,6 +1,7 @@
 import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
 import { BrandMark } from "../components/Marks"
 import PhoneTrio from "../components/PhoneTrio"
+import JourneyBoard from "../components/JourneyBoard"
 import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
 
 const a = (f: string) => "/assets/aftertaste/" + f
@@ -92,10 +93,7 @@ export default function Aftertaste() {
                 </div>
 
                 <Caption id="users" label="03 - Who it's for" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
-                <img className="fig at-fig" src={a("persona-sophia.jpg")} alt="Persona: Sophia, the Seeker" loading="lazy" />
-                <img className="fig at-fig" src={a("persona-phoebe.jpg")} alt="Persona: Phoebe, the Provider" loading="lazy" />
-                <img className="fig at-fig" src={a("journey-sophia.jpg")} alt="Sophia's journey map" loading="lazy" />
-                <img className="fig at-fig" src={a("journey-phoebe.jpg")} alt="Phoebe's journey map" loading="lazy" />
+                <JourneyBoard />
 
                 <Caption id="pain-points" label="04 - Pain points → solutions" body="Each pain point from the research became one part of the app." />
                 <div className="pairs">

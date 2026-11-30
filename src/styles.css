@@ -369,6 +369,50 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .anno__text { margin-left: 30px !important; max-width: none; }
 }
 
+/* JourneyBoard: personas + journey maps on one board */
+.jb { display: flex; flex-direction: column; gap: 20px; padding: 28px; background: #f7f1e8; border-radius: 6px; }
+.jb__personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.jb__chip { align-self: flex-start; display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--c, #e8962e); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; }
+.jb__chip--plain { background: #2e1f1e; }
+.jb-card { display: flex; flex-direction: column; gap: 18px; padding: 22px; background: #fff; border-radius: 6px; }
+.jb-card__body { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; }
+.jb-card__who { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.jb-card__quote { position: relative; margin-bottom: 14px; padding: 9px 12px; border-radius: 10px; background: var(--c); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.jb-card__quote::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: var(--c); transform: rotate(45deg); }
+.jb-card__avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--c) 18%, #fff); color: var(--c); font-family: var(--display); font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+.jb-card__avatar--sm { display: inline-grid; width: 24px; height: 24px; font-size: 12px; margin: 0 8px 0 0; vertical-align: middle; }
+.jb-card__name { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.jb-card__meta { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.jb-card__lists { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.jb-card__story { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.jb-card__h { font-size: 13px; font-weight: 600; color: var(--c); margin-bottom: 3px; }
+.jb-card__list ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.jb-card__foot { margin-top: auto; padding: 14px 16px; background: #faf7f2; border-radius: 6px; }
+.jb__journeys { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #fff; border-radius: 6px; }
+.jb__scroll { overflow-x: auto; display: flex; flex-direction: column; gap: 30px; }
+.jr { min-width: 760px; }
+.jr__who { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.jr__grid { display: grid; grid-template-columns: 86px repeat(5, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+.jr__label { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); align-self: center; }
+.jr__label--sol { color: var(--c); }
+.jr__stage { padding: 7px 6px; border-radius: 4px; background: var(--c); color: #fff; font-size: 12px; font-weight: 600; text-align: center; line-height: 1.25; display: grid; place-items: center; }
+.jr__span { grid-column: 2 / -1; }
+.jr__curve { position: relative; height: 130px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.jr__curve svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jr__emoji { position: absolute; transform: translate(-50%, -50%); font-size: 24px; line-height: 1; }
+.jr__axis { position: absolute; left: 4px; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.jr__axis--top { top: 4px; }
+.jr__axis--bottom { bottom: 4px; }
+.jr__pain { padding: 10px; background: #faf7f2; border-radius: 4px; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+.jr__sol { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 4px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--ink); font-size: 12.5px; font-weight: 500; line-height: 1.4; text-align: center; }
+.jr__sol span { color: var(--c); font-weight: 700; }
+@media (max-width: 1199.98px) { .jb-card__body { grid-template-columns: 1fr; } }
+@media (max-width: 809.98px) {
+  .jb { padding: 14px; }
+  .jb__personas { grid-template-columns: 1fr; }
+  .jb__journeys { padding: 16px; }
+}
+
 /* booking me */
 .bm-cover { height: 520px; background: var(--surface); position: relative; overflow: hidden; }
 .bm-title { display: flex; flex-direction: column; gap: 12px; padding-top: 48px; }
