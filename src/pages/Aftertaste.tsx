@@ -13,7 +13,7 @@ const TOC = [
     { id: "research", label: "Research" },
     { id: "findings", label: "Key findings" },
     { id: "decisions", label: "Design decisions" },
-    { id: "prototype", label: "Prototype" },
+    { id: "design", label: "Final design" },
     { id: "outcome", label: "Outcome" },
     { id: "slides", label: "Slides" },
 ]
@@ -135,7 +135,7 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="prototype" label="05 - Prototype" body="A clickable Figma prototype of the main flow: from a fuzzy memory to a found dish, kept with its story." />
+                <Caption id="design" label="05 - Final design" body="High-fidelity Figma screens of the main flow: from a fuzzy memory to a found dish, kept with its story." />
 
                 <div className="feature feature--flip">
                     <div className="feature__shots"><img src={phone(2)} alt="Home feed screen" width={560} height={1149} loading="lazy" /></div>
@@ -187,7 +187,7 @@ export default function Aftertaste() {
                 <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
 
-                <Caption id="outcome" label="06 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
+                <Caption id="outcome" label="06 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched and branded set of high-fidelity screens, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
 
                 <Caption id="slides" label="07 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
                 <div className="deck" ref={deck}>
