@@ -2,6 +2,7 @@ import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../com
 import { BrandMark } from "../components/Marks"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
+import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
 import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
 
 const a = (f: string) => "/assets/aftertaste/" + f
@@ -42,19 +43,30 @@ const MARKET: [string, string, string, string][] = [
     ["Social apps", "Food content on Rednote, Instagram, Threads", "Fragmented conversations, no memory matching", "Low-commitment, memory-based connection at your own pace"],
 ]
 
-const FLOW: [number, string, string][] = [
-    [2, "Search by memory", "Start from what you remember, not a dish name."],
-    [3, "Ask with clues", "Add the taste, the place and roughly when. Clue chips do the structuring."],
-    [4, "Request goes live", "Your clues are pinned like notes, for others to follow the crumbs."],
-    [6, "Replies that reconnect", "People who know the taste reply with recipes and stories. Mark it found."],
+const d = (f: string) => a("doodles/" + f + ".png")
+
+// Sophia's story, step by step: [doodle, screen, title, what happens]
+const STORY: [string, number, string, string][] = [
+    ["cry", 1, "A craving hits", "Sophia misses the sweet, sticky snack her grandma bought her after school. She can't remember what it was called."],
+    ["chef", 2, "Search by memory", "Google needs a name. Aftertaste asks what she remembers instead."],
+    ["meiwei", 3, "Ask with clues", "She posts what she has: sweet, sticky, crispy, Changsha, around 2012."],
+    ["laugh", 6, "Someone knows it", "A stranger replies with the name, tang you ba ba, and her own grandma's recipe."],
+]
+const STORY_END: [string, number, string, string] = ["yum", 8, "Make it, keep it", "She cooks it, then saves the dish, the recipe and the story to her memory space."]
+
+const ASK_NOTES: Note[] = [
+    { side: "right", phone: 0, top: 23, dot: [91, 23], title: "A photo, if you have one", text: "Even a half-remembered picture gives people something to recognise." },
+    { side: "left", phone: 0, top: 47, dot: [9, 47], title: "Your own words", text: "The story comes first: who bought it for you, where, and why it matters." },
+    { side: "right", phone: 0, top: 65, dot: [91, 65], title: "Clue chips", text: "Sweet, sticky, crispy. Taste and texture become tags someone can match." },
+    { side: "left", phone: 0, top: 79, dot: [9, 79], title: "Where you had it", text: "Location tags (China, Changsha, Hunan) find people from the same place." },
 ]
 
-// numbered spots on the "Ask with clues" screen: [side, top % of the phone, x % of the phone, title, text]
-const NOTES: ["left" | "right", number, number, string, string][] = [
-    ["right", 23, 91, "A photo, if you have one", "Even a half-remembered picture gives people something to recognise."],
-    ["left", 47, 9, "Your own words", "The story comes first: who bought it for you, where, and why it matters."],
-    ["right", 65, 91, "Clue chips", "Sweet, sticky, crispy. Taste and texture become tags someone can match."],
-    ["left", 79, 9, "Where you had it", "Location tags (China, Changsha, Hunan) find people from the same place."],
+const REPLY_NOTES: Note[] = [
+    { side: "left", phone: 0, top: 30, dot: [8, 30], title: "Follow the crumbs", text: "Clues are pinned like notes on a board: ingredients, taste, where and when." },
+    { side: "left", phone: 0, top: 78, dot: [8, 80], title: "Replies under the clues", text: "Helpers read the clues and answer in the same place." },
+    { side: "right", phone: 1, top: 46, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
+    { side: "right", phone: 1, top: 64, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
+    { side: "right", phone: 1, top: 82, dot: [84, 71], title: "Mark as found", text: "Once the dish is found, the post says so and the search is closed." },
 ]
 
 export default function Aftertaste() {
@@ -72,8 +84,15 @@ export default function Aftertaste() {
                 info={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle 2026 · 2nd place"], ["Tools", "Figma", true]]}
             />
 
-            <div className="at-hero">
-                <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
+            <div className="at-intro">
+                <div className="at-intro__text">
+                    <span className="at-intro__logo" role="img" aria-label="Aftertaste, looking for home" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }} />
+                    <p className="t-body">A community app for the dishes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
+                    <p className="t-meta">Mobile app · Rekindle Designathon 2026 · 2nd place</p>
+                </div>
+                <div className="at-hero">
+                    <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
+                </div>
             </div>
 
             <div className="case-stack">
@@ -140,22 +159,24 @@ export default function Aftertaste() {
 
                 <div className="at-sub">
                     <p className="t-meta">The main flow</p>
-                    <h3 className="t-section">Finding a lost dish, step by step</h3>
+                    <h3 className="t-section">Finding a lost dish, with Sophia</h3>
                 </div>
                 <div className="flow">
-                    {FLOW.map(([n, title, text], i) => (
+                    {STORY.map(([doodle, n, title, text], i) => (
                         <div className="flow__step" key={title}>
+                            <img className="flow__doodle" src={d(doodle)} alt="" loading="lazy" />
                             <span className="flow__num">{i + 1}</span>
                             <p className="flow__title">{title}</p>
                             <p className="flow__text">{text}</p>
-                            <img src={phone(n)} alt={title + " screen"} width={560} height={1149} loading="lazy" />
+                            <img className="flow__screen" src={phone(n)} alt={title + " screen"} width={560} height={1149} loading="lazy" />
                         </div>
                     ))}
                     <div className="flow__step flow__step--end">
+                        <img className="flow__doodle" src={d(STORY_END[0])} alt="" loading="lazy" />
                         <span className="flow__num">5</span>
-                        <p className="flow__title">Keep it in your memory space</p>
-                        <p className="flow__text">The dish, the recipe and who you made it for, kept together in a scrapbook of your own.</p>
-                        <img src={phone(7)} alt="Memory space screen" width={560} height={1149} loading="lazy" />
+                        <p className="flow__title">{STORY_END[2]}</p>
+                        <p className="flow__text">{STORY_END[3]}</p>
+                        <img className="flow__screen" src={phone(STORY_END[1])} alt={STORY_END[2] + " screen"} width={560} height={1149} loading="lazy" />
                     </div>
                 </div>
 
@@ -164,22 +185,14 @@ export default function Aftertaste() {
                     <h3 className="t-section">Asking with clues</h3>
                     <p className="t-body">The hardest step is turning a feeling into something searchable. The request screen breaks a memory into parts anyone can respond to.</p>
                 </div>
-                <div className="anno">
-                    {(["left", "right"] as const).map((side) => (
-                        <div className={"anno__side anno__side--" + side} key={side}>
-                            {NOTES.map(([s, top, , title, text], i) => s === side && (
-                                <div className="anno__note" style={{ top: top + "%", order: i + 2 }} key={title}>
-                                    <p className="anno__title"><span className="anno__badge">{i + 1}</span>{title}</p>
-                                    <p className="anno__text">{text}</p>
-                                </div>
-                            ))}
-                        </div>
-                    ))}
-                    <div className="anno__phone">
-                        <img src={phone(3)} alt="Ask with clues screen" width={560} height={1149} loading="lazy" />
-                        {NOTES.map(([, top, x], i) => <span className="anno__badge anno__dot" style={{ top: top + "%", left: x + "%" }} key={i}>{i + 1}</span>)}
-                    </div>
+                <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+
+                <div className="at-sub">
+                    <p className="t-meta">A closer look</p>
+                    <h3 className="t-section">From clues to an answer</h3>
+                    <p className="t-body">Once a request is live, the post becomes a small board: the clues on top, the community underneath, and a clear moment when the dish is found.</p>
                 </div>
+                <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
                 <Caption id="identity" label="07 - Visual identity" body="We kept it warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine." />
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
