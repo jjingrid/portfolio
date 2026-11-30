@@ -71,7 +71,7 @@ export default function BookingMe() {
             </section>
 
             <section className="bm-section" id="testing">
-                <Caption label="05 - Testing" heading="15 screens, 8 rounds of testing." body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. We tested it one-on-one with 8 people, one per round, and changed it between rounds until 90% of tasks were completed." />
+                <Caption label="05 - Testing" heading="15 screens, 8 rounds of testing." body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. We tested it one-on-one with 8 people, one per round, and changed it between rounds. Across all 8 rounds, testers completed 90% of tasks on average." />
             </section>
 
             <section className="bm-section" id="next">
