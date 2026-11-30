@@ -1,38 +1,38 @@
 import * as React from "react"
 
 /**
- * Three phones (left, centre, right). Every few seconds the screens move along by one,
- * so the whole flow plays in order: 1 2 3 → 2 3 4 → … → 8 1 2.
+ * A little carousel of phones: three on show (left, centre, right). Every few seconds they all
+ * move one place to the left: right slides into the middle, the middle steps back to the left,
+ * the left one slips away, and the next screen comes in on the right. Plays the screens in order.
  */
 export default function PhoneTrio({ screens, seconds = 2.6, label }: { screens: string[]; seconds?: number; label: string }) {
     const [step, setStep] = React.useState(0)
     const ref = React.useRef<HTMLDivElement>(null)
+    const n = screens.length
 
     React.useEffect(() => {
         if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
-        let timer = 0
         let visible = true
         const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
         if (ref.current) io.observe(ref.current)
-        timer = window.setInterval(() => { if (visible && !document.hidden) setStep((s) => (s + 1) % screens.length) }, seconds * 1000)
+        const timer = window.setInterval(() => { if (visible && !document.hidden) setStep((s) => s + 1) }, seconds * 1000)
         return () => { clearInterval(timer); io.disconnect() }
-    }, [screens.length, seconds])
+    }, [seconds])
 
-    const slots = ["left", "centre", "right"]
+    // where each phone sits relative to the centre one
+    const place = (j: number) => {
+        const d = (((j - step) % n) + n) % n // 0 = centre, 1 = right, n-1 = left
+        if (d === 0) return "centre"
+        if (d === 1) return "right"
+        if (d === n - 1) return "left"
+        if (d === 2) return "next" // waiting off to the right
+        return "gone" // just left, or further back
+    }
+
     return (
         <div ref={ref} className="phone-trio" role="img" aria-label={label}>
-            {slots.map((slot, i) => (
-                <div key={slot} className={"phone-trio__slot phone-trio__slot--" + slot}>
-                    {screens.map((src, j) => (
-                        <img
-                            key={src}
-                            src={src}
-                            alt=""
-                            draggable={false}
-                            className={(step + i) % screens.length === j ? "is-on" : (step + i - 1 + screens.length) % screens.length === j ? "is-prev" : undefined}
-                        />
-                    ))}
-                </div>
+            {screens.map((src, j) => (
+                <img key={src} src={src} alt="" draggable={false} className={"phone-trio__phone is-" + place(j)} />
             ))}
         </div>
     )
