@@ -63,7 +63,11 @@ export function introWillPlay() {
 
 export default function Intro({ onReveal }: { onReveal?: () => void }) {
     const [state, setState] = React.useState<"off" | "play" | "close">(() => (introWillPlay() ? "play" : "off"))
-    React.useEffect(() => { if (state === "close") onReveal?.() }, [state])
+    React.useEffect(() => {
+        if (state !== "close") return
+        const t = window.setTimeout(() => onReveal?.(), 60)
+        return () => clearTimeout(t)
+    }, [state])
     const list = React.useMemo(pieces, [])
 
     React.useEffect(() => {
@@ -74,7 +78,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
     }, [state === "off"])
     React.useEffect(() => {
         if (state !== "close") return
-        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, 820)
+        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, 720)
         return () => clearTimeout(t)
     }, [state])
 
