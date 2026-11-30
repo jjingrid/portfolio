@@ -89,7 +89,7 @@ export default function Aftertaste() {
                         <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
                     </div>
                 </div>
-                <Info items={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle 2026 · 2nd place"], ["Tools", "Figma", true]]} />
+                <Info items={[["My role", "Research\nUI design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day\nRekindle Designathon @University of Waterloo\n2nd place"], ["Tools", "Figma", true]]} />
             </section>
 
             <div className="case-stack at-stack">
