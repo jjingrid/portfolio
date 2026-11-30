@@ -9,15 +9,15 @@ const phone = (n: number) => a("phone-" + n + ".webp")
 
 const TOC = [
     { id: "overview", label: "Overview" },
-    { id: "challenge", label: "The challenge" },
-    { id: "problem", label: "The problem" },
-    { id: "users", label: "Who it's for" },
-    { id: "pain-points", label: "What we designed for" },
-    { id: "market", label: "What's out there" },
+    { id: "challenge", label: "Challenge" },
+    { id: "problem", label: "Problem" },
+    { id: "users", label: "Personas & journeys" },
+    { id: "pain-points", label: "Pain points" },
+    { id: "market", label: "Competitive analysis" },
     { id: "features", label: "Key features" },
     { id: "identity", label: "Visual identity" },
     { id: "outcome", label: "Outcome" },
-    { id: "slides", label: "The deck" },
+    { id: "slides", label: "Slides" },
 ]
 
 const STATS: [string, string, string][] = [
@@ -77,10 +77,10 @@ export default function Aftertaste() {
             </div>
 
             <div className="case-stack">
-                <Caption id="challenge" label="01 - The challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
+                <Caption id="challenge" label="01 - Challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
                 <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
 
-                <Caption id="problem" label="02 - The problem" body="We wrote eight problem statements, from newcomers who can't find familiar food to families whose recipes were never written down, and narrowed them to one:" />
+                <Caption id="problem" label="02 - Problem" body="We wrote eight problem statements, from newcomers who can't find familiar food to families whose recipes were never written down, and narrowed them to one:" />
                 <p className="at-statement">People living away from home struggle to recreate the dishes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
                 <div className="grid-3">
                     {STATS.map(([n, text, src]) => (
@@ -92,10 +92,10 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="users" label="03 - Who it's for" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
+                <Caption id="users" label="03 - Personas & journeys" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
                 <JourneyBoard />
 
-                <Caption id="pain-points" label="04 - What we designed for" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
+                <Caption id="pain-points" label="04 - Pain points" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
                 <div className="pairs">
                     {PAIRS.map(([pain, title, body], i) => (
                         <div key={title}>
@@ -107,7 +107,7 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="market" label="05 - What's out there" body="Every tool we looked at either needs a name to start with, or stops once the dish is found. None of them connect you to the people who share the memory." />
+                <Caption id="market" label="05 - Competitive analysis" body="Every tool we looked at either needs a name to start with, or stops once the dish is found. None of them connect you to the people who share the memory." />
                 <div className="cmp">
                     <table>
                         <thead><tr><th>Solution</th><th>What it offers</th><th>Where it falls short</th><th>Our opportunity</th></tr></thead>
@@ -177,7 +177,7 @@ export default function Aftertaste() {
 
                 <Caption id="outcome" label="08 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes." />
 
-                <Caption id="slides" label="09 - The deck" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
+                <Caption id="slides" label="09 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
                 <div className="deck" ref={deck}>
                     {Array.from({ length: 19 }, (_, i) => {
                         const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
