@@ -12,8 +12,8 @@ const CURRENTLY = [
     "Tumbler on Spotify | humming Tumbler",
 ]
 
-// homepage first, then the flow in order (screen 1, the story of the day, comes round last)
-const AFTERTASTE_SCREENS = [2, 3, 4, 5, 6, 7, 8, 1].map((n) => "/assets/aftertaste/phone-" + n + ".webp")
+// starts on the story of the day (the app's homepage) in the middle, then the flow in order
+const AFTERTASTE_SCREENS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "/assets/aftertaste/phone-" + n + ".webp")
 
 const rise = (delay: number, y: number) => ({ animationDelay: delay + "s", "--rise": y + "px" }) as React.CSSProperties
 
