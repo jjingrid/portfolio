@@ -585,3 +585,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btt.is-on { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 760px) { .btt { right: 14px; bottom: 14px; } }
 .btt.is-on.is-lifted { transform: translateY(-64px); }
+
+/* Opening animation (once per visit) */
+.intro { position: fixed; inset: 0; z-index: 1000; background: #fff; display: grid; place-items: center; cursor: pointer; clip-path: circle(150% at 50% 50%); }
+.intro.is-closing { clip-path: circle(0% at 50% 50%); transition: clip-path .55s cubic-bezier(.7, 0, .3, 1); }
+.intro__confetti { position: absolute; inset: 0; pointer-events: none; }
+.intro__piece { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)) scale(0); animation: introPop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.intro__piece img, .intro__piece svg { display: block; }
+@keyframes introPop { from { transform: translate(-50%, -50%) rotate(0deg) scale(0); } to { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } }
+.intro__center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.intro__name { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); opacity: 0; animation: introUp .4s .5s ease-out both; }
+.intro__name span { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); }
+@keyframes introUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.intro__circle { position: relative; width: 124px; height: 124px; }
+.intro__circle svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.intro__circle circle { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 100; stroke-dashoffset: 100; animation: introDraw .45s ease-in-out forwards; }
+@keyframes introDraw { to { stroke-dashoffset: 0; } }
+.intro__circle img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 50%; object-fit: cover; transform: scale(0); animation: introPhoto .4s .42s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+@keyframes introPhoto { to { transform: scale(1); } }
+@media (max-width: 760px) { .intro__name { font-size: 30px; } .intro__circle { width: 104px; height: 104px; } .intro__piece { zoom: .75; } }

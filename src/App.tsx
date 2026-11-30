@@ -8,6 +8,7 @@ import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
 import BackToTop from "./components/BackToTop"
+import Intro from "./components/Intro"
 
 const NAME = "Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
@@ -42,6 +43,7 @@ export default function App() {
         <>
             <Page key={path} />
             <BackToTop />
+            <Intro />
         </>
     )
 }
