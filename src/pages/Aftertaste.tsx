@@ -11,9 +11,9 @@ const TOC = [
     { id: "overview", label: "Overview" },
     { id: "challenge", label: "Challenge" },
     { id: "research", label: "Research" },
-    { id: "users", label: "Who it’s for" },
-    { id: "findings", label: "Findings → decisions" },
-    { id: "features", label: "The prototype" },
+    { id: "users", label: "Personas & journeys" },
+    { id: "findings", label: "Pain points & solutions" },
+    { id: "features", label: "Key features" },
     { id: "identity", label: "Visual identity" },
     { id: "outcome", label: "Outcome" },
     { id: "slides", label: "Slides" },
@@ -119,10 +119,10 @@ export default function Aftertaste() {
                     </table>
                 </div>
 
-                <Caption id="users" label="03 - Who it’s for" body="From the research we drew two personas. Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
+                <Caption id="users" label="03 - Personas & journeys" body="From the research we drew two personas. Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
                 <JourneyBoard />
 
-                <Caption id="findings" label="04 - Findings → decisions" body="Across both journeys, the same four problems kept coming up. Each one became a design decision." />
+                <Caption id="findings" label="04 - Pain points & solutions" body="Across both journeys, the same four problems kept coming up. Each one became a design decision." />
                 <div className="pairs">
                     {PAIRS.map(([pain, title, body], i) => (
                         <div key={title}>
@@ -134,7 +134,7 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="features" label="05 - The prototype" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
+                <Caption id="features" label="05 - Key features" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
                 <div className="feature">
                     <div className="feature__shots"><img src={phone(1)} alt="Story of the day screen" width={560} height={1149} loading="lazy" /></div>
                     <div className="feature__text">
