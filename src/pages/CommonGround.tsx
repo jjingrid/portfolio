@@ -54,23 +54,23 @@ export default function CommonGround() {
             <CaseHead
                 label="Brand Identity · DesignJam · 1st place"
                 title="Common Ground"
-                intro={"7.5 hours, one brief, a team of three. At UDesign’s first DesignJam, we were asked to brand Common Ground: a café between U of T and TMU for students and young creatives who need somewhere to go that isn’t the library and isn’t home.\n\nWe started from the name. Common ground is where people meet halfway, so we built the whole brand around that moment of meeting. It took 1st place.\n\nThe logo, cup sleeve, Instagram, poster and brand guidelines were made together as a team. The website homepage was my part."}
-                info={[["My role", "Website homepage", true], ["Team", "Ron Luo\nWendy Su"], ["Timeline", "7.5 hours\nDesignJam 2026"], ["Tools", "Figma\nIllustrator", true]]}
+                intro={"7.5 hours, one brief, a team of three. At UDesign’s first DesignJam, we were asked to brand Common Ground: a café between U of T and TMU for students and young creatives who need somewhere to go that isn’t the library and isn’t home.\n\nWe started from the name. Common ground is where people meet halfway, so we built the whole brand around that moment of meeting. It took 1st place."}
+                info={[["My role", "Web Design", true], ["Team", "Ron Luo\nWendy Su"], ["Timeline", "7.5 hours\nDesignJam 2026"], ["Tools", "Figma\nIllustrator", true]]}
             />
 
             <div className="case-cover">
-                <Caption first id="logo" label="01 - Logo · Team work" body="The idea was hiding in the name. Look at the double “m” and it becomes three people holding hands. That one gesture carries the brand, from the full wordmark to a side-by-side lockup to an icon that stands on its own, in four colourways." />
+                <Caption first id="logo" label="01 - Logo" body="The idea was hiding in the name. Look at the double “m” and it becomes three people holding hands. That one gesture carries the brand, from the full wordmark to a side-by-side lockup to an icon that stands on its own, in four colourways." />
                 <LogoCycle image={LOGO} cols={4} rows={3} seconds={2.8} gap={16} zoom={1.35} tileRatio={1.34} order="1,3,2,4" alt="Common Ground logo system" />
             </div>
 
             <div className="case-stack">
-                <Caption id="sleeve" label="02 - Cup sleeve · Team work" body="In a café, the first thing you hold is the cup. The sleeve puts the logo on one side and the doodles on the other, so whichever way you turn it, it still says Common Ground. Try wrapping it yourself." />
+                <Caption id="sleeve" label="02 - Cup sleeve" body="In a café, the first thing you hold is the cup. The sleeve puts the logo on one side and the doodles on the other, so whichever way you turn it, it still says Common Ground. Try wrapping it yourself." />
                 <div className="sleeves">
                     <div><SleeveWrap mode="interactive" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={36} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee sleeve wrapping onto a coffee cup" /></div>
                     <div><SleeveWrap mode="showcase" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee cup with its sleeve, turning" /></div>
                 </div>
 
-                <Caption id="instagram" label="03 - Instagram · Team work" body="A new café has to exist where students already are: their phones. The feed mixes the logo, the doodles and the space, and the opening story gives them a reason to come by: a free small drink with any pastry." />
+                <Caption id="instagram" label="03 - Instagram" body="A new café has to exist where students already are: their phones. The feed mixes the logo, the doodles and the space, and the opening story gives them a reason to come by: a free small drink with any pastry." />
                 <div className="phones">
                     <div><IgProfile
                         posts={IG} highlights={HIGHLIGHTS} highlightNames="Menu, Events, Space, Team"
@@ -92,20 +92,15 @@ export default function CommonGround() {
                 </div>
                 <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
 
-                <Caption id="poster" label="04 - Poster · Team work" body="Then the brand steps outside. The grand-opening poster layers café photos and polaroids over the brand orange, with the offer, the date and the address, for anyone walking past on St. George." />
+                <Caption id="poster" label="04 - Poster" body="Then the brand steps outside. The grand-opening poster layers café photos and polaroids over the brand orange, with the offer, the date and the address, for anyone walking past on St. George." />
                 <div className="poster-row">
                     <img className="poster-flat" src="/assets/common-ground/poster.jpg" alt="Common Ground grand opening poster" loading="lazy" />
                 </div>
 
-                <Caption id="website" label="05 - Website · My part" body="The brief gave us the words and a checklist. My job was to turn the brand into a homepage that feels joyful and friendly, a place students would want to walk into. Three decisions did most of the work:" />
-                <ol className="cg-decisions">
-                    <li><b>One voice with the logo.</b> I set the headings in the logo’s typeface, so the site reads like the same brand you see on the window and the cup.</li>
-                    <li><b>The logo’s colours on an off-white base.</b> Yellow, purple and blue appear as small accents on off-white so they pop, and orange is kept for the one thing we want you to click.</li>
-                    <li><b>Hand-drawn doodles.</b> A nod to the team’s inspiration, HEYTEA’s hand-drawn style, they make the page feel made by people, not a template. A squiggle even walks you from the address to the map.</li>
-                </ol>
+                <Caption id="website" label="05 - Website" body="The brief gave us the words and a checklist. My job was to make it feel joyful and friendly, a place students would want to walk into. Scroll inside the screen and the little design decisions pop out as you go." />
                 <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
 
-                <Caption id="guidelines" label="06 - Brand guidelines · Team work" body="Everything came together in the 13-slide deck we presented to the judges: the concept, the mark, colour, type and every application. Scroll through it the way they saw it." />
+                <Caption id="guidelines" label="06 - Brand guidelines" body="Everything came together in the 13-slide deck we presented to the judges: the concept, the mark, colour, type and every application. Scroll through it the way they saw it." />
                 <div className="deck" ref={deck}>
                     {SLIDES.map((s, i) => <img key={s} src={img(s)} alt={"Brand guidelines, slide " + (i + 1)} loading="lazy" draggable={false} />)}
                 </div>

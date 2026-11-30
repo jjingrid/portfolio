@@ -585,5 +585,3 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btt.is-on { opacity: 1; transform: none; pointer-events: auto; }
 @media (max-width: 760px) { .btt { right: 14px; bottom: 14px; } }
 .btt.is-on.is-lifted { transform: translateY(-64px); }
-.cg-decisions { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; }
-.cg-decisions b { font-weight: 600; }
