@@ -23,6 +23,7 @@ export default function Home() {
             <section className="intro" id="top">
                 <nav className="intro__bar">
                     <a className="brand-link" href="/work">Work</a>
+                    <a className="brand-link" href="/play">Play</a>
                     <a className="brand-link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                     <a className="brand-link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
                 </nav>

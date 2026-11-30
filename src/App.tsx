@@ -2,6 +2,7 @@ import * as React from "react"
 import { usePath } from "./lib/router"
 import Home from "./pages/Home"
 import Work from "./pages/Work"
+import Play from "./pages/Play"
 import About from "./pages/About"
 import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
@@ -14,6 +15,7 @@ const NAME = "Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
     "/": { page: Home, title: NAME },
     "/work": { page: Work, title: "Work" },
+    "/play": { page: Play, title: "Play" },
     "/about": { page: About, title: "About" },
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
     "/work/twin-paths-of-fate": { page: TwinPaths, title: "Twin Paths of Fate" },
