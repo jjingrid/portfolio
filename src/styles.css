@@ -289,6 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .at-intro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
 .at-intro + .info { padding-top: 8px; }
+.at-stack { padding-top: 0; }
 .at-hero .phone-trio__phone { height: 86%; }
 .at-intro__text { display: flex; flex-direction: column; gap: 20px; }
 .at-intro__text .t-body p + p { margin-top: 14px; }
