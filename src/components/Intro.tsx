@@ -52,16 +52,20 @@ function Shape({ p, i }: { p: Piece; i: number }) {
     )
 }
 
-export default function Intro() {
-    const [state, setState] = React.useState<"off" | "play" | "close">(() => {
-        try {
-            if (typeof window === "undefined") return "off"
-            if (window.location.pathname !== "/") return "off"
-            if (sessionStorage.getItem(KEY)) return "off"
-            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "off"
-            return "play"
-        } catch (e) { return "off" }
-    })
+/** Whether the opening animation will play on this page load. */
+export function introWillPlay() {
+    try {
+        if (typeof window === "undefined") return false
+        if (window.location.pathname !== "/") return false
+        if (sessionStorage.getItem(KEY)) return false
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
+        return true
+    } catch (e) { return false }
+}
+
+export default function Intro({ onReveal }: { onReveal?: () => void }) {
+    const [state, setState] = React.useState<"off" | "play" | "close">(() => (introWillPlay() ? "play" : "off"))
+    React.useEffect(() => { if (state === "close") onReveal?.() }, [state])
     const list = React.useMemo(pieces, [])
 
     React.useEffect(() => {

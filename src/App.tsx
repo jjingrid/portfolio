@@ -8,7 +8,7 @@ import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
 import BackToTop from "./components/BackToTop"
-import Intro from "./components/Intro"
+import Intro, { introWillPlay } from "./components/Intro"
 
 const NAME = "Ingrid Jiang"
 const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> = {
@@ -38,12 +38,14 @@ export default function App() {
     const route = ROUTES[path]
     React.useEffect(() => { document.title = route ? route.title : "Not found" }, [route])
     const Page = route ? route.page : NotFound
+    // while the opening animation plays, hold the page back so its own animations start after it
+    const [ready, setReady] = React.useState(() => !introWillPlay())
     // key: every page starts fresh (state, animations) like a real page load
     return (
         <>
-            <Page key={path} />
+            {ready && <Page key={path} />}
             <BackToTop />
-            <Intro />
+            <Intro onReveal={() => setReady(true)} />
         </>
     )
 }
