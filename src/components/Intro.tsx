@@ -27,7 +27,7 @@ function pieces(): Piece[] {
         if (Math.abs(x - 50) < 17 && Math.abs(y - 50) < 24) continue
         if (out.some((p) => Math.hypot((p.x - x) * 1.6, p.y - y) < 10)) continue
         const n = out.length
-        out.push({ x, y, r: Math.round(rnd() * 80 - 40), s: 1.1 + rnd() * 0.6, d: 0.5 + rnd() * 0.45, kind: kinds[n % kinds.length], c: COLORS[n % COLORS.length] })
+        out.push({ x, y, r: Math.round(rnd() * 80 - 40), s: 1.1 + rnd() * 0.6, d: 1.0 + rnd() * 0.7, kind: kinds[n % kinds.length], c: COLORS[n % COLORS.length] })
     }
     // spread the doodles evenly around the middle: every 4th piece by angle
     const byAngle = [...out].sort((p, q) => Math.atan2(p.y - 50, p.x - 50) - Math.atan2(q.y - 50, q.x - 50))
@@ -72,12 +72,12 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
         if (state === "off") return
         try { sessionStorage.setItem(KEY, "1") } catch (e) {}
         document.documentElement.style.overflow = "hidden"
-        const t1 = window.setTimeout(() => setState("close"), state === "play" ? 1900 : 0)
+        const t1 = window.setTimeout(() => setState("close"), state === "play" ? 3000 : 0)
         return () => { clearTimeout(t1) }
     }, [state === "off"])
     React.useEffect(() => {
         if (state !== "close") return
-        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, 560)
+        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, 820)
         return () => clearTimeout(t)
     }, [state])
 
