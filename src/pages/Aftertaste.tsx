@@ -23,26 +23,6 @@ const STATS: [string, string, string][] = [
     ["10%", "more self-reported loneliness among immigrants than among people born here.", "Statistics Canada, General Social Survey 2018"],
 ]
 
-type Persona = { name: string; role: string; meta: string; story: string; goal: string; pains: string[] }
-const PERSONAS: Persona[] = [
-    {
-        name: "Sophia",
-        role: "The Seeker",
-        meta: "23 · University student · Recently moved to Canada",
-        story: "She craves the dishes she grew up with, but only remembers fragments: a flavour, a texture, the moment she ate it.",
-        goal: "Rediscover childhood dishes and recreate them away from home.",
-        pains: ["Can't remember dish names or ingredients", "Family recipes were never written down", "Online recipes don't match her memory"],
-    },
-    {
-        name: "Phoebe",
-        role: "The Provider",
-        meta: "45 · Working professional · Long-term immigrant, grew up in China",
-        story: "She has spent years recreating the dishes of her childhood, and photographs every one she gets right.",
-        goal: "Keep the stories behind her recipes and help others find familiar flavours.",
-        pains: ["Recipes are scattered across notes and photos", "The memories behind them rarely get saved", "Few people around her relate"],
-    },
-]
-
 const PAIRS: [string, string, string][] = [
     ["I remember the taste, not the name, so searches come up empty.", "Search by memory", "Describe what you remember: the taste, the place, when you last had it. No dish name needed."],
     ["Online recipes are generic. They never taste like home.", "Ask the people who remember", "Post your clues and people who grew up with the same food reply with their own family version."],
@@ -128,22 +108,10 @@ export default function Aftertaste() {
                 </div>
 
                 <Caption id="users" label="03 - Who it's for" body="Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
-                <div className="grid-2">
-                    {PERSONAS.map((p) => (
-                        <div className="persona" key={p.name}>
-                            <div>
-                                <p className="t-title">{p.name}, {p.role}</p>
-                                <p className="t-meta">{p.meta}</p>
-                            </div>
-                            <p className="t-muted ink">{p.story}</p>
-                            <div className="persona__row"><p className="t-meta">Goal</p><p className="t-muted ink">{p.goal}</p></div>
-                            <div className="persona__row">
-                                <p className="t-meta">Pain points</p>
-                                <ul>{p.pains.map((x) => <li key={x}>{x}</li>)}</ul>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                <img className="fig at-fig" src={a("persona-sophia.jpg")} alt="Persona: Sophia, the Seeker" loading="lazy" />
+                <img className="fig at-fig" src={a("persona-phoebe.jpg")} alt="Persona: Phoebe, the Provider" loading="lazy" />
+                <img className="fig at-fig" src={a("journey-sophia.jpg")} alt="Sophia's journey map" loading="lazy" />
+                <img className="fig at-fig" src={a("journey-phoebe.jpg")} alt="Phoebe's journey map" loading="lazy" />
 
                 <Caption id="pain-points" label="04 - Pain points → solutions" body="Each pain point from the research became one part of the app." />
                 <div className="pairs">
