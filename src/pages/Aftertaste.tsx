@@ -11,18 +11,17 @@ const TOC = [
     { id: "overview", label: "Overview" },
     { id: "challenge", label: "Challenge" },
     { id: "research", label: "Research" },
-    { id: "users", label: "Personas & journeys" },
-    { id: "findings", label: "Pain points & solutions" },
-    { id: "features", label: "Key features" },
-    { id: "identity", label: "Visual identity" },
+    { id: "findings", label: "Key findings" },
+    { id: "decisions", label: "Design decisions" },
+    { id: "prototype", label: "Prototype" },
     { id: "outcome", label: "Outcome" },
     { id: "slides", label: "Slides" },
 ]
 
-const STATS: [string, string, string][] = [
-    ["1 in 3", "Ontarians was born outside Canada.", "Statistics Canada, 2021 Census"],
-    ["19", "studies show food nostalgia is one of the strongest triggers for feeling connected to others.", "Frankenbach et al., 2021; Reid et al., 2023"],
-    ["10%", "more self-reported loneliness among immigrants than among people born here.", "Statistics Canada, General Social Survey 2018"],
+const STATS: [string, string, string, string][] = [
+    ["Nearly 1 in 3", "Ontarians was born outside Canada.", "Statistics Canada, 2021 Census", "https://www150.statcan.gc.ca/n1/daily-quotidien/221026/dq221026a-eng.htm"],
+    ["19", "studies show food nostalgia is one of the strongest triggers for feeling connected to others.", "Frankenbach et al., 2021; Reid et al., 2023", "https://eprints.soton.ac.uk/441153/2/Frankenbach_et_al._2021_EJP.pdf"],
+    ["10%", "more self-reported loneliness among immigrants than among people born here.", "Statistics Canada, General Social Survey 2018", "https://www150.statcan.gc.ca/n1/pub/36-28-0001/2021007/article/00001-eng.htm"],
 ]
 
 const PAIRS: [string, string, string][] = [
@@ -59,13 +58,6 @@ const ASK_NOTES: Note[] = [
     { side: "left", phone: 0, top: 79, dot: [9, 79], title: "Where you had it", text: "Location tags (China, Changsha, Hunan) find people from the same place." },
 ]
 
-const REPLY_NOTES: Note[] = [
-    { side: "left", phone: 0, top: 30, dot: [8, 30], title: "Follow the crumbs", text: "Clues are pinned like notes on a board: ingredients, taste, where and when." },
-    { side: "left", phone: 0, top: 78, dot: [8, 80], title: "Replies under the clues", text: "Helpers read the clues and answer in the same place." },
-    { side: "right", phone: 1, top: 46, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
-    { side: "right", phone: 1, top: 64, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
-    { side: "right", phone: 1, top: 82, dot: [84, 71], title: "Mark as found", text: "Once the dish is found, the post says so and the search is closed." },
-]
 
 export default function Aftertaste() {
     const deck = useRowScroll<HTMLDivElement>()
@@ -95,14 +87,15 @@ export default function Aftertaste() {
                 <Caption first id="challenge" label="01 - Challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
                 <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
 
-                <Caption id="research" label="02 - Research" body="With one day, our research was secondary: published data and studies, plus a review of six tools people already use to find food. We wrote eight problem statements, from newcomers who can't find familiar food to families whose recipes were never written down, and narrowed them to one:" />
+                <Caption id="research" label="02 - Research" body="We had one day, so all of our research was secondary. We did two things: desk research into published data and studies, and a competitive analysis of six tools people already use to find food." />
+                <div className="at-sub"><p className="t-meta">Desk research</p><h3 className="t-section">The numbers behind the problem</h3><p className="t-body">We wrote eight problem statements, from newcomers who can’t find familiar food to families whose recipes were never written down, and narrowed them to one:</p></div>
                 <p className="at-statement">People living away from home struggle to recreate the dishes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
                 <div className="grid-3">
-                    {STATS.map(([n, text, src]) => (
+                    {STATS.map(([n, text, src, href]) => (
                         <div className="stat" key={n}>
                             <p className="t-section">{n}</p>
                             <p className="t-muted ink">{text}</p>
-                            <p className="t-meta">{src}</p>
+                            <a className="t-meta at-src" href={href} target="_blank" rel="noopener">{src} ↗</a>
                         </div>
                     ))}
                 </div>
@@ -119,10 +112,10 @@ export default function Aftertaste() {
                     </table>
                 </div>
 
-                <Caption id="users" label="03 - Personas & journeys" body="From the research we drew two personas. Two people on either side of the same problem: one is looking for a dish, the other holds the recipe. Both of their journeys dip at the same point, when a memory has to become something you can search for." />
+                <Caption id="findings" label="03 - Key findings" body="We turned the research into two personas, one looking for a dish and one holding the recipe, and mapped their journeys. Both dip at the same point: when a memory has to become something you can search for." />
                 <JourneyBoard />
 
-                <Caption id="findings" label="04 - Pain points & solutions" body="Across both journeys, the same four problems kept coming up. Each one became a design decision." />
+                <Caption id="decisions" label="04 - Design decisions" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
                 <div className="pairs">
                     {PAIRS.map(([pain, title, body], i) => (
                         <div key={title}>
@@ -134,24 +127,7 @@ export default function Aftertaste() {
                     ))}
                 </div>
 
-                <Caption id="features" label="05 - Key features" body="It opens on a story, walks you from a fuzzy memory to a found dish, and keeps what you find." />
-                <div className="feature">
-                    <div className="feature__shots"><img src={phone(1)} alt="Story of the day screen" width={560} height={1149} loading="lazy" /></div>
-                    <div className="feature__text">
-                        <p className="t-meta">It opens on a story</p>
-                        <h3 className="t-section">Story of the day</h3>
-                        <p className="t-body">The app opens on one person's food memory, shown as a Polaroid: a street snack from Shanghai, the vendor, the story. It sets the tone before you search for anything, and reminds you that someone else misses a taste too.</p>
-                    </div>
-                </div>
-
-                <div className="feature feature--flip">
-                    <div className="feature__shots"><img src={phone(2)} alt="Home feed screen" width={560} height={1149} loading="lazy" /></div>
-                    <div className="feature__text">
-                        <p className="t-meta">Every dish has a story</p>
-                        <h3 className="t-section">Recipes that come with a memory</h3>
-                        <p className="t-body">On the home feed, every dish is posted with the memory behind it. Grandma's scallion pancakes come with the smell of her kitchen in the morning. Cards marked Recipe &amp; Story share both the recipe and the story; cards marked Help me remember are still waiting for someone who knows.</p>
-                    </div>
-                </div>
+                <Caption id="prototype" label="05 - Prototype" body="A clickable Figma prototype of the main flow: from a fuzzy memory to a found dish, kept with its story." />
 
                 <div className="at-sub">
                     <p className="t-meta">The main flow</p>
@@ -183,19 +159,12 @@ export default function Aftertaste() {
                 </div>
                 <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
 
-                <div className="at-sub">
-                    <p className="t-meta">A closer look</p>
-                    <h3 className="t-section">From clues to an answer</h3>
-                    <p className="t-body">Once a request is live, the post becomes a small board: the clues on top, the community underneath, and a clear moment when the dish is found.</p>
-                </div>
-                <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
-
-                <Caption id="identity" label="06 - Visual identity" body="We kept it warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine." />
+                <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
 
-                <Caption id="outcome" label="07 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
+                <Caption id="outcome" label="06 - Outcome" body="We placed 2nd at Rekindle. In one day we went from a broad prompt to a researched, branded and clickable app, and presented it to the judges in four minutes. We didn’t have time to test it with users, so this is a concept, not a validated design. Usability testing with people living away from home would be the next step." />
 
-                <Caption id="slides" label="08 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
+                <Caption id="slides" label="07 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
                 <div className="deck" ref={deck}>
                     {Array.from({ length: 19 }, (_, i) => {
                         const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
