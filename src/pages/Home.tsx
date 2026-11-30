@@ -34,11 +34,13 @@ export default function Home() {
                             <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
                             <span className="intro__jiang">
                                 Jiang
-                                <a className="intro__photo" href="/about" aria-label="About me">
-                                    <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
-                                </a>
-                                <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
-                                <span className="bubble bubble--2">click me!</span>
+                                <span className="intro__photo-wrap">
+                                    <a className="intro__photo" href="/about" aria-label="About me">
+                                        <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
+                                    </a>
+                                    <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
+                                    <span className="bubble bubble--2">click me!</span>
+                                </span>
                             </span>
                         </h1>
                     </div>
