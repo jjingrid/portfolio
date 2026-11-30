@@ -59,7 +59,7 @@ export default function Home() {
                     <h2 className="selected__title">Selected work</h2>
                     <div className="selected__list">
                         <article className="work-row">
-                            <div className="work-row__cover" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: "url(" + img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg") + ")" }} />
+                            <div className="work-row__cover work-row__cover--store" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: "url(" + img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg") + ")" }} />
                             <div className="work-row__body">
                                 <h3 className="work-row__title">Common Ground</h3>
                                 <p className="work-row__desc">A full café brand identity, built in 7.5 hours. 1st place at DesignJam 2026.</p>
