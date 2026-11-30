@@ -41,7 +41,7 @@ export default function Aftertaste() {
         <CaseLayout
             letter="A"
             toc={TOC}
-            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 291" color="#F79A1B" opacity={0.14} rotate={-8} shiftX={0} shiftY={22} scale={86} /></div>}
+            decor={<div className="case__decor" style={{ width: 720, height: 460 }}><BrandMark src={aftertasteMark} ratio="1024 / 291" color="#2E1F1E" opacity={0.08} rotate={-8} shiftX={0} shiftY={22} scale={86} /></div>}
         >
             <CaseHead
                 label="UX Design · Designathon · 2nd place"
