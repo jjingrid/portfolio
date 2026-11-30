@@ -29,11 +29,11 @@ const PERSONAS: Persona[] = [
         color: "#e8962e",
         quote: "Reconnect with the past through taste.",
         meta: ["23 · University student", "Recently moved to Canada"],
-        story: "Away from her family, she craves the dishes she grew up eating, but only remembers fragments of their flavours, textures and the moments around them.",
-        goals: ["Rediscover childhood dishes", "Recreate familiar flavours away from home", "Reconnect with her cultural roots"],
+        story: "Away from her family, she craves the recipes she grew up eating, but only remembers fragments of their flavours, textures and the moments around them.",
+        goals: ["Rediscover childhood recipes", "Recreate familiar flavours away from home", "Reconnect with her cultural roots"],
         needs: ["Memory-based recipe discovery", "Authentic, personal recipe variations", "Accessible cooking instructions"],
-        pains: ["Can't remember dish names or ingredients", "Family recipes are often undocumented", "Online recipes don't match her memories"],
-        behaviour: ["Searches online with vague descriptions", "Asks family members for recipes", "Tries different versions of familiar dishes"],
+        pains: ["Can't remember recipe names or ingredients", "Family recipes are often undocumented", "Online recipes don't match her memories"],
+        behaviour: ["Searches online with vague descriptions", "Asks family members for recipes", "Tries different versions of familiar recipes"],
     },
     {
         key: "phoebe",
@@ -43,28 +43,28 @@ const PERSONAS: Persona[] = [
         color: "#8f9d33",
         quote: "Preserve the past and pass it forward.",
         meta: ["45 · Working professional", "Long-term immigrant, grew up in China"],
-        story: "She loves recreating dishes from her childhood and photographs every one she gets right, but her recipes and memories are scattered across different places.",
-        goals: ["Document rediscovered childhood recipes", "Preserve the stories behind meaningful dishes", "Help others rediscover familiar flavours"],
-        needs: ["Easy recipe and memory documentation", "A personal collection of meaningful dishes", "A community with shared cultural memories"],
+        story: "She loves recreating recipes from her childhood and photographs every one she gets right, but her recipes and memories are scattered across different places.",
+        goals: ["Document rediscovered childhood recipes", "Preserve the stories behind meaningful recipes", "Help others rediscover familiar flavours"],
+        needs: ["Easy recipe and memory documentation", "A personal collection of meaningful recipes", "A community with shared cultural memories"],
         pains: ["Recipes are scattered across notes and photos", "Emotional memories are rarely saved with recipes", "Few chances to share with people who relate"],
-        behaviour: ["Photographs homemade dishes", "Experiments with traditional recipes", "Shares food discoveries with friends and family"],
+        behaviour: ["Photographs every recipe she makes", "Experiments with traditional recipes", "Shares food discoveries with friends and family"],
     },
 ]
 
 const JOURNEYS: Record<string, Stage[]> = {
     sophia: [
-        { name: "Nostalgic trigger", emoji: "🥹", mood: 0.82, pain: "Limited recollection of the dish", solution: "Story of the day sparks and shares memories" },
+        { name: "Nostalgic trigger", emoji: "🥹", mood: 0.82, pain: "Limited recollection of the recipe", solution: "Story of the day sparks and shares memories" },
         { name: "Search online", emoji: "🤔", mood: 0.74, pain: "Hard to search without knowing the name", solution: "Search by memory: taste, place, when" },
         { name: "Compare recipes", emoji: "😞", mood: 0.12, pain: "Too many variations, no personal context", solution: "Replies from people who share the memory" },
-        { name: "Recreate the dish", emoji: "😐", mood: 0.4, pain: "Unfamiliar ingredients, unclear instructions", solution: "Family versions shared as recipe & story" },
+        { name: "Recreate the recipe", emoji: "😐", mood: 0.4, pain: "Unfamiliar ingredients, unclear instructions", solution: "Family versions shared as recipe & story" },
         { name: "Reflect on taste", emoji: "🙁", mood: 0.28, pain: "Hard to recreate the remembered flavour", solution: "Keep each attempt and its story in your memory space" },
     ],
     phoebe: [
-        { name: "Rediscover a dish", emoji: "😋", mood: 0.62, pain: "The original recipe can be hard to trace", solution: "Clue-based requests the community can answer" },
+        { name: "Rediscover a recipe", emoji: "😋", mood: 0.62, pain: "The original recipe can be hard to trace", solution: "Clue-based requests the community can answer" },
         { name: "Reconnect with memory", emoji: "🥰", mood: 0.88, pain: "Emotions and senses are hard to capture", solution: "Posts pair the recipe with its story and photos" },
         { name: "Document recipe", emoji: "🙁", mood: 0.32, pain: "Information scattered across different tools", solution: "One memory space for recipe, photo and story" },
         { name: "Share with others", emoji: "😌", mood: 0.6, pain: "Hard to reach people with similar memories", solution: "Replies that reconnect strangers through a taste" },
-        { name: "Revisit records", emoji: "🙁", mood: 0.1, pain: "Old records get buried or forgotten", solution: "A scrapbook that keeps every dish easy to find" },
+        { name: "Revisit records", emoji: "🙁", mood: 0.1, pain: "Old records get buried or forgotten", solution: "A scrapbook that keeps every recipe easy to find" },
     ],
 }
 
