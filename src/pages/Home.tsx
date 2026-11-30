@@ -2,6 +2,7 @@ import * as React from "react"
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
 import BookingPreview from "../components/BookingPreview"
+import PhoneTrio from "../components/PhoneTrio"
 import { Coords, HomeFooter, MenuButton } from "../components/Site"
 import { img, LINKS } from "../lib/site"
 
@@ -10,6 +11,8 @@ const CURRENTLY = [
     "on my third cold brew | collecting McDonald's Home Alone socks (skipping the burger, just the socks) | wrapping holiday gifts",
     "Tumbler on Spotify | humming Tumbler",
 ]
+
+const AFTERTASTE_SCREENS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "/assets/aftertaste/phone-" + n + ".webp")
 
 const rise = (delay: number, y: number) => ({ animationDelay: delay + "s", "--rise": y + "px" }) as React.CSSProperties
 
@@ -68,7 +71,9 @@ export default function Home() {
                                 <div className="tags"><span className="tag">Product design</span><span className="tag">UI design</span><span className="tag">UX research</span><span className="tag">Brand identity</span></div>
                                 <a className="work-row__more" href="/work/aftertaste"><span>More details</span></a>
                             </div>
-                            <div className="work-row__cover" role="img" aria-label="Aftertaste app screens" style={{ backgroundImage: "url(/assets/aftertaste/cover-white.jpg)" }} />
+                            <div className="work-row__cover work-row__cover--phones">
+                                <PhoneTrio screens={AFTERTASTE_SCREENS} label="Aftertaste app screens" />
+                            </div>
                         </article>
                         <article className="work-row">
                             <div className="work-row__cover work-row__cover--preview">
