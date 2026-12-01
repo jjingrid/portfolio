@@ -641,3 +641,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .pmap__dot { font-size: 12px; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
 }
+
+/* Booking Me: three redesigned screens (homepage card + case cover) */
+.bscreens { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #f4f3f1; overflow: hidden; }
+.bscreens__phone { position: absolute; height: 82%; width: auto; border-radius: 9% / 4.2%; box-shadow: 0 18px 40px rgba(20, 18, 14, .14), 0 2px 6px rgba(20, 18, 14, .08); }
+.bscreens__phone--c { z-index: 2; height: 86%; }
+.bscreens__phone--l { transform: translateX(-62%) rotate(-6deg) scale(.88); }
+.bscreens__phone--r { transform: translateX(62%) rotate(6deg) scale(.88); }
+.bscreens__label { position: absolute; left: 16px; bottom: 14px; z-index: 3; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8a867f; }
+
+/* Booking Me: in-progress note */
+.bm-wip { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: #6f6b64; }
+.bm-wip span { width: 8px; height: 8px; border-radius: 50%; background: #e8962e; box-shadow: 0 0 0 4px rgba(232, 150, 46, .18); }
+
+/* Booking Me: before → after */
+.ba { display: flex; flex-direction: column; gap: 64px; }
+.ba__row { display: grid; grid-template-columns: minmax(0, 340px) 220px 228px; justify-content: space-between; gap: 28px; align-items: start; }
+.ba__row .ba__text { padding-top: 48px; }
+.ba__text { display: flex; flex-direction: column; gap: 10px; }
+.ba__text .t-meta { margin: 0; }
+.ba__said { margin: 0; color: #8a867f; font-size: 15px; line-height: 1.5; }
+.ba__fix { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.ba__shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ba__shot img { width: 100%; height: auto; border-radius: 13% / 6%; box-shadow: 0 10px 26px rgba(20, 18, 14, .12); }
+.ba__shot--before img { opacity: .75; filter: grayscale(1); box-shadow: none; }
+.ba__shot figcaption { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8a867f; }
+@media (max-width: 760px) {
+  .ba__row { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ba__text { grid-column: 1 / -1; }
+  .ba__row .ba__text { padding-top: 0; }
+  .bscreens__phone--l { transform: translateX(-56%) rotate(-6deg) scale(.86); }
+  .bscreens__phone--r { transform: translateX(56%) rotate(6deg) scale(.86); }
+}

@@ -1,7 +1,7 @@
 import * as React from "react"
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
-import BookingPreview from "../components/BookingPreview"
+import BookingScreens from "../components/BookingScreens"
 import PhoneTrio from "../components/PhoneTrio"
 import { Coords, HomeFooter, MenuButton } from "../components/Site"
 import { img, LINKS } from "../lib/site"
@@ -81,15 +81,13 @@ export default function Home() {
                         </article>
                         <article className="work-row">
                             <div className="work-row__cover work-row__cover--preview">
-                                <div style={{ position: "absolute", inset: 0 }}>
-                                    <BookingPreview speed={0.75} accent="#C2456E" label="Early prototype · New version in progress" />
-                                </div>
+                                <BookingScreens />
                             </div>
                             <div className="work-row__body">
                                 <h3 className="work-row__title">Booking Me</h3>
-                                <p className="work-row__desc">A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.</p>
+                                <p className="work-row__desc">A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds. In progress.</p>
                                 <div className="tags"><span className="tag">UX research</span><span className="tag">UX design</span><span className="tag">Interviews</span><span className="tag">Prototype</span></div>
-                                <p className="work-row__more"><span>Coming soon</span></p>
+                                <a className="work-row__more" href="/work/booking-me"><span>More details</span></a>
                             </div>
                         </article>
                     </div>
