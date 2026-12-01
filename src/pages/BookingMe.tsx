@@ -47,7 +47,7 @@ export default function BookingMe() {
 
             <div className="bm-title" id="overview">
                 <p className="t-meta">UX Research &amp; Design · INF 1611 · Fall 2026</p>
-                <p className="bm-wip"><span aria-hidden="true" />Case study in progress. The final design is under review.</p>
+                <p className="bm-wip"><span aria-hidden="true" />Case study in progress.</p>
                 <h1 className="case-title">Booking Me</h1>
                 <div className="t-body">
                     <Paras text={"Booking an appointment around your own schedule, not the clinic’s. A team research project for INF 1611 at U of T, from a screener survey and interviews to a tested Figma prototype."} />
@@ -100,7 +100,7 @@ export default function BookingMe() {
                                 <p className="ba__fix">{fix}</p>
                             </div>
                             <figure className="ba__shot ba__shot--before"><img src={"/assets/booking/step-" + (i + 1) + "-before.jpg"} alt={name + ", before"} width={390} height={836} loading="lazy" /><figcaption>Before</figcaption></figure>
-                            <figure className="ba__shot"><img src={"/assets/booking/step-" + (i + 1) + "-after.jpg"} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After</figcaption></figure>
+                            <figure className="ba__shot"><img src={"/assets/booking/step-" + (i + 1) + "-after.webp"} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After</figcaption></figure>
                         </div>
                     ))}
                 </div>
