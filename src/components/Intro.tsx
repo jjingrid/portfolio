@@ -3,7 +3,7 @@ import cgMark from "../assets/brand-mark.png"
 import { img } from "../lib/site"
 
 /**
- * Opening animation, every time the homepage is loaded or refreshed: a ring traces around my photo as it appears and fades, my name rises,
+ * Opening animation, every time the homepage is loaded or refreshed: a ring traces around my photo as it appears, my name rises,
  * confetti (simple shapes + doodles from Aftertaste and Common Ground) bursts around it,
  * then the whole thing closes into the page. Click anywhere to skip.
  */

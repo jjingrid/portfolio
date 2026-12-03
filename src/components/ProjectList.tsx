@@ -8,7 +8,7 @@ const AFTERTASTE_SCREENS = Array.from({ length: 8 }, (_, index) => img(`aftertas
 
 const covers = {
     "/work/common-ground": (
-        <div className="work-row__cover" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: `url(${img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")})` }} />
+        <div className="work-row__cover work-row__cover--storefront" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: `url(${img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")})` }} />
     ),
     "/work/aftertaste": (
         <div className="work-row__cover work-row__cover--phones">
