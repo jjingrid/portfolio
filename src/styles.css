@@ -476,8 +476,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ---------- ABOUT ---------- */
-.about { width: min(100%, 1200px); margin-inline: auto; padding: 88px 48px 104px; }
-.about__inner { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); grid-template-areas: "shortcuts text"; align-items: start; gap: clamp(48px, 7vw, 106px); }
+.about { width: min(100%, 1520px); margin-inline: auto; padding: clamp(56px, 8vh, 88px) clamp(32px, 4.5vw, 72px) clamp(64px, 8vh, 104px); }
+.about__inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); grid-template-areas: "shortcuts text"; align-items: center; gap: clamp(40px, 5vw, 80px); }
 .about__text { grid-area: text; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 27px; }
 .about__title span { display: inline-block; position: relative; padding-inline: 10px; border-inline: 2px solid var(--pink); background: #ffe1ea; }
 .about__title span::before, .about__title span::after {
@@ -517,9 +517,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   grid-area: shortcuts;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: minmax(150px, auto) auto;
+  grid-template-rows: minmax(min-content, 1.15fr) minmax(min-content, 1fr);
   grid-template-areas: "resume portrait linkedin" "work portrait email";
-  gap: 12px 0;
+  min-height: clamp(390px, 60vh, 620px);
+  gap: 16px 0;
   align-self: center;
   align-items: center;
   justify-items: center;
@@ -533,17 +534,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   max-width: 100%;
   padding: 8px;
   border-radius: 12px;
-  font-size: clamp(12px, 1.25vw, 15px);
+  font-size: clamp(14px, 1.4vw, 18px);
   text-align: center;
   transition: background-color .2s ease, color .2s ease;
 }
-.about__shortcut:nth-of-type(1) { grid-area: resume; justify-self: start; }
-.about__shortcut:nth-of-type(2) { grid-area: linkedin; justify-self: start; margin-top: 64px; }
-.about__shortcut:nth-of-type(3) { grid-area: work; justify-self: end; margin-top: 18px; }
-.about__shortcut:nth-of-type(4) { grid-area: email; justify-self: end; margin-top: 34px; }
+.about__shortcut:nth-of-type(1) { grid-area: resume; justify-self: start; margin-top: clamp(12px, 4vh, 44px); }
+.about__shortcut:nth-of-type(2) { grid-area: linkedin; justify-self: start; margin-top: clamp(65px, 13vh, 135px); }
+.about__shortcut:nth-of-type(3) { grid-area: work; justify-self: end; margin-top: clamp(12px, 5vh, 48px); }
+.about__shortcut:nth-of-type(4) { grid-area: email; justify-self: end; margin-top: clamp(30px, 7vh, 72px); }
 .about__shortcut:is(:hover, :focus-visible) { color: #973854; background: #fff2f6; }
 .about__folder-icon {
-  --folder-width: clamp(58px, 6vw, 84px);
+  --folder-width: clamp(66px, 8.8vw, 144px);
   position: relative;
   width: var(--folder-width);
   height: calc(1px + var(--folder-width) * .82);
@@ -551,7 +552,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__stick-figure {
   grid-area: portrait;
   position: relative;
-  width: min(100%, 150px);
+  --stick-line: clamp(3px, .24vw, 4.5px);
+  width: min(100%, 240px);
   aspect-ratio: .82;
   color: #171717;
   transform: rotate(-5deg);
@@ -562,7 +564,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 30%;
   width: 40%;
   height: 32%;
-  border: 3px solid currentColor;
+  border: var(--stick-line) solid currentColor;
   border-radius: 48% 52% 49% 51%;
 }
 .about__stick-head::before {
@@ -574,7 +576,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   height: 5px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: clamp(11px, 1.3vw, 18px) -1px currentColor;
+  box-shadow: clamp(11px, 1.6vw, 27px) -1px currentColor;
 }
 .about__stick-head::after {
   content: "";
@@ -590,7 +592,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__stick-legs::before, .about__stick-legs::after {
   position: absolute;
   left: 50%;
-  width: 3px;
+  width: var(--stick-line);
   border-radius: 3px;
   background: currentColor;
   transform-origin: top center;
@@ -614,10 +616,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     grid-template-rows: auto;
     grid-template-areas: "portrait portrait" "resume linkedin" "work email";
     width: min(100%, 480px);
+    min-height: 0;
     gap: 12px;
     justify-self: center;
   }
-  .about__folder-icon { --folder-width: 76px; }
+  .about__folder-icon { --folder-width: clamp(86px, 25vw, 112px); }
+  .about__stick-figure { width: clamp(166px, 48vw, 214px); }
   .about__shortcut:nth-of-type(n) { justify-self: center; margin-top: 0; }
   .about__shortcut:nth-of-type(2) { margin-top: 24px; }
   .about__shortcut:nth-of-type(4) { margin-top: 12px; }
