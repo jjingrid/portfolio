@@ -1,7 +1,8 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
+import { PROJECTS } from "../lib/projects"
 import { LINKS, SEEKING } from "../lib/site"
-import { backTarget, navigate, usePath } from "../lib/router"
+import { backTarget, usePath } from "../lib/router"
 
 /* ---------------- menu ---------------- */
 
@@ -39,9 +40,8 @@ export function MenuButton({ className = "" }: { className?: string }) {
                     </div>
                     <nav className="menu__links">
                         <a href="/">Home</a>
-                        <a href="/about">About</a>
                         <a href="/work">Work</a>
-                        <a href="/play">Play</a>
+                        <a href="/about">About</a>
                         <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                         <a href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
                     </nav>
@@ -64,12 +64,8 @@ const Arrow = () => (
 /** "← Back": project pages go back to wherever the visitor came from (Selected work or All work). */
 export function BackLink({ to }: { to?: string }) {
     const path = usePath()
-    const go = (e: React.MouseEvent) => {
-        e.preventDefault()
-        navigate(to || backTarget(path))
-    }
     return (
-        <a className="back" href={to || "/"} onClick={go}>
+        <a className="back" href={to || backTarget(path)}>
             <Arrow />Back
         </a>
     )
@@ -286,11 +282,18 @@ export function Caption(props: { id?: string; label: string; heading?: string; b
     )
 }
 
-export function AllWorkLink() {
+export function ProjectNavigation() {
+    const path = usePath()
+    const index = PROJECTS.findIndex((project) => project.path === path)
+    const next = PROJECTS[(index + 1) % PROJECTS.length]
     return (
-        <div className="case-next">
+        <nav className="case-next" aria-label="Project navigation">
+            <div>
+                <p className="t-meta">Next project</p>
+                <a className="link" href={next.path}>{next.title}</a>
+            </div>
             <a className="link" href="/work">All work</a>
-        </div>
+        </nav>
     )
 }
 

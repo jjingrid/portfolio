@@ -162,6 +162,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .selected__all { font-size: 15px; font-weight: 500; line-height: 1.5; }
 
 .work-row { display: flex; align-items: center; overflow: hidden; }
+.work-row--reverse .work-row__body { order: -1; }
 .work-row__cover { position: relative; flex: 1 1 0; height: 440px; background: center / cover no-repeat; }
 .work-row__body { flex: 1 1 0; min-width: 0; padding: 40px 48px; display: flex; flex-direction: column; gap: 12px; }
 .work-row__title { font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
@@ -210,6 +211,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-row__cover { flex: none; width: 100%; height: 240px; order: -1; }
   .work-row__cover--preview { height: 360px; }
   .work-row__body { padding: 24px 24px 28px; }
+  .work-row--reverse .work-row__body { order: 0; }
   .home-footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 32px 20px 28px; }
   .home-footer__meta { flex-wrap: wrap; }
 }
@@ -267,7 +269,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .changes > div { gap: 24px; }
 .changes .grow-14 { flex: 1.4 1 0; min-width: 0; }
 
-.case-next { padding-top: 80px; }
+.case-next { padding-top: 80px; display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.case-next .t-meta { margin-bottom: 8px; }
 .case-next a { font-size: 15px; font-weight: 500; line-height: 1.2; }
 
 /* PhoneTrio: a 3D carousel — centre phone faces you, the two beside it turn away; steps left in order */
@@ -487,7 +490,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__links { flex-wrap: wrap; gap: 14px 24px; }
 }
 
-/* ---------- WORK (under construction) ---------- */
+/* ---------- WORK ---------- */
+.work-index { width: 100%; max-width: 1280px; margin: 0 auto; padding: 80px 80px 114px; display: flex; flex-direction: column; gap: 40px; }
+@media (max-width: 809.98px) {
+  .work-index { padding: 48px 20px 72px; }
+}
+
+/* ---------- PLAY AND FALLBACK ---------- */
 .work-page { position: relative; height: 100vh; height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
 .work-page__title { position: absolute; top: 40px; left: 80px; z-index: 1; font-family: var(--display); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; }
 .work-page__body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 150px 80px 24px; overflow: hidden; }

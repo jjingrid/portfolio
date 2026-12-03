@@ -1,6 +1,6 @@
 import * as React from "react"
 import BookingScreens from "../components/BookingScreens"
-import { AllWorkLink, Caption, CaseLayout, Info, Paras } from "../components/Site"
+import { ProjectNavigation, Caption, CaseLayout, Info, Paras } from "../components/Site"
 
 const TOC = [
     { id: "role", label: "My role" },
@@ -110,7 +110,7 @@ export default function BookingMe() {
                 <Caption label="07 - What’s next" body="A new version is in progress. The full case study, with the research report and prototype screens, is coming soon." />
             </section>
 
-            <AllWorkLink />
+            <ProjectNavigation />
         </CaseLayout>
     )
 }

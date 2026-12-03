@@ -5,7 +5,7 @@ import IgProfile from "../components/IgProfile"
 import StoryPlayer from "../components/StoryPlayer"
 import DeviceScroll from "../components/DeviceScroll"
 import { BrandMark } from "../components/Marks"
-import { AllWorkLink, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
+import { ProjectNavigation, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
 import { img } from "../lib/site"
 
 const TOC = [
@@ -106,7 +106,7 @@ export default function CommonGround() {
                 </div>
             </div>
 
-            <AllWorkLink />
+            <ProjectNavigation />
         </CaseLayout>
     )
 }

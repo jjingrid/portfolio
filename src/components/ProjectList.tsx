@@ -1,0 +1,46 @@
+import BookingScreens from "./BookingScreens"
+import PhoneTrio from "./PhoneTrio"
+import { PROJECTS } from "../lib/projects"
+import { img } from "../lib/site"
+
+// Start on the story of the day, then show the flow in order.
+const AFTERTASTE_SCREENS = Array.from({ length: 8 }, (_, index) => img(`aftertaste/phone-${index + 1}.webp`))
+
+const covers = {
+    "/work/common-ground": (
+        <div className="work-row__cover" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: `url(${img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")})` }} />
+    ),
+    "/work/aftertaste": (
+        <div className="work-row__cover work-row__cover--phones">
+            <PhoneTrio screens={AFTERTASTE_SCREENS} label="Aftertaste app screens" />
+        </div>
+    ),
+    "/work/booking-me": (
+        <div className="work-row__cover work-row__cover--preview">
+            <BookingScreens />
+        </div>
+    ),
+}
+
+export default function ProjectList({ heading: Heading }: { heading: "h2" | "h3" }) {
+    return (
+        <div className="selected__list">
+            {PROJECTS.map((project, index) => (
+                <article className={index % 2 ? "work-row work-row--reverse" : "work-row"} key={project.path}>
+                    {covers[project.path]}
+                    <div className="work-row__body">
+                        {"status" in project && <p className="t-meta">{project.status}</p>}
+                        <Heading className="work-row__title">{project.title}</Heading>
+                        <p className="work-row__desc">{project.description}</p>
+                        <div className="tags">
+                            {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                        </div>
+                        <a className="work-row__more" href={project.path} aria-label={`More details about ${project.title}`}>
+                            <span>More details</span>
+                        </a>
+                    </div>
+                </article>
+            ))}
+        </div>
+    )
+}

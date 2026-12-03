@@ -1,4 +1,4 @@
-import { AllWorkLink, CaseLayout, Caption, Info, useRowScroll } from "../components/Site"
+import { ProjectNavigation, CaseLayout, Caption, Info, useRowScroll } from "../components/Site"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
 import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
@@ -237,7 +237,7 @@ export default function Aftertaste() {
                 </div>
             </div>
 
-            <AllWorkLink />
+            <ProjectNavigation />
         </CaseLayout>
     )
 }

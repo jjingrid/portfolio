@@ -1,6 +1,6 @@
 import * as React from "react"
 import { BoardMark } from "../components/Marks"
-import { AllWorkLink, CaseHead, CaseLayout, Caption } from "../components/Site"
+import { ProjectNavigation, CaseHead, CaseLayout, Caption } from "../components/Site"
 import { img } from "../lib/site"
 
 const TOC = [
@@ -95,7 +95,7 @@ export default function TwinPaths() {
                 <Caption id="outcome" label="06 - Outcome" body="A finished, printed game. Sessions went from 85 minutes to 50, and by the last round people could play a whole game without us. The biggest lesson: complexity wasn’t the problem, guesswork was. Next time I’d test a one-page quick-start guide much earlier." />
             </div>
 
-            <AllWorkLink />
+            <ProjectNavigation />
         </CaseLayout>
     )
 }
