@@ -8,6 +8,7 @@ import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
+import { SiteBar } from "./components/Site"
 import BackToTop from "./components/BackToTop"
 import Intro, { introWillPlay } from "./components/Intro"
 
@@ -45,7 +46,12 @@ export default function App() {
     // key: every page starts fresh (state, animations) like a real page load
     return (
         <>
-            {ready && <Page key={path} />}
+            {ready && (
+                <React.Fragment key={path}>
+                    {path !== "/" && <SiteBar />}
+                    <Page />
+                </React.Fragment>
+            )}
             <BackToTop />
             <Intro onReveal={() => setReady(true)} />
         </>

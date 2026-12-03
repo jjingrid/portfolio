@@ -1,12 +1,11 @@
 import * as React from "react"
 import AboutDesk from "../components/AboutDesk"
-import { SiteBar, SiteFooter } from "../components/Site"
+import { SiteFooter } from "../components/Site"
 import { img, LINKS } from "../lib/site"
 
 export default function About() {
     return (
         <>
-            <SiteBar back="/" />
             <main className="about">
                 <div className="about__inner">
                     <div className="about__desk">

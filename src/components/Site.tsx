@@ -4,9 +4,32 @@ import { PROJECTS } from "../lib/projects"
 import { LINKS, SEEKING } from "../lib/site"
 import { backTarget, usePath } from "../lib/router"
 
-/* ---------------- menu ---------------- */
+/* ---------------- site navigation ---------------- */
 
-export function MenuButton({ className = "" }: { className?: string }) {
+const NAV_LINKS = [
+    { label: "Work", href: "/work" },
+    { label: "About", href: "/about", menuOnly: true },
+    { label: "Play", href: "/play" },
+    { label: "LinkedIn", href: LINKS.linkedin, external: true },
+    { label: "Resume", href: LINKS.resume, external: true },
+]
+
+function SiteLinks({ expanded = false }: { expanded?: boolean }) {
+    const links = expanded ? NAV_LINKS : NAV_LINKS.filter((link) => !link.menuOnly)
+    return links.map(({ label, href, external }) => (
+        <a
+            key={label}
+            className="brand-link"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener" : undefined}
+        >
+            {label}
+        </a>
+    ))
+}
+
+function MenuButton() {
     const [open, setOpen] = React.useState(false)
     const [closing, setClosing] = React.useState(false)
     const close = React.useCallback(() => {
@@ -27,7 +50,7 @@ export function MenuButton({ className = "" }: { className?: string }) {
     }
     return (
         <>
-            <button className={"menu-btn " + className} aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button className="menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
                 <span /><span />
             </button>
             {open && createPortal(
@@ -35,16 +58,12 @@ export function MenuButton({ className = "" }: { className?: string }) {
                     <div className="menu__top">
                         <span>Yuezhou (Ingrid) Jiang</span>
                         <button className="menu__close" aria-label="Close menu" onClick={close}>
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
                         </button>
                     </div>
-                    <nav className="menu__links">
+                    <nav className="menu__links" aria-label="Site menu">
                         <a href="/">Home</a>
-                        <a href="/work">Work</a>
-                        <a href="/about">About</a>
-                        <a href="/play">Play</a>
-                        <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-                        <a href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
+                        <SiteLinks expanded />
                     </nav>
                     <div className="menu__bottom">{SEEKING}</div>
                 </div>,
@@ -63,19 +82,21 @@ const Arrow = () => (
 )
 
 /** "← Back": project pages go back to wherever the visitor came from (Selected work or All work). */
-export function BackLink({ to }: { to?: string }) {
+function BackLink() {
     const path = usePath()
     return (
-        <a className="back" href={to || backTarget(path)}>
+        <a className="back" href={backTarget(path)}>
             <Arrow />Back
         </a>
     )
 }
 
-export function SiteBar({ back }: { back?: string }) {
+export function SiteBar() {
     return (
         <header className="site-bar">
-            <BackLink to={back} />
+            <nav className="site-bar__links" aria-label="Main navigation">
+                <SiteLinks />
+            </nav>
             <MenuButton />
         </header>
     )
@@ -230,13 +251,15 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
 export function CaseLayout(props: { letter: string; toc: TocItem[]; decor?: React.ReactNode; children: React.ReactNode }) {
     return (
         <>
-            <SiteBar />
             <main className="case">
                 {props.decor}
                 <div className="case__layout">
                     <Toc letter={props.letter} items={props.toc} />
                     <div className="case__content">
-                        <div className="case__main">{props.children}</div>
+                        <div className="case__main">
+                            <BackLink />
+                            {props.children}
+                        </div>
                     </div>
                 </div>
             </main>

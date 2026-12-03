@@ -2,8 +2,8 @@ import * as React from "react"
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
 import ProjectList from "../components/ProjectList"
-import { Coords, HomeFooter, MenuButton } from "../components/Site"
-import { img, LINKS } from "../lib/site"
+import { Coords, HomeFooter, SiteBar } from "../components/Site"
+import { img } from "../lib/site"
 
 const CURRENTLY = [
     "seeking a Summer & Fall 2027 UX co-op | designing a booking app | coding custom interactions in TypeScript | interviewing people about their calendars",
@@ -16,38 +16,32 @@ const rise = (delay: number, y: number) => ({ animationDelay: delay + "s", "--ri
 export default function Home() {
     return (
         <>
-            <section className="intro" id="top">
-                <nav className="intro__bar">
-                    <a className="brand-link" href="/work">Work</a>
-                    <a className="brand-link" href="/about">About</a>
-                    <a className="brand-link" href="/play">Play</a>
-                    <a className="brand-link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-                    <a className="brand-link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
-                </nav>
-                <MenuButton className="intro__menu" />
-
-                <div className="intro__middle rise" style={rise(0.2, 16)}>
-                    <div className="intro__left rise" style={rise(0.1, 24)}>
-                        <h1 className="intro__name">
-                            <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
-                            <span className="intro__jiang">
-                                Jiang
-                                <span className="intro__photo-wrap">
-                                    <a className="intro__photo" href="/about" aria-label="About me">
-                                        <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
-                                    </a>
-                                    <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
-                                    <span className="bubble bubble--2">click me!</span>
+            <div className="home-first">
+                <SiteBar />
+                <section className="intro" id="top">
+                    <div className="intro__middle rise" style={rise(0.2, 16)}>
+                        <div className="intro__left rise" style={rise(0.1, 24)}>
+                            <h1 className="intro__name">
+                                <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
+                                <span className="intro__jiang">
+                                    Jiang
+                                    <span className="intro__photo-wrap">
+                                        <a className="intro__photo" href="/about" aria-label="About me">
+                                            <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
+                                        </a>
+                                        <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
+                                        <span className="bubble bubble--2">click me!</span>
+                                    </span>
                                 </span>
-                            </span>
-                        </h1>
+                            </h1>
+                        </div>
+                        <div className="intro__right">
+                            <p className="intro__sub">UX Design &amp; Research · Branding &amp; Content Creation</p>
+                            <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#8a867f" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
+                        </div>
                     </div>
-                    <div className="intro__right">
-                        <p className="intro__sub">UX Design &amp; Research · Branding &amp; Content Creation</p>
-                        <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#8a867f" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
-                    </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <section className="selected" id="work">
                 <div className="selected__route">
