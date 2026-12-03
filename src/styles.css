@@ -281,9 +281,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-stack :is(h2, h3) { text-wrap: balance; }
 .at-stack .caption .t-body { max-width: 68ch; }
 .at-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 56px); padding-top: 40px; }
-@media (min-width: 960px) {
-  .at-split--findings { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-}
+.at-split--findings { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .at-split--first { padding-top: 48px; }
 .at-split .caption { padding-top: 0; }
 .at-split__copy, .at-research-details { display: flex; flex-direction: column; gap: 24px; }
@@ -297,7 +295,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .at-split { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; }
   .at-evidence { padding: 12px; }
 }
-.at-evidence--journey { padding: 0; }
+.at-evidence--journey { max-width: 720px; padding: 0; }
 .at-hero .phone-trio__phone { height: 86%; }
 .at-intro__text { display: flex; flex-direction: column; gap: 20px; }
 .at-intro__text .t-body p + p { margin-top: 14px; }
