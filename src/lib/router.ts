@@ -94,7 +94,7 @@ export function startRouter() {
     document.addEventListener("click", (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null
-        if (!a || a.target === "_blank" || a.hasAttribute("download")) return
+        if (!a || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-native-navigation")) return
         let u: URL
         try { u = new URL(a.href, window.location.href) } catch (err) { return }
         if (u.origin !== window.location.origin) return

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/sock-goblin/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1731">
+  <meta name="description" content="Find five pairs of holiday socks in 15 seconds in Sock Goblin.">
+  <title>Sock Goblin</title>
+  <link rel="icon" href="assets/holiday-sock.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/motion-12.23.24.js" defer></script>
+  <script src="assets/howler-2.2.4.js" defer></script>
+  <script type="module" src="effects.mjs"></script>
+  <script src="assets/seedrandom-3.0.5.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="holiday-lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <main class="game-shell">
+    <section class="intro" aria-labelledby="game-title">
+      <div class="intro-heading">
+        <h1 id="game-title">Sock Goblin</h1>
+        <p class="instructions"><strong>Hi, I’m Piggy!</strong> I’ll cheer you on from beside the tree. Stuck? Tap me once per round and I’ll make two matching socks wiggle.</p>
+      </div>
+      <div class="mascot-stage">
+        <img src="assets/snowy-house.webp" width="1040" height="700" alt="A snow-covered brick house with warm windows and a carton of fries">
+        <img class="winter-pig" src="assets/winter-pig.webp" width="1040" height="700" alt="Little pig in a Santa hat">
+      </div>
+      <details class="game-rules">
+        <summary>How to play <span>15 seconds · 5 pairs</span></summary>
+        <ol>
+          <li>Pick two socks with the same pattern. Each pair lights up the tree and goes into your collection.</li>
+          <li>Match all five pairs before the alarm rings to earn a mystery blind box. Open it to collect your prize.</li>
+          <li>Want another go? Start a round to shuffle the socks, or try the Daily challenge for a layout that changes each day.</li>
+        </ol>
+      </details>
+      <div class="round-actions">
+        <button class="action start" type="button" id="start">Start a round</button>
+        <button class="collection-button" type="button" id="daily">Daily challenge</button>
+      </div>
+    </section>
+
+    <section class="game-table" aria-labelledby="table-title">
+      <header class="table-header">
+        <h2 id="table-title">Under the tree</h2>
+        <div class="table-controls">
+          <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" hidden>Sound on</button>
+          <button class="collection-button" type="button" id="album-open">Collection</button>
+        </div>
+      </header>
+      <div class="scoreboard">
+        <div class="score score--timer">
+          <span class="alarm-clock">
+            <strong id="timer" role="timer" aria-label="Time left">0:15</strong>
+          </span>
+          <progress id="time-progress" value="15" max="15" aria-label="Round time remaining" hidden></progress>
+        </div>
+        <div class="score score--pairs">
+          <span class="score-label">Pairs</span>
+          <strong id="pair-count">0<span> / 5</span></strong>
+          <div class="pair-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p id="feedback" class="feedback" role="status">Start a round to shuffle the pile.</p>
+      <div class="sock-tree">
+        <div id="pile" class="pile" role="group" aria-label="Sock pile"></div>
+        <div class="tree-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="pig-cheer"><button class="pig-hint" id="pig-hint" type="button" aria-label="Ask piggy for a hint" title="Ask piggy for a hint"><img src="assets/cheering-pig.webp" alt=""></button><span>GO! GO! GO!</span></div>
+    </section>
+  </main>
+  <footer class="page-note"><a href="/about">Back to About</a></footer>
+
+  <dialog id="album" class="dialog" aria-labelledby="album-title">
+    <div class="dialog-header">
+      <h2 id="album-title">Sock collection</h2>
+      <button class="close-button" type="button" data-close="album" aria-label="Close collection">×</button>
+    </div>
+    <p class="dialog-copy" id="album-summary"></p>
+    <button class="collection-button" type="button" id="reopen-blind-box" hidden>Open earned blind box</button>
+    <ul class="album-list" id="album-list"></ul>
+  </dialog>
+
+  <dialog id="result" class="dialog dialog--result" aria-labelledby="result-title">
+    <div class="result-scene">
+      <img id="result-art" src="assets/pig-blind-box.webp" width="264" height="288" alt="">
+      <button class="blind-box-bubble" type="button" id="open-blind-box" hidden>Open blind box</button>
+    </div>
+    <canvas id="victory-sparkles" width="480" height="380" aria-hidden="true"></canvas>
+    <h2 id="result-title"></h2>
+    <p class="dialog-copy" id="result-copy"></p>
+    <div class="result-actions">
+      <button class="action" type="button" id="replay">Play again</button>
+      <button class="collection-button" type="button" id="result-collection">View collection</button>
+    </div>
+  </dialog>
+</body>
+</html>
