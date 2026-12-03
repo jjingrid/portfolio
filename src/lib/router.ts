@@ -22,22 +22,6 @@ export function usePath() {
 
 export const clean = (p: string) => p.replace(/\/+$/, "") || "/"
 
-// remember which list page a project was opened from, for the back arrow
-const BACK_KEY = "back-from"
-const LIST_PAGES = ["/", "/work"]
-function rememberOrigin() {
-    try {
-        const p = clean(window.location.pathname)
-        if (LIST_PAGES.includes(p)) sessionStorage.setItem(BACK_KEY, p)
-    } catch (e) {}
-}
-export function backTarget(current: string) {
-    if (current === "/about") return "/"
-    let from: string | null = null
-    try { from = sessionStorage.getItem(BACK_KEY) } catch (e) {}
-    return from === "/work" ? "/work" : "/#work"
-}
-
 // ---- fade curtain ----
 let busy = false
 function curtain() {
@@ -74,7 +58,6 @@ export function navigate(to: string) {
         return
     }
     if (busy) return
-    rememberOrigin()
     const swap = () => {
         history.pushState(null, "", u.pathname + u.search + u.hash)
         emit()

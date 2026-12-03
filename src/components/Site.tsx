@@ -2,7 +2,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { PROJECTS } from "../lib/projects"
 import { LINKS, SEEKING } from "../lib/site"
-import { backTarget, usePath } from "../lib/router"
+import { usePath } from "../lib/router"
 
 /* ---------------- site navigation ---------------- */
 
@@ -74,22 +74,6 @@ function MenuButton() {
 }
 
 /* ---------------- top bar + footer for inner pages ---------------- */
-
-const Arrow = () => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M20 12H4" /><path d="M10 6l-6 6 6 6" />
-    </svg>
-)
-
-/** "← Back": project pages go back to wherever the visitor came from (Selected work or All work). */
-function BackLink() {
-    const path = usePath()
-    return (
-        <a className="back" href={backTarget(path)}>
-            <Arrow />Back
-        </a>
-    )
-}
 
 export function SiteBar() {
     return (
@@ -256,10 +240,7 @@ export function CaseLayout(props: { letter: string; toc: TocItem[]; decor?: Reac
                 <div className="case__layout">
                     <Toc letter={props.letter} items={props.toc} />
                     <div className="case__content">
-                        <div className="case__main">
-                            <BackLink />
-                            {props.children}
-                        </div>
+                        <div className="case__main">{props.children}</div>
                     </div>
                 </div>
             </main>
