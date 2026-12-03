@@ -30,17 +30,18 @@ export default function ProjectList({ heading: Heading, selectedOnly = false }: 
                 <article className={index % 2 ? "work-row work-row--reverse" : "work-row"} key={project.path}>
                     {covers[project.path]}
                     <div className="work-row__body">
-                        <div className="work-row__heading">
-                            <Heading className="work-row__title">{project.title}</Heading>
-                            {"status" in project && <span className="t-meta">{project.status}</span>}
-                        </div>
+                        <Heading className="work-row__title">{project.title}</Heading>
                         <p className="work-row__desc">{project.description}</p>
                         <div className="tags">
                             {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
                         </div>
-                        <a className="work-row__more" href={project.path} aria-label={`More details about ${project.title}`}>
-                            <span>More details</span>
-                        </a>
+                        {"comingSoon" in project ? (
+                            <span className="work-row__more t-muted">coming soon</span>
+                        ) : (
+                            <a className="work-row__more" href={project.path} aria-label={`view case study for ${project.title}`}>
+                                <span>view case study</span>
+                            </a>
+                        )}
                     </div>
                 </article>
             ))}

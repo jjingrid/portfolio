@@ -19,6 +19,8 @@ export const PROJECTS = [
         selected: false,
         description: "A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.",
         tags: ["UX research", "UX design", "Interviews", "Prototype"],
-        status: "In progress",
+        comingSoon: true,
     },
 ] as const
+
+export const PUBLISHED_PROJECTS = PROJECTS.filter((project) => !("comingSoon" in project))

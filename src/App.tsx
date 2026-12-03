@@ -1,4 +1,5 @@
 import * as React from "react"
+import { PROJECTS } from "./lib/projects"
 import { usePath } from "./lib/router"
 import Home from "./pages/Home"
 import Work from "./pages/Work"
@@ -6,7 +7,6 @@ import Play from "./pages/Play"
 import About from "./pages/About"
 import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
-import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
 import { SiteBar, SiteFooter } from "./components/Site"
 import BackToTop from "./components/BackToTop"
@@ -20,7 +20,6 @@ const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> 
     "/about": { page: About, title: "About" },
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
     "/work/twin-paths-of-fate": { page: TwinPaths, title: "Twin Paths of Fate" },
-    "/work/booking-me": { page: BookingMe, title: "Booking Me" },
     "/work/aftertaste": { page: Aftertaste, title: "Aftertaste" },
 }
 
@@ -36,10 +35,24 @@ function NotFound() {
     )
 }
 
+function ComingSoon({ title }: { title: string }) {
+    return (
+        <main className="work-page">
+            <div className="work-page__body">
+                <h1 className="work-page__title">{title}</h1>
+                <p className="t-muted">coming soon</p>
+                <a className="link t-nav" href="/work">All work</a>
+            </div>
+        </main>
+    )
+}
+
 export default function App() {
     const path = usePath()
     const route = ROUTES[path]
-    React.useEffect(() => { document.title = route ? route.title : "Not found" }, [route])
+    const pendingProject = PROJECTS.find((project) => project.path === path && "comingSoon" in project)
+    const title = pendingProject?.title ?? route?.title ?? "Not found"
+    React.useEffect(() => { document.title = title }, [title])
     const Page = route ? route.page : NotFound
     // while the opening animation plays, hold the page back so its own animations start after it
     const [ready, setReady] = React.useState(() => !introWillPlay())
@@ -49,7 +62,7 @@ export default function App() {
             {ready && (
                 <React.Fragment key={path}>
                     {path !== "/" && <SiteBar caseStudy={Boolean(route && path.startsWith("/work/"))} />}
-                    <Page />
+                    {pendingProject ? <ComingSoon title={pendingProject.title} /> : <Page />}
                     <SiteFooter />
                 </React.Fragment>
             )}

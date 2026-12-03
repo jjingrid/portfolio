@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { PROJECTS } from "../lib/projects"
+import { PUBLISHED_PROJECTS } from "../lib/projects"
 import { LINKS, SEEKING } from "../lib/site"
 import { caseBackTarget, usePath } from "../lib/router"
 
@@ -57,7 +57,7 @@ function MenuButton() {
             {open && createPortal(
                 <div className={"menu" + (closing ? " is-closing" : "")} role="dialog" aria-modal="true" aria-label="Menu" onClick={onMenuClick}>
                     <div className="menu__top">
-                        <span>yuezhou ingrid jiang</span>
+                        <span>Yuezhou Ingrid Jiang</span>
                         <button className="menu__close" aria-label="Close menu" onClick={close}>
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
                         </button>
@@ -278,8 +278,8 @@ export function Caption(props: { id?: string; label: string; heading?: string; b
 
 export function ProjectNavigation() {
     const path = usePath()
-    const index = PROJECTS.findIndex((project) => project.path === path)
-    const next = PROJECTS[(index + 1) % PROJECTS.length]
+    const index = PUBLISHED_PROJECTS.findIndex((project) => project.path === path)
+    const next = PUBLISHED_PROJECTS[(index + 1) % PUBLISHED_PROJECTS.length]
     return (
         <nav className="case-next" aria-label="Project navigation">
             <div>
