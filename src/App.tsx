@@ -8,7 +8,7 @@ import CommonGround from "./pages/CommonGround"
 import TwinPaths from "./pages/TwinPaths"
 import BookingMe from "./pages/BookingMe"
 import Aftertaste from "./pages/Aftertaste"
-import { SiteBar } from "./components/Site"
+import { SiteBar, SiteFooter } from "./components/Site"
 import BackToTop from "./components/BackToTop"
 import Intro, { introWillPlay } from "./components/Intro"
 
@@ -50,6 +50,7 @@ export default function App() {
                 <React.Fragment key={path}>
                     {path !== "/" && <SiteBar caseStudy={Boolean(route && path.startsWith("/work/"))} />}
                     <Page />
+                    <SiteFooter />
                 </React.Fragment>
             )}
             <BackToTop />

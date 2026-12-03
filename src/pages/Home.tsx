@@ -2,7 +2,7 @@ import * as React from "react"
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
 import ProjectList from "../components/ProjectList"
-import { Coords, HomeFooter, SiteBar } from "../components/Site"
+import { Coords, SiteBar } from "../components/Site"
 import { img } from "../lib/site"
 
 const CURRENTLY = [
@@ -54,7 +54,6 @@ export default function Home() {
                 </div>
             </section>
 
-            <HomeFooter />
             <Coords />
         </>
     )

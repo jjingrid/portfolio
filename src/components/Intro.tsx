@@ -3,7 +3,7 @@ import cgMark from "../assets/brand-mark.png"
 import { img } from "../lib/site"
 
 /**
- * Opening animation, every time the homepage is loaded or refreshed: a circle draws itself, my photo pops in with my name,
+ * Opening animation, every time the homepage is loaded or refreshed: a ring traces around my photo as it appears and fades, my name rises,
  * confetti (simple shapes + doodles from Aftertaste and Common Ground) bursts around it,
  * then the whole thing closes into the page. Click anywhere to skip.
  */
@@ -95,7 +95,10 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
             <div className="splash__center">
                 <p className="splash__name"><span>UX Designer</span>Ingrid Jiang</p>
                 <div className="splash__circle">
-                    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" /></svg>
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle className="splash__track" cx="50" cy="50" r="48" />
+                        <circle className="splash__progress" cx="50" cy="50" r="48" pathLength="100" />
+                    </svg>
                     <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="" />
                 </div>
             </div>

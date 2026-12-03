@@ -23,7 +23,7 @@ function SiteLinks({ expanded = false }: { expanded?: boolean }) {
             key={label}
             className="brand-link"
             href={href}
-            aria-current={href === currentPath ? "page" : undefined}
+            aria-current={href === currentPath ? "page" : href === "/work" && currentPath.startsWith("/work/") ? "location" : undefined}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener" : undefined}
         >
@@ -97,19 +97,6 @@ export function SiteBar({ caseStudy = false }: { caseStudy?: boolean }) {
     )
 }
 
-export function SiteFooter({ toTop = false }: { toTop?: boolean }) {
-    return (
-        <footer className="site-footer">
-            <p>© 2026 Yuezhou Ingrid Jiang</p>
-            <div className="site-footer__end">
-                <p>Toronto, Canada</p>
-            </div>
-        </footer>
-    )
-}
-
-/* ---------------- home footer ---------------- */
-
 const PixelUp = () => (
     <svg className="to-top__arrow" viewBox="0 0 14 14" shapeRendering="crispEdges" fill="#1a1814" aria-hidden="true">
         <rect x="6" y="3" width="2" height="1" /><rect x="5" y="4" width="4" height="1" /><rect x="4" y="5" width="6" height="1" />
@@ -159,15 +146,15 @@ export function BackToTop() {
     )
 }
 
-export function HomeFooter() {
+export function SiteFooter() {
     return (
-        <footer className="home-footer">
-            <div className="home-footer__links">
+        <footer className="site-footer">
+            <div className="site-footer__links">
                 <a className="link" href={LINKS.email}>{LINKS.emailText}</a>
                 <a className="link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                 <a className="link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
             </div>
-            <div className="home-footer__meta">
+            <div className="site-footer__meta">
                 <span>© 2026 Yuezhou Ingrid Jiang</span>
                 <span>Toronto, Canada</span>
             </div>
@@ -245,18 +232,15 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
 
 export function CaseLayout(props: { letter: string; toc: TocItem[]; decor?: React.ReactNode; children: React.ReactNode }) {
     return (
-        <>
-            <main className="case">
-                {props.decor}
-                <div className="case__layout">
-                    <Toc letter={props.letter} items={props.toc} />
-                    <div className="case__content">
-                        <div className="case__main">{props.children}</div>
-                    </div>
+        <main className="case">
+            {props.decor}
+            <div className="case__layout">
+                <Toc letter={props.letter} items={props.toc} />
+                <div className="case__content">
+                    <div className="case__main">{props.children}</div>
                 </div>
-            </main>
-            <SiteFooter toTop />
-        </>
+            </div>
+        </main>
     )
 }
 
