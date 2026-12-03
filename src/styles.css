@@ -198,6 +198,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (max-width: 809.98px) {
   .intro { padding: 28px 20px 24px; }
+  .intro__bar { flex-wrap: wrap; row-gap: 8px; padding-right: 52px; }
   .intro__menu { top: 18px; right: 12px; }
   .intro__middle { gap: 40px; padding: 200px 4px 0; }
   .intro__name { font-size: 44px; }

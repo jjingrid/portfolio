@@ -22,10 +22,11 @@ const covers = {
     ),
 }
 
-export default function ProjectList({ heading: Heading }: { heading: "h2" | "h3" }) {
+export default function ProjectList({ heading: Heading, selectedOnly = false }: { heading: "h2" | "h3"; selectedOnly?: boolean }) {
+    const projects = selectedOnly ? PROJECTS.filter((project) => project.selected) : PROJECTS
     return (
         <div className="selected__list">
-            {PROJECTS.map((project, index) => (
+            {projects.map((project, index) => (
                 <article className={index % 2 ? "work-row work-row--reverse" : "work-row"} key={project.path}>
                     {covers[project.path]}
                     <div className="work-row__body">

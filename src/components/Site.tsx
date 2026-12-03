@@ -42,6 +42,7 @@ export function MenuButton({ className = "" }: { className?: string }) {
                         <a href="/">Home</a>
                         <a href="/work">Work</a>
                         <a href="/about">About</a>
+                        <a href="/play">Play</a>
                         <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                         <a href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
                     </nav>

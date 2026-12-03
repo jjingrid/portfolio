@@ -20,6 +20,7 @@ export default function Home() {
                 <nav className="intro__bar">
                     <a className="brand-link" href="/work">Work</a>
                     <a className="brand-link" href="/about">About</a>
+                    <a className="brand-link" href="/play">Play</a>
                     <a className="brand-link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
                     <a className="brand-link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
                 </nav>
@@ -54,7 +55,7 @@ export default function Home() {
                 </div>
                 <div className="selected__inner">
                     <h2 className="selected__title">Selected work</h2>
-                    <ProjectList heading="h3" />
+                    <ProjectList heading="h3" selectedOnly />
                     <a className="link selected__all" href="/work">See all work</a>
                 </div>
             </section>
