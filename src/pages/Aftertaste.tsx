@@ -95,6 +95,7 @@ export default function Aftertaste() {
             <section className="case-head" id="overview">
                 <div className="at-intro">
                     <div className="at-intro__text">
+                        <p className="t-meta">UX Design · Designathon · 2nd place</p>
                         <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
                         <div className="t-body">
                             <p>Sweet, sticky, crispy. Sophia remembers the snack her grandma bought her after school in Changsha. She can’t remember what it was called.</p>
