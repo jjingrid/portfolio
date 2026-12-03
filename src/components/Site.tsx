@@ -7,6 +7,7 @@ import { usePath } from "../lib/router"
 /* ---------------- site navigation ---------------- */
 
 const NAV_LINKS = [
+    { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about", menuOnly: true },
     { label: "Play", href: "/play" },
@@ -62,7 +63,6 @@ function MenuButton() {
                         </button>
                     </div>
                     <nav className="menu__links" aria-label="Site menu">
-                        <a href="/">Home</a>
                         <SiteLinks expanded />
                     </nav>
                     <div className="menu__bottom">{SEEKING}</div>
