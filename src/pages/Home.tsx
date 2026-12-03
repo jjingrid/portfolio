@@ -12,7 +12,7 @@ const CURRENTLY = [
 
 export default function Home() {
     return (
-        <>
+        <main>
             <section className="intro" id="top">
                 <div className="intro__middle">
                     <div className="intro__left">
@@ -32,7 +32,7 @@ export default function Home() {
                     </div>
                     <div className="intro__right">
                         <p className="intro__sub">UX Design &amp; Research · Branding &amp; Content Creation</p>
-                        <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#8a867f" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
+                        <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#6e6a62" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
                     </div>
                 </div>
             </section>
@@ -49,6 +49,6 @@ export default function Home() {
             </section>
 
             <Coords />
-        </>
+        </main>
     )
 }

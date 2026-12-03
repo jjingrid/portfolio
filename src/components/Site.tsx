@@ -32,33 +32,32 @@ function SiteLinks() {
 
 function MenuButton() {
     const [open, setOpen] = React.useState(false)
-    const [closing, setClosing] = React.useState(false)
-    const close = React.useCallback(() => {
-        setClosing(true)
-        setTimeout(() => { setOpen(false); setClosing(false) }, 150)
-    }, [])
-    React.useEffect(() => {
+    const menuRef = React.useRef<HTMLDialogElement>(null)
+    React.useLayoutEffect(() => {
         if (!open) return
-        const prev = document.body.style.overflow
+        const menu = menuRef.current
+        if (!menu) return
+        const overflow = document.body.style.overflow
         document.body.style.overflow = "hidden"
-        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close() }
-        window.addEventListener("keydown", onKey)
-        return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey) }
-    }, [open, close])
-    // any link inside the menu closes it
-    const onMenuClick = (e: React.MouseEvent) => {
-        if ((e.target as Element).closest("a")) setTimeout(() => { setOpen(false); setClosing(false) }, 300)
-    }
+        menu.showModal()
+        return () => {
+            if (menu.open) menu.close()
+            document.body.style.overflow = overflow
+        }
+    }, [open])
     return (
         <>
-            <button className="menu-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button className="menu-btn" aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
                 <span /><span />
             </button>
             {open && createPortal(
-                <div className={"menu" + (closing ? " is-closing" : "")} role="dialog" aria-modal="true" aria-label="Menu" onClick={onMenuClick}>
+                <dialog className="menu" ref={menuRef} aria-label="Menu" onClose={() => setOpen(false)} onClick={(event) => {
+                    const link = (event.target as Element).closest("a")
+                    if (link && link.target !== "_blank") menuRef.current?.close()
+                }}>
                     <div className="menu__top">
                         <span>Yuezhou Ingrid Jiang</span>
-                        <button className="menu__close" aria-label="Close menu" onClick={close}>
+                        <button className="menu__close" aria-label="Close menu" onClick={() => menuRef.current?.close()}>
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
                         </button>
                     </div>
@@ -66,7 +65,7 @@ function MenuButton() {
                         <SiteLinks />
                     </nav>
                     <div className="menu__bottom">{SEEKING}</div>
-                </div>,
+                </dialog>,
                 document.body
             )}
         </>
@@ -108,7 +107,7 @@ const PixelFrame = () => (
 )
 
 /** Pixel arrow: a slow, eased trip back to the top while the arrow "flies". */
-export function BackToTop() {
+export function BackToTop({ tabIndex }: { tabIndex?: number }) {
     const [flying, setFlying] = React.useState(false)
     const busy = React.useRef(false)
     const go = () => {
@@ -137,7 +136,7 @@ export function BackToTop() {
         requestAnimationFrame(tick)
     }
     return (
-        <button className={"to-top" + (flying ? " is-flying" : "")} aria-label="Back to top" onClick={go}>
+        <button className={"to-top" + (flying ? " is-flying" : "")} aria-label="Back to top" tabIndex={tabIndex} onClick={go}>
             <PixelUp />
             <PixelFrame />
         </button>
@@ -267,10 +266,10 @@ export function Info({ items, id = "role" }: { items: [string, string, boolean?]
     )
 }
 
-export function Caption(props: { id?: string; label: string; heading?: string; body?: string; first?: boolean }) {
+export function Caption(props: { id?: string; label?: string; heading?: string; body?: string; first?: boolean }) {
     return (
         <div className={"caption" + (props.first ? " caption--first" : "")} id={props.id}>
-            <p className="t-meta">{props.label}</p>
+            {props.label && <p className="t-meta">{props.label}</p>}
             {props.heading && <h2 className="t-section">{props.heading}</h2>}
             {props.body && <div className="t-body"><Paras text={props.body} /></div>}
         </div>

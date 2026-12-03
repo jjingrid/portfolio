@@ -17,7 +17,7 @@ export default function BackToTop() {
     }, [])
     return (
         <div className={"btt" + (show ? " is-on" : "") + (lift ? " is-lifted" : "")} aria-hidden={!show}>
-            <PixelBackToTop />
+            <PixelBackToTop tabIndex={show ? 0 : -1} />
         </div>
     )
 }

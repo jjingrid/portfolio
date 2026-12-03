@@ -125,7 +125,7 @@ export default function JourneyBoard() {
 
             <div className="jb__journeys">
                 <span className="jb__chip jb__chip--plain">User journey map</span>
-                <div className="jb__scroll">
+                <div className="jb__scroll" tabIndex={0} role="region" aria-label="Personas and journey maps">
                     {PERSONAS.map((p) => {
                         const stages = JOURNEYS[p.key]
                         return (

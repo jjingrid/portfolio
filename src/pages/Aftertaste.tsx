@@ -24,13 +24,6 @@ const STATS: [string, string, string, string][] = [
     ["10%", "more self-reported loneliness among immigrants than among people born here.", "Statistics Canada, General Social Survey 2018", "https://www150.statcan.gc.ca/n1/pub/36-28-0001/2021007/article/00001-eng.htm"],
 ]
 
-const PAIRS: [string, string, string][] = [
-    ["I remember the taste, not the name, so searches come up empty.", "Search by memory", "Describe what you remember: the taste, the place, when you last had it. No recipe name needed."],
-    ["Online recipes are generic. They never taste like home.", "Ask the people who remember", "Post your clues and people who grew up with the same food reply with their own family version."],
-    ["Recipes and the stories behind them are scattered and fading.", "Your memory space", "Every recipe you find, or make, is kept with its photo and story in a collection of your own."],
-    ["Social platforms reward content, not shared experience.", "Replies that reconnect", "Strangers who loved the same taste answer with comfort and their own stories, so a lost recipe turns into a connection."],
-]
-
 const MARKET: [string, string, string, string][] = [
     ["Google Search", "Keyword search for recipes", "Vague descriptions return irrelevant results", "Search by memory clues: taste, place, occasion"],
     ["AI chatbots", "Guesses a recipe from a description", "Can be wrong, and has no lived experience", "Real people who share the memory confirm it"],
@@ -40,7 +33,7 @@ const MARKET: [string, string, string, string][] = [
     ["Social apps", "Food content on Rednote, Instagram, Threads", "Fragmented conversations, no memory matching", "Low-commitment, memory-based connection at your own pace"],
 ]
 
-// the eight problem statements from our deck, shortened; [3] is the one we picked
+// The eight problem statements from the pitch deck, shortened for the case study.
 const PROBLEMS = [
     "Newcomers can’t find, or even name, familiar food",
     "They remember the taste, not the name, so searches come up empty",
@@ -60,7 +53,7 @@ const MAP: [string, number, number][] = [
     ["Cultural restaurants", 14, 58],
     ["AI chatbots", 64, 14],
     ["Social apps", 30, 82],
-    ["Reddit r/TipOfMyFork", 66, 62],
+    ["Reddit", 66, 62],
 ]
 
 const OUTCOME: [string, string][] = [["2nd", "of 30 teams"], ["1 day", "from prompt to pitch"], ["4", "people on the team"], ["8", "high-fidelity screens"]]
@@ -102,11 +95,10 @@ export default function Aftertaste() {
             <section className="case-head" id="overview">
                 <div className="at-intro">
                     <div className="at-intro__text">
-                        <p className="t-meta">UX Design · Designathon · 2nd place</p>
                         <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
                         <div className="t-body">
-                            <p>A community app for the recipes you can't name. Search with what you remember, ask the people who share the memory, and keep the story with the recipe.</p>
-                            <p>We built it in one day at Rekindle Designathon, UW/UX × UW Blueprint @University of Waterloo, as a team of four. I worked on the UX research and the UI design.</p>
+                            <p>Sweet, sticky, crispy. Sophia remembers the snack her grandma bought her after school in Changsha. She can’t remember what it was called.</p>
+                            <p>Aftertaste is a prototype for finding recipes by asking people who might remember them. Sophia’s story shows how it works.</p>
                         </div>
                     </div>
                     <div className="at-hero">
@@ -117,75 +109,61 @@ export default function Aftertaste() {
             </section>
 
             <div className="case-stack at-stack">
-                <Caption first id="challenge" label="01 - Challenge" body="The theme was nostalgia: design from memory. We picked food, because it's the memory that's hardest to get back once you move away." />
-                <blockquote className="at-quote">How might we use design and technology to help people preserve, revisit or share the personal moments, places and rituals that shaped who they are?</blockquote>
+                <Caption first id="challenge" heading="A recipe you can’t look up" body="The Rekindle Designathon brief was about nostalgia. We picked a problem we could explore in one day: how do you find a recipe that was passed down by hand when all you have is a memory of eating it?" />
 
-                <Caption id="research" label="02 - Research" body="We had one day, so all of our research was secondary. We did two things: desk research into published data and studies, and a competitive analysis of six tools people already use to find food." />
-                <div className="at-sub"><p className="t-meta">Desk research</p><p className="t-body">Eight problem statements, narrowed to one.</p></div>
-                <div className="pfun">
-                    <div className="pfun__grid">
-                        {PROBLEMS.map((t, i) => <p key={t} className={"pfun__card" + (i === PICKED ? " is-picked" : "")}>{t}</p>)}
-                    </div>
-                    <svg className="pfun__lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-                        {[12.5, 37.5, 62.5, 87.5].map((x) => <path key={x} d={`M${x} 0 C ${x} 22, 50 18, 50 40`} />)}
-                    </svg>
-                </div>
-                <p className="at-statement">People living away from home struggle to recreate the recipes they remember, because those foods live in people's hands and memories, not in searchable recipes. It leaves them disconnected from home, and from others who share those memories.</p>
-                <div className="grid-3">
-                    {STATS.map(([n, text, src, href]) => (
-                        <div className="stat" key={n}>
-                            <p className="t-section">{n}</p>
-                            <p className="t-muted ink">{text}</p>
-                            <a className="t-meta at-src" href={href} target="_blank" rel="noopener">{src} ↗</a>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="at-sub"><p className="t-meta">Competitive analysis</p><h3 className="t-section">Six tools, one gap</h3><p className="t-body">Every tool we looked at either needs a name to start with, or stops once the recipe is found. None of them connect you to the people who share the memory.</p></div>
-                <div className="pmap" role="img" aria-label="Positioning map: existing tools cluster around searching by name or using them alone. Aftertaste sits alone in the corner for searching by memory, together with other people.">
-                    <div className="pmap__plot">
-                        <span className="pmap__corner" />
-                        {MAP.map(([n, x, y]) => <span key={n} className="pmap__dot" style={{ left: x + "%", bottom: y + "%" }}><i />{n}</span>)}
-                        <span className="pmap__dot pmap__dot--us" style={{ left: "84%", bottom: "86%" }}><i />Aftertaste</span>
-                    </div>
-                    <p className="pmap__x"><span>Search by name</span><span>Search by memory →</span></p>
-                    <p className="pmap__y"><span>Alone</span><span>With people who remember →</span></p>
-                </div>
+                <Caption id="research" heading="What people can search with" body="We reviewed published studies and compared six ways to look for familiar food. Search engines work best with a name. Communities like r/TipOfMyFork will work with a description, but the clues can get buried in the thread." />
                 <details className="cmp-more">
-                    <summary>See the full comparison</summary>
-                <div className="cmp">
-                    <table>
-                        <thead><tr><th>Solution</th><th>What it offers</th><th>Where it falls short</th><th>Our opportunity</th></tr></thead>
-                        <tbody>
-                            {MARKET.map(([name, offer, gap, ours]) => (
-                                <tr key={name}><td className="ink">{name}</td><td>{offer}</td><td>{gap}</td><td className="ink cmp__ours">{ours}</td></tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                    <summary>Read the desk research</summary>
+                    <p className="t-body">We narrowed eight problem statements down to the one highlighted below.</p>
+                    <div className="pfun">
+                        <div className="pfun__grid">
+                            {PROBLEMS.map((t, i) => <p key={t} className={"pfun__card" + (i === PICKED ? " is-picked" : "")}>{t}</p>)}
+                        </div>
+                    </div>
+                    <div className="grid-3">
+                        {STATS.map(([n, text, src, href]) => (
+                            <div className="stat" key={n}>
+                                <p className="t-section">{n}</p>
+                                <p className="t-muted ink">{text}</p>
+                                <a className="t-meta at-src" href={href} target="_blank" rel="noopener">{src} ↗</a>
+                            </div>
+                        ))}
+                    </div>
                 </details>
 
-                <Caption id="findings" label="03 - Key findings" body="We turned the research into two personas, one looking for a recipe and one holding it, and mapped their journeys. Both dip at the same point: when a memory has to become something you can search for." />
-                <JourneyBoard />
-
-                <Caption id="decisions" label="04 - Design decisions" body="Across both journeys, the same four problems kept coming up. Each one became a part of the app." />
-                <div className="pairs">
-                    {PAIRS.map(([pain, title, body], i) => (
-                        <div key={title}>
-                            <p className="t-meta pairs__num">{String(i + 1).padStart(2, "0")}</p>
-                            <div className="pairs__pain"><p className="t-meta">Pain point</p><p className="t-title">“{pain}”</p></div>
-                            <span className="pairs__arrow" aria-hidden="true">→</span>
-                            <div className="pairs__sol"><p className="t-meta at-accent">So we designed</p><p className="t-title">{title}</p><p className="t-muted">{body}</p></div>
+                <details className="cmp-more">
+                    <summary>See the full comparison</summary>
+                    <div className="pmap" role="img" aria-label="Positioning map: existing tools cluster around searching by name or using them alone. Aftertaste sits alone in the corner for searching by memory, together with other people.">
+                        <div className="pmap__plot">
+                            <span className="pmap__corner" />
+                            {MAP.map(([n, x, y]) => <span key={n} className={x > 50 ? "pmap__dot pmap__dot--left" : "pmap__dot"} style={{ left: x + "%", bottom: y + "%" }}><i />{n}</span>)}
+                            <span className="pmap__dot pmap__dot--left pmap__dot--us" style={{ left: "84%", bottom: "86%" }}><i />Aftertaste</span>
                         </div>
-                    ))}
-                </div>
+                        <p className="pmap__x"><span>Search by name</span><span>Search by memory →</span></p>
+                        <p className="pmap__y"><span>Alone</span><span>With people who remember →</span></p>
+                    </div>
+                    <div className="cmp" tabIndex={0} role="region" aria-label="Comparison of six ways to find familiar food">
+                        <table>
+                            <thead><tr><th>Solution</th><th>What it offers</th><th>Where it falls short</th><th>Our opportunity</th></tr></thead>
+                            <tbody>
+                                {MARKET.map(([name, offer, gap, ours]) => (
+                                    <tr key={name}><td className="ink">{name}</td><td>{offer}</td><td>{gap}</td><td className="ink cmp__ours">{ours}</td></tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
 
-                <Caption id="design" label="05 - Final design" body="High-fidelity Figma screens of the main flow: from a fuzzy memory to a found recipe, kept with its story." />
+                <Caption id="findings" heading="What a stranger could recognise" body="We mapped two scenarios from the desk research. One person remembers how the food tasted. The other might know the recipe from where it was eaten or when it was served. Both need a few specific details to make the connection." />
+                <details className="cmp-more">
+                    <summary>See the personas and journey maps</summary>
+                    <JourneyBoard />
+                </details>
 
-                <div className="at-sub">
-                    <p className="t-meta">The main flow</p>
-                    <h3 className="t-section">Finding a lost recipe, with Sophia</h3>
-                </div>
+                <Caption id="decisions" heading="Designing the request with clues" body="We gave Sophia a space to write about the snack her grandma bought her, plus tags for the details someone else could scan. Sweet, sticky and crispy describe the snack. Adding Changsha and the year helps narrow down which version she remembers. We made the photo optional so the clues are enough to post." />
+                <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+
+                <Caption id="design" heading="Sophia finds her recipe" />
                 <div className="flow">
                     {STORY.map(([doodle, n, title, text], i) => (
                         <div className="flow__step" key={title}>
@@ -206,30 +184,22 @@ export default function Aftertaste() {
                 </div>
 
                 <div className="at-sub">
-                    <p className="t-meta">A closer look</p>
-                    <h3 className="t-section">Asking with clues</h3>
-                    <p className="t-body">The hardest step is turning a feeling into something searchable. The request screen breaks a memory into parts anyone can respond to.</p>
-                </div>
-                <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
-
-                <div className="at-sub">
-                    <p className="t-meta">A closer look</p>
-                    <h3 className="t-section">From clues to an answer</h3>
-                    <p className="t-body">Once a request is live, the post becomes a small board: the clues on top, the community underneath, and a clear moment when the recipe is found.</p>
+                    <h3 className="t-section">What happens when someone knows it</h3>
+                    <p className="t-body">A reader can post a recipe right under Sophia’s clues. Sophia can pin the reply that helped, mark the search as found and save the recipe with her story.</p>
                 </div>
                 <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
-                <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
+                <div className="at-sub"><h3 className="t-section">A recipe book on screen</h3><p className="t-body">We used orange, olive and cream, Apple Garamond headings and hand-drawn doodles to give Aftertaste the feel of a family recipe book.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" width={1600} height={824} loading="lazy" />
 
-                <Caption id="outcome" label="06 - Outcome" body="2nd place at Rekindle, pitched to the judges in four minutes." />
+                <Caption id="outcome" heading="What we brought to the pitch" body="We pitched the Figma prototype in four minutes and placed second at Rekindle Designathon, hosted by UW/UX and UW Blueprint at the University of Waterloo." />
                 <div className="grid-4 at-outcome">
                     {OUTCOME.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted ink">{t}</p></div>)}
                 </div>
-                <p className="t-muted at-note">Not tested with users yet: this is a concept, not a validated design. Usability testing with people living away from home would be the next step.</p>
+                <p className="t-muted at-note">We haven’t tested the prototype with users yet. I’d start by asking people who live away from home to post a food memory and seeing which clues they reach for.</p>
 
-                <Caption id="slides" label="07 - Slides" body="The 19 slides we presented to the judges. Scroll through them the way they saw it." />
-                <div className="deck" ref={deck}>
+                <Caption id="slides" heading="Our pitch deck" body="The 19 slides we presented to the judges." />
+                <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
                     {Array.from({ length: 19 }, (_, i) => {
                         const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
                         return <img key={f} src={a(f)} alt={"Aftertaste presentation, slide " + (i + 1)} loading="lazy" draggable={false} />
