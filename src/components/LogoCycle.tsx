@@ -5,7 +5,7 @@ import * as React from "react"
  */
 export default function LogoCycle(rawProps) {
     const props = { ...LogoCycle.defaultProps, ...rawProps }
-    const { image, cols, rows, seconds, gap, tileRatio, zoom } = props
+    const { image, cols, rows, seconds, gap, tileRatio, zoom, outlinedColumns } = props
     const z = Math.max(1, zoom || 1)
     // play order of the colorway columns, e.g. "1,3,2,4"
     const seq = React.useMemo(() => {
@@ -65,7 +65,16 @@ export default function LogoCycle(rawProps) {
                     <div key={r} style={{ position: "relative", aspectRatio: String(tileRatio), overflow: "hidden" }}>
                         {src && Array.from({ length: cols }).map((_, k) => (
                             <div key={k} role={k === seq[c % seq.length] && r === 0 ? "img" : undefined} aria-label={k === seq[c % seq.length] && r === 0 ? props.alt : undefined}
-                                style={{ position: "absolute", inset: 0, backgroundImage: "url(" + src + ")", backgroundSize: cols * z * 100 + "% " + rows * z * 100 + "%", backgroundPosition: at(r, k), opacity: k === seq[c % seq.length] ? 1 : 0, transition: "opacity 1s ease" }} />
+                                style={{
+                                    position: "absolute",
+                                    inset: 0,
+                                    backgroundImage: "url(" + src + ")",
+                                    backgroundSize: cols * z * 100 + "% " + rows * z * 100 + "%",
+                                    backgroundPosition: at(r, k),
+                                    boxShadow: outlinedColumns?.includes(k + 1) ? "inset 0 0 0 1px var(--line)" : undefined,
+                                    opacity: k === seq[c % seq.length] ? 1 : 0,
+                                    transition: "opacity 1s ease",
+                                }} />
                         ))}
                     </div>
                 ))}

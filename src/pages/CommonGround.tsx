@@ -60,7 +60,7 @@ export default function CommonGround() {
 
             <div className="case-cover">
                 <Caption first id="logo" label="01 - Logo" body="The idea was hiding in the name. Look at the double “m” and it becomes three people holding hands. That one gesture carries the brand, from the full wordmark to a side-by-side lockup to an icon that stands on its own, in four colourways." />
-                <LogoCycle image={LOGO} cols={4} rows={3} seconds={2.8} gap={16} zoom={1.35} tileRatio={1.34} order="1,3,2,4" alt="Common Ground logo system" />
+                <LogoCycle image={LOGO} cols={4} rows={3} seconds={2.8} gap={16} zoom={1.35} tileRatio={1.34} order="1,3,2,4" outlinedColumns={[1, 3]} alt="Common Ground logo system" />
             </div>
 
             <div className="case-stack">
