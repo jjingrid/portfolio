@@ -476,8 +476,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ---------- ABOUT ---------- */
-.about { width: min(100%, 1520px); margin-inline: auto; padding: clamp(56px, 8vh, 88px) clamp(32px, 4.5vw, 72px) clamp(64px, 8vh, 104px); }
-.about__inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); grid-template-areas: "shortcuts text"; align-items: center; gap: clamp(40px, 5vw, 80px); }
+.about { width: min(100%, 1320px); margin-inline: auto; padding: clamp(84px, 8vh + 28px, 116px) clamp(32px, 4.5vw, 72px) clamp(64px, 8vh, 104px); }
+.about__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "shortcuts text"; align-items: start; gap: clamp(40px, 5vw, 72px); }
 .about__text { grid-area: text; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 27px; }
 .about__title span { display: inline-block; position: relative; padding-inline: 10px; border-inline: 2px solid var(--pink); background: #ffe1ea; }
 .about__title span::before, .about__title span::after {
@@ -516,12 +516,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__shortcuts {
   grid-area: shortcuts;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
   grid-template-rows: minmax(min-content, 1.15fr) minmax(min-content, 1fr);
   grid-template-areas: "resume portrait linkedin" "work portrait email";
-  min-height: clamp(390px, 60vh, 620px);
+  min-height: clamp(350px, 47vh, 475px);
   gap: 16px 0;
-  align-self: center;
   align-items: center;
   justify-items: center;
 }
@@ -534,17 +533,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   max-width: 100%;
   padding: 8px;
   border-radius: 12px;
-  font-size: clamp(14px, 1.4vw, 18px);
+  font-size: clamp(14px, 1.4vw, 16px);
   text-align: center;
   transition: background-color .2s ease, color .2s ease;
 }
-.about__shortcut:nth-of-type(1) { grid-area: resume; justify-self: start; margin-top: clamp(12px, 4vh, 44px); }
-.about__shortcut:nth-of-type(2) { grid-area: linkedin; justify-self: start; margin-top: clamp(65px, 13vh, 135px); }
-.about__shortcut:nth-of-type(3) { grid-area: work; justify-self: end; margin-top: clamp(12px, 5vh, 48px); }
-.about__shortcut:nth-of-type(4) { grid-area: email; justify-self: end; margin-top: clamp(30px, 7vh, 72px); }
+.about__shortcut:nth-of-type(1) { grid-area: resume; justify-self: start; margin-top: clamp(8px, 3vh, 32px); }
+.about__shortcut:nth-of-type(2) { grid-area: linkedin; justify-self: start; margin-top: clamp(50px, 10vh, 104px); }
+.about__shortcut:nth-of-type(3) { grid-area: work; justify-self: end; margin-top: clamp(10px, 3.6vh, 36px); }
+.about__shortcut:nth-of-type(4) { grid-area: email; justify-self: end; margin-top: clamp(22px, 5.3vh, 52px); }
 .about__shortcut:is(:hover, :focus-visible) { color: #973854; background: #fff2f6; }
 .about__folder-icon {
-  --folder-width: clamp(66px, 8.8vw, 144px);
+  --folder-width: clamp(66px, 7vw, 112px);
   position: relative;
   width: var(--folder-width);
   height: calc(1px + var(--folder-width) * .82);
@@ -553,7 +552,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   grid-area: portrait;
   position: relative;
   --stick-line: clamp(3px, .24vw, 4.5px);
-  width: min(100%, 240px);
+  width: min(100%, 195px);
   aspect-ratio: .82;
   color: #171717;
   transform: rotate(-5deg);
@@ -608,7 +607,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__shortcut { transition: none; }
 }
 @media (max-width: 809.98px) {
-  .about { padding: 48px 20px 72px; }
+  .about { padding: 60px 20px 72px; }
   .about__inner { grid-template-columns: 1fr; grid-template-areas: "text" "shortcuts"; gap: 48px; }
   .about__text { gap: 22px; }
   .about__shortcuts {
