@@ -107,10 +107,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- site bar + footer ---------- */
 .site-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 24px 12px; }
 .site-bar__links { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 6px 14px; font-size: 15px; line-height: 1.3; }
-.site-bar__links a[aria-current="page"] { position: relative; }
-.site-bar__links a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
-  height: 2px; background: #ee82a8; border-radius: 50% 35% 45% 55%; transform: rotate(-3deg);
+.site-bar__links a[aria-current="page"] { position: relative; color: var(--pink); }
+.site-bar__links a[aria-current="page"]::before {
+  content: ""; position: absolute; inset: -3px -6px;
+  border: 1px solid #e9a5ba; border-radius: 999px; pointer-events: none;
 }
 .site-bar__back { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1.3; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 48px 24px 28px; }
@@ -492,13 +492,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__links { flex-wrap: wrap; gap: 14px 24px; }
 }
 
-/* ---------- WORK ---------- */
-.work-index { width: 100%; max-width: 1280px; margin: 0 auto; padding: 80px 80px 114px; display: flex; flex-direction: column; gap: 40px; }
-@media (max-width: 809.98px) {
-  .work-index { padding: 48px 20px 72px; }
-}
-
-/* ---------- PLAY AND FALLBACK ---------- */
+/* ---------- WORK, PLAY AND FALLBACK ---------- */
 .work-page__title { font-family: var(--display); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; }
 .work-page__body { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 40px 80px 24px; }
 .work-page__body .t-section { max-width: 720px; }
@@ -547,8 +541,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ScrollRoute */
 .scroll-route { position: relative; width: 100%; height: 100%; pointer-events: none; }
 .scroll-route svg { position: absolute; inset: 0; overflow: visible; }
-.scroll-route__ping { transform-box: fill-box; transform-origin: center; animation: srPing 0.9s ease-out 1; }
-@keyframes srPing { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
 
 /* DeviceScroll */
 .device { position: relative; width: 100%; }
