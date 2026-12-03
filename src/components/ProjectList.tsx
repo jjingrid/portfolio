@@ -1,6 +1,5 @@
 import BookingScreens from "./BookingScreens"
 import PhoneTrio from "./PhoneTrio"
-import SkeletonCards from "./SkeletonCards"
 import { PROJECTS } from "../lib/projects"
 import { img } from "../lib/site"
 
@@ -24,7 +23,6 @@ const covers = {
     "/work/twin-paths-of-fate": (
         <div className="work-row__cover work-row__cover--pending">
             <p className="t-meta">In progress</p>
-            <SkeletonCards count={1} ratio={2.25} top={0} />
         </div>
     ),
 }
