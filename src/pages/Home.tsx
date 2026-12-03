@@ -14,22 +14,18 @@ const CURRENTLY = [
 const rise = (delay: number, y: number) => ({ animationDelay: delay + "s", "--rise": y + "px" }) as React.CSSProperties
 
 export default function Home() {
-    const portrait = React.useRef<HTMLSpanElement>(null)
-    const intro = React.useRef<HTMLDivElement>(null)
-    const selectedTitle = React.useRef<HTMLHeadingElement>(null)
-
     return (
         <>
             <div className="home-first">
                 <SiteBar />
                 <section className="intro" id="top">
-                    <div ref={intro} className="intro__middle rise" style={rise(0.2, 16)}>
+                    <div className="intro__middle rise" style={rise(0.2, 16)}>
                         <div className="intro__left rise" style={rise(0.1, 24)}>
                             <h1 className="intro__name">
                                 <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
                                 <span className="intro__jiang">
                                     Jiang
-                                    <span ref={portrait} className="intro__photo-wrap">
+                                    <span className="intro__photo-wrap">
                                         <a className="intro__photo" href="/about" aria-label="About me">
                                             <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
                                         </a>
@@ -49,10 +45,10 @@ export default function Home() {
 
             <section className="selected" id="work">
                 <div className="selected__route">
-                    <ScrollRoute portrait={portrait} intro={intro} title={selectedTitle} />
+                    <ScrollRoute color="#1a1814" target="Selected" accent="#C2456E" fromTop fromEdge startX={30} endInset={319} />
                 </div>
                 <div className="selected__inner">
-                    <h2 ref={selectedTitle} className="selected__title">Selected work</h2>
+                    <h2 className="selected__title">Selected work</h2>
                     <ProjectList heading="h3" selectedOnly />
                     <a className="link selected__all" href="/work">See all work</a>
                 </div>

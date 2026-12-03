@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: reduce) { .bubble { display: none; } }
 
 .selected { --selected-top: 112px; position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: var(--selected-top) 80px 114px; }
-.selected__route { position: absolute; left: 0; right: 0; top: 2px; height: calc(var(--selected-top) - 2px); z-index: 0; }
+.selected__route { position: absolute; left: 0; right: 0; top: calc(var(--selected-top) - 298px); height: 266px; z-index: 0; }
 .selected__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
 .selected__title { font-family: var(--display); font-weight: 500; font-size: 45px; line-height: 1; letter-spacing: -0.03em; }
 .selected__list { align-self: stretch; display: flex; flex-direction: column; gap: 40px; }
@@ -501,6 +501,49 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-page__body { padding: 24px 20px; }
 }
 
+/* ---------- PROJECT GALLERY ---------- */
+.project-gallery { display: flex; gap: 12px; width: 100%; margin-top: 10px; }
+.project-gallery__card {
+  position: relative; isolation: isolate; display: flex; align-items: flex-end;
+  flex: 1 1 0; min-width: 0; min-height: clamp(390px, 36vw, 530px);
+  overflow: hidden; border-radius: 14px; background: #c6aaa0; color: #fff;
+  transition: flex-grow .45s var(--ease);
+}
+.project-gallery__card[data-expanded="true"] { flex-grow: 3.2; }
+.project-gallery__card[data-project="aftertaste"] { background: #dec1a1; }
+.project-gallery__card[data-project="booking-me"] { background: #aebcb9; }
+.project-gallery__image {
+  position: absolute; inset: 18px 0 26px; width: 100%; height: calc(100% - 44px);
+  object-fit: contain; object-position: center; z-index: -2;
+}
+.project-gallery__card[data-project="common-ground"] .project-gallery__image { inset: 0; height: 100%; object-fit: cover; }
+.project-gallery__card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(transparent 45%, rgba(15, 12, 9, .88) 100%);
+}
+.project-gallery__body { padding: 22px; width: 100%; }
+.project-gallery__title { font-family: var(--display); font-size: 25px; font-weight: 500; line-height: 1.1; }
+.project-gallery__title button { text-align: left; }
+.project-gallery__title button::after { content: ""; position: absolute; inset: 0; }
+.project-gallery__details { margin-top: 12px; max-width: 46ch; font-size: 14px; }
+.project-gallery__tags { margin-top: 6px; font-size: 12px; }
+.project-gallery__status { font-size: 12px; margin-bottom: 4px; }
+.project-gallery__link { position: relative; display: inline-block; color: inherit; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 809.98px) {
+  .project-gallery { flex-direction: column; }
+  .project-gallery__card { min-height: 96px; flex: none; }
+  .project-gallery__card[data-expanded="true"] { min-height: 360px; }
+  .project-gallery__card[data-expanded="false"] .project-gallery__image { inset: 0; height: 100%; object-fit: cover; }
+  .project-gallery__card[data-expanded="false"]::after { background: linear-gradient(90deg, rgba(15, 12, 9, .9), rgba(15, 12, 9, .25)); }
+  .project-gallery__title { font-size: 22px; }
+}
+@media (min-width: 1100px) {
+  .project-gallery__card[data-expanded="true"]:not([data-project="common-ground"]) .project-gallery__image {
+    left: auto; width: 58%;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .project-gallery__card { transition: none; } }
+
 /* =================================================================
     interactive 加油加油加油
 ================================================================= */
@@ -541,6 +584,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ScrollRoute */
 .scroll-route { position: relative; width: 100%; height: 100%; pointer-events: none; }
 .scroll-route svg { position: absolute; inset: 0; overflow: visible; }
+
+.scroll-route__ping { transform-box: fill-box; transform-origin: center; animation: srPing 0.9s ease-out 1; }
+@keyframes srPing { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
 
 /* DeviceScroll */
 .device { position: relative; width: 100%; }

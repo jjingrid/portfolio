@@ -1,4 +1,4 @@
-import ProjectList from "../components/ProjectList"
+import ProjectGallery from "../components/ProjectGallery"
 import { HomeFooter } from "../components/Site"
 
 export default function Work() {
@@ -7,7 +7,7 @@ export default function Work() {
             <main className="work-page">
                 <div className="work-page__body">
                     <h1 className="work-page__title">All work</h1>
-                    <ProjectList heading="h2" />
+                    <ProjectGallery />
                 </div>
             </main>
             <HomeFooter />
