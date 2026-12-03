@@ -13,7 +13,7 @@ export default function About() {
         <main className="about">
             <section className="about__inner" aria-labelledby="about-title">
                 <div className="about__text">
-                    <h1 className="t-display about__title" id="about-title"><span>About me</span></h1>
+                    <h1 className="t-display" id="about-title">About me</h1>
                     <div className="about__body t-body">
                         <p>Hi, I’m Ingrid. I study UX design at U of T and work as a web development TA. I’ll happily run another round of testing to see if a change actually helped.</p>
                         <p>A little TMI about me? I love wearing colourful socks, and I collect the cute, goofy ones. I’ve even gone to McDonald’s just for the Home Alone socks.</p>

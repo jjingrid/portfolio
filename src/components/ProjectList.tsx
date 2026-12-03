@@ -17,7 +17,7 @@ const covers = {
     ),
     "/work/booking-me": (
         <div className="work-row__cover work-row__cover--preview">
-            <BookingScreens />
+            <BookingScreens label="" />
         </div>
     ),
 }
@@ -30,8 +30,10 @@ export default function ProjectList({ heading: Heading, selectedOnly = false }: 
                 <article className={index % 2 ? "work-row work-row--reverse" : "work-row"} key={project.path}>
                     {covers[project.path]}
                     <div className="work-row__body">
-                        {"status" in project && <p className="t-meta">{project.status}</p>}
-                        <Heading className="work-row__title">{project.title}</Heading>
+                        <div className="work-row__heading">
+                            <Heading className="work-row__title">{project.title}</Heading>
+                            {"status" in project && <span className="t-meta">{project.status}</span>}
+                        </div>
                         <p className="work-row__desc">{project.description}</p>
                         <div className="tags">
                             {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
