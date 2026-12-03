@@ -21,6 +21,14 @@ export const PROJECTS = [
         tags: ["UX research", "UX design", "Interviews", "Prototype"],
         comingSoon: true,
     },
+    {
+        path: "/work/twin-paths-of-fate",
+        title: "Twin Paths of Fate",
+        selected: false,
+        description: "A strategy board game inspired by the Shan Hai Jing, refined over six playtests.",
+        tags: ["Board game design", "Visual design", "Playtesting"],
+        comingSoon: true,
+    },
 ] as const
 
 export const PUBLISHED_PROJECTS = PROJECTS.filter((project) => !("comingSoon" in project))

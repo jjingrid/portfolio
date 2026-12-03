@@ -20,6 +20,9 @@ const covers = {
             <BookingScreens label="" />
         </div>
     ),
+    "/work/twin-paths-of-fate": (
+        <div className="work-row__cover work-row__cover--pending">in progress</div>
+    ),
 }
 
 export default function ProjectList({ heading: Heading, selectedOnly = false }: { heading: "h2" | "h3"; selectedOnly?: boolean }) {

@@ -6,7 +6,6 @@ import Work from "./pages/Work"
 import Play from "./pages/Play"
 import About from "./pages/About"
 import CommonGround from "./pages/CommonGround"
-import TwinPaths from "./pages/TwinPaths"
 import Aftertaste from "./pages/Aftertaste"
 import { SiteBar, SiteFooter } from "./components/Site"
 import BackToTop from "./components/BackToTop"
@@ -19,7 +18,6 @@ const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> 
     "/play": { page: Play, title: "Play" },
     "/about": { page: About, title: "About" },
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
-    "/work/twin-paths-of-fate": { page: TwinPaths, title: "Twin Paths of Fate" },
     "/work/aftertaste": { page: Aftertaste, title: "Aftertaste" },
 }
 
