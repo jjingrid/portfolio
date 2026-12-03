@@ -1,4 +1,3 @@
-import * as React from "react"
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
 import ProjectList from "../components/ProjectList"
@@ -11,16 +10,14 @@ const CURRENTLY = [
     "Tumbler on Spotify | humming Tumbler",
 ]
 
-const rise = (delay: number, y: number) => ({ animationDelay: delay + "s", "--rise": y + "px" }) as React.CSSProperties
-
 export default function Home() {
     return (
         <>
             <div className="home-first">
                 <SiteBar />
                 <section className="intro" id="top">
-                    <div className="intro__middle rise" style={rise(0.2, 16)}>
-                        <div className="intro__left rise" style={rise(0.1, 24)}>
+                    <div className="intro__middle">
+                        <div className="intro__left">
                             <h1 className="intro__name">
                                 <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
                                 <span className="intro__jiang">

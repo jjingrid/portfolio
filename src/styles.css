@@ -20,7 +20,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--paper);
@@ -71,14 +71,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand-link:hover { color: var(--muted); }
 
 .pt-curtain { position: fixed; inset: 0; z-index: 99999; background: var(--paper); opacity: 0; pointer-events: none; }
-
-/* ---------- intro rise (home) ---------- */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(var(--rise, 16px)); }
-  to { opacity: 1; transform: none; }
-}
-.rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
 /* ---------- menu ---------- */
 .menu-btn { flex: none; width: 52px; height: 44px; padding: 12px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px; }
@@ -508,7 +500,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 ================================================================= */
 
 /* StatusLine */
-.status-line { width: 100%; font-family: var(--mono); line-height: 1.5; letter-spacing: -0.01em; }
+.status-line { display: grid; width: 100%; font-family: var(--mono); line-height: 1.5; letter-spacing: -0.01em; }
+.status-line > div { grid-area: 1 / 1; min-width: 0; }
+.status-line__measure { visibility: hidden; }
+.status-line__measure .status-line__cursor { animation: none; }
 .status-line__cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; animation: slBlink 1s steps(1) infinite; }
 @keyframes slBlink { 50% { opacity: 0; } }
 
@@ -594,9 +589,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btt.is-on.is-lifted { transform: translateY(-64px); }
 
 /* Opening animation (once per visit) */
-.splash { position: fixed; inset: 0; z-index: 1000; background: #fff; display: grid; place-items: center; cursor: pointer; will-change: opacity, transform; }
+.splash { position: fixed; inset: 0; z-index: 1000; background: #fff; display: grid; place-items: center; cursor: pointer; will-change: opacity; }
 /* fade + slight zoom: runs on the GPU, so it stays smooth while the homepage loads underneath */
-.splash.is-closing { opacity: 0; transform: scale(1.06); pointer-events: none; transition: opacity .7s ease, transform .7s cubic-bezier(.4, 0, .2, 1); }
+.splash.is-closing { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
 .splash__confetti { position: absolute; inset: 0; pointer-events: none; }
 .splash__piece { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)) scale(0); animation: splashPop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .splash__piece img, .splash__piece svg { display: block; }

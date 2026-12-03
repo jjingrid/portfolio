@@ -12,6 +12,9 @@ export default function StatusLine(props) {
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
     const rootRef = React.useRef<HTMLDivElement>(null)
     const options = React.useMemo(() => parts.map((p: any) => String((p && typeof p === "object" ? p.value : p) || "").split("|").map((s) => s.trim()).filter(Boolean)), [parts])
+    const longest = options.map((part: string[]) =>
+        part.reduce((max, text) => text.length > max.length ? text : max, "")
+    ).filter(Boolean).join(" · ")
     const [shown, setShown] = React.useState<string[]>(() => options.map(() => ""))
 
     React.useEffect(() => {
@@ -50,14 +53,19 @@ export default function StatusLine(props) {
 
     return (
         <div ref={rootRef} className="status-line" style={{ textAlign: align, fontSize, color }}>
-            <span style={{ color: labelColor }}>{label} </span>
-            {shown.map((s, i) => (
-                <React.Fragment key={i}>
-                    {i > 0 && shown[i] && <span style={{ color: labelColor, opacity: 0.6 }}>{" · "}</span>}
-                    <span>{s}</span>
-                </React.Fragment>
-            ))}
-            <span className="status-line__cursor" style={{ background: accent }} />
+            <div className="status-line__measure" aria-hidden="true">
+                {label} {longest}<span className="status-line__cursor" />
+            </div>
+            <div>
+                <span style={{ color: labelColor }}>{label} </span>
+                {shown.map((s, i) => (
+                    <React.Fragment key={i}>
+                        {i > 0 && shown[i] && <span style={{ color: labelColor, opacity: 0.6 }}>{" · "}</span>}
+                        <span>{s}</span>
+                    </React.Fragment>
+                ))}
+                <span className="status-line__cursor" style={{ background: accent }} />
+            </div>
         </div>
     )
 }
