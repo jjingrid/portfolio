@@ -288,16 +288,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-split .caption { padding-top: 0; }
 .at-split__copy, .at-research-details { display: flex; flex-direction: column; gap: 24px; }
 .at-research-details { gap: 12px; }
-.at-evidence { min-width: 0; margin: 0; padding: 20px; border: 1px solid #ebe3d5; background: #faf7f2; }
+.at-evidence { min-width: 0; margin: 0; padding: 20px; }
 .at-evidence .pmap { margin: 12px 0 0; }
 .at-evidence .pmap__plot { aspect-ratio: 4 / 3; }
 .at-evidence img { display: block; width: 100%; height: auto; }
-.at-evidence--journey { background: var(--paper); }
 .at-evidence--journey figcaption { margin-top: 8px; font-size: 14px; }
 @media (max-width: 959.98px) {
   .at-split { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; }
   .at-evidence { padding: 12px; }
 }
+.at-evidence--journey { padding: 0; }
 .at-hero .phone-trio__phone { height: 86%; }
 .at-intro__text { display: flex; flex-direction: column; gap: 20px; }
 .at-intro__text .t-body p + p { margin-top: 14px; }
@@ -765,7 +765,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Aftertaste: positioning map */
 .pmap { position: relative; padding: 10px 8px 34px 34px; margin-bottom: 22px; }
 .pmap__plot { position: relative; aspect-ratio: 16 / 7; border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: linear-gradient(90deg, transparent calc(50% - .5px), #e8e4dc calc(50% - .5px), #e8e4dc calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(0deg, transparent calc(50% - .5px), #e8e4dc calc(50% - .5px), #e8e4dc calc(50% + .5px), transparent calc(50% + .5px)); }
-.pmap__corner { position: absolute; right: 0; top: 0; width: 50%; height: 50%; background: #fff6ea; }
 .pmap__dot { position: absolute; transform: translate(-6px, 6px); display: flex; align-items: center; gap: 8px; font-size: 14px; color: #6f6b64; white-space: nowrap; }
 .pmap__dot i { width: 12px; height: 12px; border-radius: 50%; background: #bdb7ab; flex: none; }
 .pmap__dot--left { transform: translate(calc(-100% + 6px), 6px); flex-direction: row-reverse; }

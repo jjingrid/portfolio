@@ -105,20 +105,19 @@ export default function Aftertaste() {
                         <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8].map(phone)} label="Aftertaste app screens" />
                     </div>
                 </div>
-                <Info items={[["My role", "Competitive analysis\nSecondary research\nUI design: request and community replies", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 day"], ["Tools", "Figma", true]]} />
+                <Info items={[["My role", "UX Research\nUI Design", true], ["Team", "Ron Luo\nWendy Su\nAlice Peng"], ["Timeline", "1 Day"], ["Tools", "Figma", true]]} />
             </section>
 
             <div className="case-stack at-stack">
                 <div className="at-split at-split--first">
                     <div className="at-split__copy">
-                        <Caption id="challenge" label="Challenge" heading="A recipe you can’t look up" body="The Rekindle Designathon brief was about nostalgia. We picked a problem we could explore in one day: how do you find a recipe that was passed down by hand when all you have is a memory of eating it?" />
-                        <Caption id="research" label="Research" heading="Searching without a name" body="I reviewed published studies and compared six ways to look for familiar food. Search engines work best with a name. Communities like r/TipOfMyFork will work with a description, but the clues can get buried in the thread." />
+                        <Caption id="challenge" label="01 - Challenge" heading="A recipe you can’t look up" body="The Rekindle Designathon brief was about nostalgia. We picked a problem we could explore in one day: how do you find a recipe that was passed down by hand when all you have is a memory of eating it?" />
+                        <Caption id="research" label="02 - Research" heading="Searching without a name" body="I reviewed published studies and compared six ways to look for familiar food. Search engines work best with a name. Communities like r/TipOfMyFork will work with a description, but the clues can get buried in the thread." />
                     </div>
                     <figure className="at-evidence">
                         <figcaption className="t-meta">Where Aftertaste fits</figcaption>
                         <div className="pmap" role="img" aria-label="Positioning map: existing tools cluster around searching by name or using them alone. Aftertaste sits alone in the corner for searching by memory, together with other people.">
                             <div className="pmap__plot">
-                                <span className="pmap__corner" />
                                 {MAP.map(([name, x, y, labelSide]) => (
                                     <span key={name} className={labelSide === "left" ? "pmap__dot pmap__dot--left" : "pmap__dot"} style={{ left: x + "%", bottom: y + "%" }}><i />{name}</span>
                                 ))}
@@ -166,7 +165,7 @@ export default function Aftertaste() {
                 </div>
 
                 <div className="at-split">
-                    <Caption id="findings" label="Key findings" heading="What a stranger could recognise" body="We mapped two scenarios from the desk research. One person remembers how the food tasted. The other might know the recipe from where it was eaten or when it was served. Both need a few specific details to make the connection." />
+                    <Caption id="findings" label="03 - Key findings" heading="What a stranger could recognise" body="We mapped two scenarios from the desk research. One person remembers how the food tasted. The other might know the recipe from where it was eaten or when it was served. Both need a few specific details to make the connection." />
                     <figure className="at-evidence at-evidence--journey">
                         <img src={a("journey-sophia.jpg")} alt="Sophia’s journey from craving a familiar snack to trying to recreate it. Comparing recipes is her lowest point." width={1600} height={584} loading="lazy" />
                         <figcaption className="t-muted">In our scenario, Sophia has the hardest time when she compares recipes.</figcaption>
@@ -177,10 +176,10 @@ export default function Aftertaste() {
                     <JourneyBoard />
                 </details>
 
-                <Caption id="decisions" label="Design decisions" heading="Designing the request with clues" body="Sophia had enough to describe the snack in a forum post, but someone reading the thread would have to pick out the useful details. I designed the request screen to give her room to tell the story, with tags that pull out what a reader could recognise at a glance: the texture, Changsha and roughly when she ate it. She can post with whatever clues she has, even without a photo." />
+                <Caption id="decisions" label="04 - Design decisions" heading="Designing the request with clues" body="Sophia had enough to describe the snack in a forum post, but someone reading the thread would have to pick out the useful details. I designed the request screen to give her room to tell the story, with tags that pull out what a reader could recognise at a glance: the texture, Changsha and roughly when she ate it. She can post with whatever clues she has, even without a photo." />
                 <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
 
-                <Caption id="design" label="Final design" heading="Sophia finds her recipe" />
+                <Caption id="design" label="05 - Final design" heading="Sophia finds her recipe" />
                 <div className="flow">
                     {STORY.map(([doodle, n, title, text], i) => (
                         <div className="flow__step" key={title}>
@@ -209,13 +208,13 @@ export default function Aftertaste() {
                 <div className="at-sub"><h3 className="t-section">A recipe book on screen</h3><p className="t-body">We used orange, olive and cream, Apple Garamond headings and hand-drawn doodles to give Aftertaste the feel of a family recipe book.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" width={1600} height={824} loading="lazy" />
 
-                <Caption id="outcome" label="Outcome" heading="What we brought to the pitch" body="We pitched the Figma prototype in four minutes and placed second at Rekindle Designathon, hosted by UW/UX and UW Blueprint at the University of Waterloo." />
+                <Caption id="outcome" label="06 - Outcome" heading="What we brought to the pitch" body="We pitched the Figma prototype in four minutes and placed second at Rekindle Designathon, hosted by UW/UX and UW Blueprint at the University of Waterloo." />
                 <div className="grid-4 at-outcome">
                     {OUTCOME.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted ink">{t}</p></div>)}
                 </div>
                 <p className="t-muted at-note">We haven’t tested the prototype with users yet. I’d start by asking people who live away from home to post a food memory and seeing which clues they reach for.</p>
 
-                <Caption id="slides" label="Slides" heading="Our pitch deck" body="The 19 slides we presented to the judges." />
+                <Caption id="slides" label="07 - Slides" heading="Our pitch deck" body="The 19 slides we presented to the judges." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
                     {Array.from({ length: 19 }, (_, i) => {
                         const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
