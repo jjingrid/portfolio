@@ -120,6 +120,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .intro__middle { width: 100%; max-width: 1232px; display: flex; gap: 48px; align-items: flex-start; padding-inline: 56px; position: relative; z-index: 2; }
 .intro__left { flex: 1.25 1 0; min-width: 0; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
 .intro__name { font-family: var(--display); font-weight: 500; font-size: 70px; line-height: 1.05; letter-spacing: -0.03em; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro__name { animation: intro-name-enter .56s .22s cubic-bezier(.22, 1, .36, 1) backwards; }
+}
+@keyframes intro-name-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .intro__jiang { position: relative; display: flex; align-items: center; gap: 14px; }
 .intro__photo { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .intro__photo:hover { transform: scale(1.3); }
@@ -467,22 +474,31 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ---------- ABOUT ---------- */
-.about { display: flex; flex-direction: column; align-items: center; padding: 140px 40px 200px; }
-.about__inner { width: 1040px; max-width: 100%; display: flex; gap: 72px; align-items: flex-start; }
-.about__desk { width: 440px; max-width: 100%; height: 660px; flex: none; }
-.about__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.about__body { display: flex; flex-direction: column; gap: 18px; padding-top: 28px; }
-.about__links { display: flex; gap: 28px; padding-top: 44px; }
+.about { width: min(100%, 1200px); margin-inline: auto; padding: 88px 48px 104px; }
+.about__inner { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: start; gap: clamp(48px, 7vw, 106px); }
+.about__desk { width: min(100%, 440px); height: 660px; }
+.about__text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 27px; }
+.about__title span { display: inline-block; position: relative; padding-inline: 10px; border-inline: 2px solid var(--pink); background: #ffe1ea; }
+.about__title span::before, .about__title span::after {
+  content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--pink);
+}
+.about__title span::before { top: -4px; left: -5.5px; }
+.about__title span::after { bottom: -4px; right: -5.5px; }
+.about__body { width: 100%; }
+.about__education { width: 100%; }
+.about__education ul { display: grid; gap: 14px; padding: 0; margin: 14px 0 0; list-style: none; }
+.about__education li { display: grid; position: relative; gap: 2px; padding-left: 24px; }
+.about__education li::before { content: ""; position: absolute; top: 9px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+.about__education li span { color: var(--muted); }
+.about__links { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 @media (max-width: 1199.98px) {
-  .about__inner { gap: 56px; }
-  .about__desk { width: 380px; height: 600px; }
+  .about__desk { width: min(100%, 380px); height: 600px; }
 }
 @media (max-width: 809.98px) {
-  .about { padding: 48px 20px 120px; }
-  .about__inner { flex-direction: column; gap: 56px; }
-  .about__desk { width: 100%; height: auto; order: 2; }
-  .about__text { order: 1; }
-  .about__links { flex-wrap: wrap; gap: 14px 24px; }
+  .about { padding: 48px 20px 72px; }
+  .about__inner { grid-template-columns: 1fr; gap: 48px; }
+  .about__text { grid-row: 1; gap: 22px; }
+  .about__desk { width: 100%; height: auto; }
 }
 
 /* ---------- WORK, PLAY AND FALLBACK ---------- */

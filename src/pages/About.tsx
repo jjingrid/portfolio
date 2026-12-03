@@ -1,11 +1,10 @@
-import * as React from "react"
 import AboutDesk from "../components/AboutDesk"
 import { img, LINKS } from "../lib/site"
 
 export default function About() {
     return (
         <main className="about">
-            <div className="about__inner">
+            <section className="about__inner" aria-labelledby="about-title">
                 <div className="about__desk">
                     <AboutDesk
                         portrait={img("VybzyNRYnmghzwQ9KaGoQDp1d8c.jpg")}
@@ -28,13 +27,27 @@ export default function About() {
                     />
                 </div>
                 <div className="about__text">
-                    <p className="t-meta">About</p>
-                    <h1 className="t-display">Hi, I’m Ingrid</h1>
+                    <h1 className="t-display about__title" id="about-title"><span>About me</span></h1>
                     <div className="about__body t-body">
-                        <p>I’ve always been curious about how people find their way, through a city and through a digital experience. I’m studying UX Design in the Master of Information program at the University of Toronto.</p>
-                        <p style={{ marginTop: 0 }}>At UTM I studied Geography, where I made maps from population and transportation data, and Communication, Culture, Information &amp; Technology, where I learned web design and Human-Computer Interaction. Before UX, I worked in marketing, so I know what catches people’s attention.</p>
-                        <p style={{ marginTop: 0 }}>I’m looking for a UX co-op for Summer &amp; Fall 2027.</p>
+                        <p>Hi, I’m Ingrid. I’ve always been curious about how people find their way, through a city and through a digital experience.</p>
+                        <p>Before UX, I worked in marketing. I’m now studying UX Design at the University of Toronto and looking for a UX co-op for Summer &amp; Fall 2027.</p>
                     </div>
+
+                    <section className="about__education" aria-labelledby="education-title">
+                        <h2 className="t-title" id="education-title">Education</h2>
+                        <ul>
+                            <li>
+                                <strong>Master of Information · UX Design</strong>
+                                <span>University of Toronto</span>
+                            </li>
+                            <li>
+                                <strong>Honour Bachelor of Arts</strong>
+                                <span>University of Toronto Mississauga</span>
+                                <span>Geography &amp; Communication, Culture, Information and Technology</span>
+                            </li>
+                        </ul>
+                    </section>
+
                     <div className="about__links t-nav">
                         <a className="link" href="/work">View my work</a>
                         <a className="link" href={LINKS.email}>Email</a>
@@ -42,7 +55,8 @@ export default function About() {
                         <a className="link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
                     </div>
                 </div>
-            </div>
+            </section>
+
         </main>
     )
 }
