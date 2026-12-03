@@ -220,7 +220,7 @@ export default function Aftertaste() {
                 <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
                 <div className="at-sub"><p className="t-meta">Visual identity</p><p className="t-body">Warm and a little handmade: orange, olive and cream, Apple Garamond headings and hand-drawn doodles, so it feels closer to a family recipe book than a search engine.</p></div>
-                <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" loading="lazy" />
+                <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" width={1600} height={824} loading="lazy" />
 
                 <Caption id="outcome" label="06 - Outcome" body="2nd place at Rekindle, pitched to the judges in four minutes." />
                 <div className="grid-4 at-outcome">

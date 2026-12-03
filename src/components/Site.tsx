@@ -149,15 +149,8 @@ export function BackToTop() {
 export function SiteFooter() {
     return (
         <footer className="site-footer">
-            <div className="site-footer__links">
-                <a className="link" href={LINKS.email}>{LINKS.emailText}</a>
-                <a className="link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-                <a className="link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
-            </div>
-            <div className="site-footer__meta">
-                <span>© 2026 Yuezhou Ingrid Jiang</span>
-                <span>Toronto, Canada</span>
-            </div>
+            <span>© 2026 Yuezhou Ingrid Jiang</span>
+            <span>Toronto, Canada</span>
         </footer>
     )
 }
@@ -207,9 +200,12 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
     React.useEffect(() => {
         const update = () => {
             let cur = items[0]?.id
+            const { scrollY, innerHeight } = window
+            const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+            const readingLine = atBottom ? innerHeight : Math.min(96, innerHeight * 0.35)
             for (const it of items) {
                 const el = document.getElementById(it.id)
-                if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = it.id
+                if (el && el.getBoundingClientRect().top < readingLine) cur = it.id
             }
             setActive(cur)
         }
@@ -223,7 +219,7 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
             <p className="t-meta toc__letter" aria-hidden="true">{letter}</p>
             <nav className="toc__items" aria-label="On this page">
                 {items.map((it) => (
-                    <a key={it.id} href={"#" + it.id} className={it.id === active ? "is-active" : undefined}>{it.label}</a>
+                    <a key={it.id} href={"#" + it.id} aria-current={it.id === active ? "location" : undefined}>{it.label}</a>
                 ))}
             </nav>
         </aside>

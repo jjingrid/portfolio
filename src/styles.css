@@ -175,9 +175,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .work-row__more { padding-top: 16px; font-size: 13px; font-weight: 500; line-height: 1.5; }
 .work-row__more span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-.site-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: 56px 24px 32px; }
-.site-footer__links { display: flex; align-items: center; gap: 22px; font-size: 14px; }
-.site-footer__meta { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.site-footer {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 56px 24px 32px; font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
 
 .to-top { position: relative; width: 28px; height: 28px; overflow: hidden; z-index: 3; }
 .to-top svg { position: absolute; inset: 0; width: 28px; height: 28px; }
@@ -214,7 +216,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-row__body { padding: 24px 24px 28px; }
   .work-row--reverse .work-row__body { order: 0; }
   .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 32px 20px 28px; }
-  .site-footer__meta { flex-wrap: wrap; }
 }
 
 /* ---------- CASE STUDY ---------- */
@@ -225,8 +226,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .toc__letter { visibility: hidden; }
 .toc__items { display: flex; flex-direction: column; gap: 12px; padding-left: 14px; }
 .toc__items a { position: relative; font-size: 16px; line-height: 1.55; color: var(--muted); transition: color 0.2s var(--ease); }
-.toc__items a:hover, .toc__items a.is-active { color: var(--ink); }
-.toc__items a.is-active::before { content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--pink-dot); }
+.toc__items a:hover { color: var(--ink); }
+.toc__items a[aria-current="location"] { color: var(--pink); }
+.toc__items a[aria-current="location"]::before { content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--pink-dot); }
 .case__content { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
 .case__main { width: 100%; max-width: 1040px; }
 
@@ -532,7 +534,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: min(100%, 900px);
   margin: 24px auto 0;
   padding-top: 42px;
-  border-top: 1px solid var(--line);
 }
 .about__shortcut {
   display: grid;
