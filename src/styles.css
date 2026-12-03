@@ -476,7 +476,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ---------- ABOUT ---------- */
-.about { width: min(100%, 1320px); margin-inline: auto; padding: clamp(84px, 8vh + 28px, 116px) clamp(32px, 4.5vw, 72px) clamp(64px, 8vh, 104px); }
+.about { width: min(100%, 1320px); margin-inline-end: auto; padding: clamp(112px, 8vh + 56px, 144px) clamp(32px, 4.5vw, 72px) clamp(64px, 8vh, 104px); }
 .about__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "shortcuts text"; align-items: start; gap: clamp(40px, 5vw, 72px); }
 .about__text { grid-area: text; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 27px; }
 .about__title span { display: inline-block; position: relative; padding-inline: 10px; border-inline: 2px solid var(--pink); background: #ffe1ea; }
@@ -607,7 +607,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__shortcut { transition: none; }
 }
 @media (max-width: 809.98px) {
-  .about { padding: 60px 20px 72px; }
+  .about { padding: 72px 20px 72px; }
   .about__inner { grid-template-columns: 1fr; grid-template-areas: "text" "shortcuts"; gap: 48px; }
   .about__text { gap: 22px; }
   .about__shortcuts {
@@ -617,7 +617,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     width: min(100%, 480px);
     min-height: 0;
     gap: 12px;
-    justify-self: center;
+    justify-self: start;
   }
   .about__folder-icon { --folder-width: clamp(86px, 25vw, 112px); }
   .about__stick-figure { width: clamp(166px, 48vw, 214px); }

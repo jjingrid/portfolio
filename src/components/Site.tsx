@@ -9,16 +9,14 @@ import { caseBackTarget, usePath } from "../lib/router"
 const NAV_LINKS = [
     { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
-    { label: "About", href: "/about", menuOnly: true },
-    { label: "Play", href: "/play" },
+    { label: "About", href: "/about" },
     { label: "LinkedIn", href: LINKS.linkedin, external: true },
     { label: "Resume", href: LINKS.resume, external: true },
 ]
 
-function SiteLinks({ expanded = false }: { expanded?: boolean }) {
+function SiteLinks() {
     const currentPath = usePath()
-    const links = expanded ? NAV_LINKS : NAV_LINKS.filter((link) => !link.menuOnly)
-    return links.map(({ label, href, external }) => (
+    return NAV_LINKS.map(({ label, href, external }) => (
         <a
             key={label}
             className="brand-link"
@@ -59,13 +57,13 @@ function MenuButton() {
             {open && createPortal(
                 <div className={"menu" + (closing ? " is-closing" : "")} role="dialog" aria-modal="true" aria-label="Menu" onClick={onMenuClick}>
                     <div className="menu__top">
-                        <span>Yuezhou (Ingrid) Jiang</span>
+                        <span>yuezhou ingrid jiang</span>
                         <button className="menu__close" aria-label="Close menu" onClick={close}>
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
                         </button>
                     </div>
                     <nav className="menu__links" aria-label="Site menu">
-                        <SiteLinks expanded />
+                        <SiteLinks />
                     </nav>
                     <div className="menu__bottom">{SEEKING}</div>
                 </div>,
