@@ -48,7 +48,7 @@ export default function App() {
         <>
             {ready && (
                 <React.Fragment key={path}>
-                    {path !== "/" && <SiteBar />}
+                    {path !== "/" && <SiteBar caseStudy={Boolean(route && path.startsWith("/work/"))} />}
                     <Page />
                 </React.Fragment>
             )}

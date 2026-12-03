@@ -2,7 +2,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { PROJECTS } from "../lib/projects"
 import { LINKS, SEEKING } from "../lib/site"
-import { usePath } from "../lib/router"
+import { caseBackTarget, usePath } from "../lib/router"
 
 /* ---------------- site navigation ---------------- */
 
@@ -16,12 +16,14 @@ const NAV_LINKS = [
 ]
 
 function SiteLinks({ expanded = false }: { expanded?: boolean }) {
+    const currentPath = usePath()
     const links = expanded ? NAV_LINKS : NAV_LINKS.filter((link) => !link.menuOnly)
     return links.map(({ label, href, external }) => (
         <a
             key={label}
             className="brand-link"
             href={href}
+            aria-current={href === currentPath ? "page" : undefined}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener" : undefined}
         >
@@ -75,12 +77,21 @@ function MenuButton() {
 
 /* ---------------- top bar + footer for inner pages ---------------- */
 
-export function SiteBar() {
+export function SiteBar({ caseStudy = false }: { caseStudy?: boolean }) {
     return (
         <header className="site-bar">
-            <nav className="site-bar__links" aria-label="Main navigation">
-                <SiteLinks />
-            </nav>
+            {caseStudy ? (
+                <a className="site-bar__back brand-link" href={caseBackTarget()}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 12H4m6-6-6 6 6 6" />
+                    </svg>
+                    Back
+                </a>
+            ) : (
+                <nav className="site-bar__links" aria-label="Main navigation">
+                    <SiteLinks />
+                </nav>
+            )}
             <MenuButton />
         </header>
     )

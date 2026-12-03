@@ -22,6 +22,10 @@ export function usePath() {
 
 export const clean = (p: string) => p.replace(/\/+$/, "") || "/"
 
+export function caseBackTarget() {
+    return history.state?.caseBack === "/#work" ? "/#work" : "/work"
+}
+
 // ---- fade curtain ----
 let busy = false
 function curtain() {
@@ -51,15 +55,18 @@ export function scrollToHash(hash: string, smooth = false) {
 
 export function navigate(to: string) {
     const u = new URL(to, window.location.href)
-    const samePage = clean(u.pathname) === clean(window.location.pathname)
+    const from = snapshot()
+    const samePage = clean(u.pathname) === from
     if (samePage) {
-        if (u.hash) { history.replaceState(null, "", u.pathname + u.hash); scrollToHash(u.hash, true) }
+        if (u.hash) { history.replaceState(history.state, "", u.pathname + u.hash); scrollToHash(u.hash, true) }
         else window.scrollTo({ top: 0, behavior: "smooth" })
         return
     }
     if (busy) return
+    const caseBack = from === "/" ? "/#work" : caseBackTarget()
+    const state = u.pathname.startsWith("/work/") ? { caseBack } : null
     const swap = () => {
-        history.pushState(null, "", u.pathname + u.search + u.hash)
+        history.pushState(state, "", u.pathname + u.search + u.hash)
         emit()
         // wait one frame for React to render the new page
         requestAnimationFrame(() => requestAnimationFrame(() => scrollToHash(u.hash)))
