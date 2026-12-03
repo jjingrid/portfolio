@@ -275,7 +275,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Aftertaste case study */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.at-intro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(20px, 4vw, 52px); align-items: center; }
+.at-intro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(20px, 4vw, 52px); align-items: start; }
 .at-intro + .info { padding-top: 8px; }
 .at-stack { padding-top: 0; }
 .at-stack :is(h2, h3) { text-wrap: balance; }
