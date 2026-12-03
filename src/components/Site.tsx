@@ -196,11 +196,12 @@ type TocItem = { id: string; label: string }
 function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
     const [active, setActive] = React.useState(items[0]?.id)
     React.useEffect(() => {
+        const header = document.querySelector<HTMLElement>(".site-bar")
         const update = () => {
             let cur = items[0]?.id
             const { scrollY, innerHeight } = window
             const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1
-            const readingLine = atBottom ? innerHeight : Math.min(96, innerHeight * 0.35)
+            const readingLine = atBottom ? innerHeight : Math.min((header?.offsetHeight ?? 0) + 32, innerHeight)
             for (const it of items) {
                 const el = document.getElementById(it.id)
                 if (el && el.getBoundingClientRect().top < readingLine) cur = it.id

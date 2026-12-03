@@ -59,7 +59,7 @@ export default function App() {
         <>
             {ready && (
                 <React.Fragment key={path}>
-                    {path !== "/" && <SiteBar caseStudy={Boolean(route && path.startsWith("/work/"))} />}
+                    <SiteBar caseStudy={Boolean(route && path.startsWith("/work/"))} />
                     {pendingProject ? <ComingSoon title={pendingProject.title} /> : <Page />}
                     <SiteFooter />
                 </React.Fragment>

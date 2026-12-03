@@ -1,7 +1,7 @@
 import StatusLine from "../components/StatusLine"
 import ScrollRoute from "../components/ScrollRoute"
 import ProjectList from "../components/ProjectList"
-import { Coords, SiteBar } from "../components/Site"
+import { Coords } from "../components/Site"
 import { img } from "../lib/site"
 
 const CURRENTLY = [
@@ -13,32 +13,29 @@ const CURRENTLY = [
 export default function Home() {
     return (
         <>
-            <div className="home-first">
-                <SiteBar />
-                <section className="intro" id="top">
-                    <div className="intro__middle">
-                        <div className="intro__left">
-                            <h1 className="intro__name">
-                                <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
-                                <span className="intro__jiang">
-                                    Jiang
-                                    <span className="intro__photo-wrap">
-                                        <a className="intro__photo" href="/about" aria-label="About me">
-                                            <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
-                                        </a>
-                                        <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
-                                        <span className="bubble bubble--2">click me!</span>
-                                    </span>
+            <section className="intro" id="top">
+                <div className="intro__middle">
+                    <div className="intro__left">
+                        <h1 className="intro__name">
+                            <span style={{ display: "block" }}>Yuezhou (Ingrid)</span>
+                            <span className="intro__jiang">
+                                Jiang
+                                <span className="intro__photo-wrap">
+                                    <a className="intro__photo" href="/about" aria-label="About me">
+                                        <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="Yuezhou (Ingrid) Jiang" />
+                                    </a>
+                                    <span className="bubble bubble--1">Seeking Summer &amp; Fall 2027 Co-op opportunity</span>
+                                    <span className="bubble bubble--2">click me!</span>
                                 </span>
-                            </h1>
-                        </div>
-                        <div className="intro__right">
-                            <p className="intro__sub">UX Design &amp; Research · Branding &amp; Content Creation</p>
-                            <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#8a867f" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
-                        </div>
+                            </span>
+                        </h1>
                     </div>
-                </section>
-            </div>
+                    <div className="intro__right">
+                        <p className="intro__sub">UX Design &amp; Research · Branding &amp; Content Creation</p>
+                        <StatusLine label="Currently:" parts={CURRENTLY} fontSize={15} align="left" color="#2a2723" labelColor="#8a867f" accent="#C2456E" typeSpeed={45} holdSeconds={3} />
+                    </div>
+                </div>
+            </section>
 
             <section className="selected" id="work">
                 <div className="selected__route">
