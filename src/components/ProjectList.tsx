@@ -28,7 +28,7 @@ const covers = {
     "/sock-goblin": (
         <div className="work-row__cover work-row__cover--sock-goblin">
             <img src="/sock-goblin/assets/snowy-house.webp" alt="Piggy beside the snowy Sock Goblin house" width="1040" height="700" loading="lazy" />
-            <img src="/sock-goblin/assets/winter-pig.webp" alt="" width="1040" height="700" loading="lazy" />
+            <img className="work-row__pig" src="/sock-goblin/assets/winter-pig.webp" alt="" width="1040" height="700" loading="lazy" />
         </div>
     ),
 }
@@ -47,14 +47,14 @@ export default function ProjectList({ heading: Heading, selectedOnly = false }: 
                             {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
                         </div>
                         {"comingSoon" in project ? (
-                            <span className="work-row__more t-muted">coming soon</span>
+                            <span className="work-row__more t-muted">Coming soon</span>
                         ) : "playable" in project ? (
-                            <a className="work-row__more" href={project.path} data-native-navigation aria-label={`play ${project.title}`}>
-                                <span>play game</span>
+                            <a className="work-row__more" href={project.path} data-native-navigation aria-label={`Play ${project.title}`}>
+                                <span>Play game</span>
                             </a>
                         ) : (
-                            <a className="work-row__more" href={project.path} aria-label={`view case study for ${project.title}`}>
-                                <span>view case study</span>
+                            <a className="work-row__more" href={project.path} aria-label={`View case study for ${project.title}`}>
+                                <span>View case study</span>
                             </a>
                         )}
                     </div>

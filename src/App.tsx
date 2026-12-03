@@ -38,7 +38,7 @@ function ComingSoon({ title }: { title: string }) {
         <main className="work-page">
             <div className="work-page__body">
                 <h1 className="work-page__title">{title}</h1>
-                <p className="t-muted">coming soon</p>
+                <p className="t-muted">Coming soon</p>
                 <a className="link t-nav" href="/work">All work</a>
             </div>
         </main>
