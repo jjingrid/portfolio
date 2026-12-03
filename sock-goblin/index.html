@@ -7,15 +7,17 @@
   <meta name="theme-color" content="#0c1731">
   <meta name="description" content="Find five pairs of holiday socks in 15 seconds in Sock Goblin.">
   <title>Sock Goblin</title>
-  <link rel="icon" href="assets/holiday-sock.webp">
-  <link rel="stylesheet" href="style.css">
-  <script src="assets/motion-12.23.24.js" defer></script>
-  <script src="assets/howler-2.2.4.js" defer></script>
-  <script type="module" src="effects.mjs"></script>
-  <script src="assets/seedrandom-3.0.5.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="icon" href="/sock-goblin/assets/holiday-sock.webp">
+  <link rel="stylesheet" href="/sock-goblin/style.css">
+  <script src="/sock-goblin/assets/motion-12.23.24.js" defer></script>
+  <script src="/sock-goblin/assets/howler-2.2.4.js" defer></script>
+  <script type="module" src="/sock-goblin/effects.mjs"></script>
+  <script src="/sock-goblin/assets/seedrandom-3.0.5.js" defer></script>
+  <script src="/sock-goblin/game.js" defer></script>
+  <script type="module" src="/src/sock-goblin-frame.tsx"></script>
 </head>
-<body>
+<body class="sock-page">
+  <div id="sock-header" class="sock-header"></div>
   <div class="holiday-lights" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
@@ -72,7 +74,7 @@
       <div class="pig-cheer"><button class="pig-hint" id="pig-hint" type="button" aria-label="Ask piggy for a hint" title="Ask piggy for a hint"><img src="assets/cheering-pig.webp" alt=""></button><span>GO! GO! GO!</span></div>
     </section>
   </main>
-  <footer class="page-note"><a href="/about">Back to About</a></footer>
+  <div id="sock-footer"></div>
 
   <dialog id="album" class="dialog" aria-labelledby="album-title">
     <div class="dialog-header">

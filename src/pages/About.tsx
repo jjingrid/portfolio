@@ -20,8 +20,9 @@ export default function About() {
                         <p>
                             I have a{" "}
                             <span className="about__piggy-phrase">little <img className="about__piggy" src={piggySticker} alt="piggy" width="144" height="107" /></span>
+                            {" "}who loves socks. Would you help my little pig collect socks?{" "}
+                            <a className="link" href="/sock-goblin" data-native-navigation>Play Sock Goblin</a>, a little game I vibe-coded.
                         </p>
-                        <p>Would you help my little pig collect socks? <a className="link" href="/sock-goblin" data-native-navigation>Play Sock Goblin</a>, a little game I vibe-coded.</p>
                         <p>I’m looking for a UX co-op for Summer and Fall 2027.</p>
                     </div>
                 </div>

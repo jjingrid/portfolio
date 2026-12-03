@@ -611,3 +611,29 @@ body {
 }
 .blind-box-bubble:hover { background-color: #fff0f5; }
 .blind-box-bubble:hover::after { border-top-color: #fff0f5; }
+
+.sock-page {
+  --paper: #0c1731;
+  --pink: #ffc976;
+  --ease: cubic-bezier(.44, 0, .56, 1);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.sock-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 72px;
+}
+.sock-page .site-bar a,
+.sock-page .menu a { color: inherit; text-decoration: none; }
+.sock-page :is(.site-bar, .menu) a:is(:hover, [aria-current]) { color: var(--pink); }
+.sock-page .site-footer { padding-block: 24px; background: #0c1731e8; }
+.sock-page .holiday-lights { top: 72px; }
+.sock-page .game-shell { flex: 1; min-height: 0; padding-top: 55px; }
+@media (max-width: 809.98px) {
+  .sock-header { min-height: 64px; }
+  .sock-page .holiday-lights { top: 64px; }
+  .sock-page .game-shell { padding-top: 47px; }
+}

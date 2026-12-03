@@ -21,7 +21,7 @@ function SiteLinks() {
             key={label}
             className="brand-link"
             href={href}
-            aria-current={href === currentPath ? "page" : href === "/work" && currentPath.startsWith("/work/") ? "location" : undefined}
+            aria-current={href === currentPath ? "page" : href === "/work" && (currentPath.startsWith("/work/") || currentPath === "/sock-goblin") ? "location" : undefined}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener" : undefined}
         >

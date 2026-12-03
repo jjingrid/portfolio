@@ -29,6 +29,14 @@ export const PROJECTS = [
         tags: ["Board game design", "Visual design", "Playtesting"],
         comingSoon: true,
     },
+    {
+        path: "/sock-goblin",
+        title: "Sock Goblin",
+        selected: false,
+        description: "Help Piggy match five pairs of holiday socks before the alarm rings.",
+        tags: ["Vibe coding mini-game"],
+        playable: true,
+    },
 ] as const
 
-export const PUBLISHED_PROJECTS = PROJECTS.filter((project) => !("comingSoon" in project))
+export const PUBLISHED_PROJECTS = PROJECTS.filter((project) => !("comingSoon" in project) && !("playable" in project))
