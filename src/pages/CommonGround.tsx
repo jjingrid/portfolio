@@ -11,10 +11,10 @@ import { img } from "../lib/site"
 const TOC = [
     { id: "overview", label: "Overview" },
     { id: "logo", label: "Logo" },
-    { id: "sleeve", label: "Cup sleeve" },
-    { id: "instagram", label: "Instagram" },
-    { id: "poster", label: "Poster" },
+    { id: "identity", label: "Visual system" },
     { id: "website", label: "Website" },
+    { id: "sleeve", label: "Cup sleeve" },
+    { id: "instagram", label: "Opening campaign" },
     { id: "guidelines", label: "Brand guidelines" },
 ]
 
@@ -64,13 +64,24 @@ export default function CommonGround() {
             </div>
 
             <div className="case-stack">
-                <Caption id="sleeve" label="02 - Cup sleeve" body="In a café, the first thing you hold is the cup. The sleeve puts the logo on one side and the doodles on the other, so whichever way you turn it, it still says Common Ground. Try wrapping it yourself." />
+                <Caption id="identity" label="02 - Visual system" heading="From the wordmark to the details" body="The three figures can stand on their own when the full name would be too small. We used the palette across the different logo versions and carried the hand-drawn details into the sleeve, poster and website." />
+                <div className="grid-2">
+                    <img className="fig" src={img(SLIDES[5])} alt="Stacked and horizontal Common Ground wordmark lockups" loading="lazy" />
+                    <img className="fig" src={img(SLIDES[7])} alt="The Common Ground type system with headline and body samples" loading="lazy" />
+                    <img className="fig" src={img(SLIDES[8])} alt="Common Ground palette of dark navy, orange, blue and purple" loading="lazy" />
+                    <img className="fig" src={img(SLIDES[4])} alt="Hand-drawn characters and lettering from the Common Ground visual references" loading="lazy" />
+                </div>
+
+                <Caption id="website" label="03 - Website" heading="A café you can make things in" body="I designed the website. I chose photos of people making things together to show what visitors could do in the space. I gave Café, Workshops and Events equal weight in the navigation so someone coming for a workshop could find it as quickly as someone looking for a coffee." />
+                <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
+
+                <Caption id="sleeve" label="04 - Cup sleeve" body="In a café, the first thing you hold is the cup. The sleeve puts the logo on one side and the doodles on the other, so whichever way you turn it, it still says Common Ground. Try wrapping it yourself." />
                 <div className="sleeves">
                     <div><SleeveWrap mode="interactive" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={36} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee sleeve wrapping onto a coffee cup" /></div>
                     <div><SleeveWrap mode="showcase" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee cup with its sleeve, turning" /></div>
                 </div>
 
-                <Caption id="instagram" label="03 - Instagram" body="A new café has to exist where students already are: their phones. The feed mixes the logo, the doodles and the space, and the opening story gives them a reason to come by: a free small drink with any pastry." />
+                <Caption id="instagram" label="05 - Opening campaign" heading="One opening, two places to see it" body="We used the same launch offer in the Instagram story and on the street poster. The story gives students a reason to visit: a free small drink with any pastry. The poster puts the date and address next to the offer so someone passing by can tell when and where to go." />
                 <div className="phones">
                     <div><IgProfile
                         posts={IG} highlights={HIGHLIGHTS} highlightNames="Menu, Events, Space, Team"
@@ -92,13 +103,9 @@ export default function CommonGround() {
                 </div>
                 <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
 
-                <Caption id="poster" label="04 - Poster" body="Then the brand steps outside. The grand-opening poster layers café photos and polaroids over the brand orange, with the offer, the date and the address, for anyone walking past on St. George." />
                 <div className="poster-row">
                     <img className="poster-flat" src="/assets/common-ground/poster.jpg" alt="Common Ground grand opening poster" loading="lazy" />
                 </div>
-
-                <Caption id="website" label="05 - Website" body="The brief gave us the words and a checklist. My job was to make it feel joyful and friendly, a place students would want to walk into. Scroll inside the screen and the little design decisions pop out as you go." />
-                <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
 
                 <Caption id="guidelines" label="06 - Brand guidelines" body="Everything came together in the 13-slide deck we presented to the judges: the concept, the mark, colour, type and every application. Scroll through it the way they saw it." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">

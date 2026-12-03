@@ -164,7 +164,7 @@ export default function Aftertaste() {
                     </details>
                 </div>
 
-                <div className="at-split">
+                <div className="at-split at-split--findings">
                     <Caption id="findings" label="03 - Key findings" heading="What a stranger could recognise" body="We mapped two scenarios from the desk research. One person remembers how the food tasted. The other might know the recipe from where it was eaten or when it was served. Both need a few specific details to make the connection." />
                     <figure className="at-evidence at-evidence--journey">
                         <img src={a("journey-sophia.jpg")} alt="Sophia’s journey from craving a familiar snack to trying to recreate it. Comparing recipes is her lowest point." width={1600} height={584} loading="lazy" />
