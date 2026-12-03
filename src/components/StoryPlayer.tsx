@@ -17,17 +17,18 @@ export default function StoryPlayer(props) {
     const isCanvas = RenderTarget.current() === RenderTarget.canvas
     const [pop, setPop] = React.useState(0)
     // feed mode: the phone starts on the Instagram home feed; tapping the profile picture opens the story
-    const [open, setOpen] = React.useState(!props.startOnFeed)
+    const [open, setOpen] = React.useState(!props.startOnFeed && !props.postOnly)
     const [seen, setSeen] = React.useState(false)
     const [origin, setOrigin] = React.useState("12% 4%")
     const openStory = (o) => { setOrigin(o || "12% 4%"); setI(0); setK(0); setLoop((v) => v + 1); setPop((v) => v + 1); setOpen(true) }
     const closeStory = () => { setOpen(false); setSeen(true); setI(0); setK(0) }
     // opened from the profile page (IgProfile): restart from the first frame with an open animation
     React.useEffect(() => {
+        if (props.postOnly) return
         const on = () => { setOrigin("16% 9%"); setI(0); setK(0); setLoop((v) => v + 1); setPop((v) => v + 1); setOpen(true) }
         window.addEventListener("cg-story-open", on)
         return () => window.removeEventListener("cg-story-open", on)
-    }, [])
+    }, [props.postOnly])
     React.useEffect(() => {
         if (isCanvas || !open) return
         const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -50,6 +51,7 @@ export default function StoryPlayer(props) {
     const ringBg = seen ? "#c7c7cc" : "conic-gradient(from 210deg, #F2A65A, #BC4BBC, #1C6A96, #F2A65A)"
     const ic = { fill: "none", stroke: "#000", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as any
     const others = String(props.friends || "").split(",").map((s) => s.trim()).filter(Boolean)
+    const PostAvatar = props.postOnly ? "span" : "button"
     const feed = (
         <div style={{ position: "absolute", inset: 0, color: "#000", background: "#fff" }}>
             <style>{"@keyframes spRing{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}"}</style>
@@ -67,7 +69,7 @@ export default function StoryPlayer(props) {
                     <svg viewBox="0 0 24 24" style={{ width: "6.4cqw", height: "6.4cqw" }} {...ic}><path d="M12 20s-8.5-5.1-8.5-11A4.8 4.8 0 0 1 12 6.3 4.8 4.8 0 0 1 20.5 9c0 5.9-8.5 11-8.5 11Z" /></svg>
                 </div>
                 {/* stories row */}
-                <div style={{ display: "flex", gap: "3.2cqw", padding: "0 3.2cqw 3cqw", overflow: "hidden" }}>
+                {!props.postOnly && <div style={{ display: "flex", gap: "3.2cqw", padding: "0 3.2cqw 3cqw", overflow: "hidden" }}>
                     <div style={{ flex: "none", width: "19cqw", textAlign: "center" }}>
                         <span style={{ position: "relative", display: "block", width: "19cqw", height: "19cqw", borderRadius: "50%", background: "#e9e6e1" }}>
                             <span style={{ position: "absolute", right: "-0.5cqw", bottom: "-0.5cqw", width: "6cqw", height: "6cqw", borderRadius: "50%", background: "#000", border: "0.8cqw solid #fff", display: "grid", placeItems: "center", color: "#fff", fontSize: "4.4cqw", lineHeight: 1, fontWeight: 600 }}>+</span>
@@ -90,19 +92,20 @@ export default function StoryPlayer(props) {
                             <span style={{ display: "block", marginTop: "1.2cqw", fontSize: "3cqw", color: "#262626", whiteSpace: "nowrap" }}>{nm}</span>
                         </div>
                     ))}
-                </div>
+                </div>}
                 {/* post */}
                 <div style={{ display: "flex", alignItems: "center", gap: "2.6cqw", padding: "2.4cqw 3.4cqw" }}>
-                    <button aria-label={"View " + handle + "'s story"} onClick={() => openStory("10% 30%")} style={{ flex: "none", width: "10.5cqw", height: "10.5cqw", borderRadius: "50%", padding: "0.6cqw", border: 0, background: seen ? "#c7c7cc" : "conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)", cursor: "pointer", boxSizing: "border-box" }}>
+                    <PostAvatar aria-label={props.postOnly ? undefined : "View " + handle + "'s story"} onClick={props.postOnly ? undefined : () => openStory("10% 30%")} style={{ flex: "none", width: "10.5cqw", height: "10.5cqw", borderRadius: "50%", padding: "0.6cqw", border: 0, background: seen ? "#c7c7cc" : "conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)", cursor: "pointer", boxSizing: "border-box" }}>
                         <span style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", border: "0.6cqw solid #fff", boxSizing: "border-box", background: avBg }} />
-                    </button>
+                    </PostAvatar>
                     <span style={{ lineHeight: 1.2 }}>
                         <b style={{ display: "block", fontSize: "3.8cqw", fontWeight: 600 }}>{handle}</b>
                         <span style={{ display: "block", fontSize: "3.3cqw", color: "#262626" }}>{props.postSub}</span>
                     </span>
                     <svg viewBox="0 0 24 24" style={{ marginLeft: "auto", width: "5.6cqw", height: "5.6cqw" }} {...ic}><path d="M4 9h16M8 15h12" /></svg>
                 </div>
-                <div style={{ width: "100%", aspectRatio: "4 / 5", background: postImg ? "#eee url(" + postImg + ") " + (props.postCrop || "center / cover") + " no-repeat" : "#eee" }} />
+                {props.postOnly && <img src={postImg} alt={props.alt} loading="lazy" style={{ display: "block", width: "100%", height: "auto", maxHeight: "66%", objectFit: "contain", background: "#faf7f0" }} />}
+                {!props.postOnly && <div style={{ width: "100%", aspectRatio: "4 / 5", background: postImg ? "#eee url(" + postImg + ") " + (props.postCrop || "center / cover") + " no-repeat" : "#eee" }} />}
                 <div style={{ display: "flex", gap: "3.8cqw", padding: "2.6cqw 3.4cqw 1.4cqw" }}>
                     <svg viewBox="0 0 24 24" style={{ width: "6.4cqw", height: "6.4cqw" }} {...ic}><path d="M12 20s-8.5-5.1-8.5-11A4.8 4.8 0 0 1 12 6.3 4.8 4.8 0 0 1 20.5 9c0 5.9-8.5 11-8.5 11Z" /></svg>
                     <svg viewBox="0 0 24 24" style={{ width: "6.4cqw", height: "6.4cqw" }} {...ic}><path d="M20.5 12a8.5 8.5 0 1 1-3.3-6.7A8.5 8.5 0 0 1 20.5 12Z" /><path d="M20.5 20.5 19 16" /></svg>

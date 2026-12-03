@@ -221,11 +221,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sleeves { display: flex; gap: 24px; align-items: center; }
 .sleeves > :first-child { flex: 1.8 1 0; height: 460px; min-width: 0; }
 .sleeves > :last-child { flex: 1 1 0; height: 460px; min-width: 0; }
-.phones { display: flex; justify-content: center; align-items: flex-start; gap: 64px; }
-.phones > * { width: 300px; flex: none; }
-.poster-row { display: flex; justify-content: center; }
-.poster-row > * { width: 380px; max-width: 100%; }
-.poster-flat { height: auto; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+.phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(20px, 3vw, 40px); }
+.phones > * { flex: 0 1 300px; min-width: 0; width: min(300px, 100%); }
 
 .deck { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; user-select: none; }
 .deck img { width: 460px; flex: none; height: auto; border-radius: 6px; border: 1px solid var(--line); -webkit-user-drag: none; }
@@ -457,6 +454,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .sleeves { flex-direction: column; align-items: stretch; }
   .sleeves > :first-child, .sleeves > :last-child { flex: none; height: 380px; }
   .phones { flex-direction: column; align-items: center; gap: 40px; }
+  .phones > * { flex: none; }
   .row { flex-direction: column; align-items: stretch; gap: 16px; }
   .deck { gap: 10px; }
   .deck img { width: 300px; }

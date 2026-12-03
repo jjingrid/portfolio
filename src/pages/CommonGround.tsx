@@ -93,7 +93,7 @@ export default function CommonGround() {
                     <div><SleeveWrap mode="showcase" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee cup with its sleeve, turning" /></div>
                 </div>
 
-                <Caption id="instagram" label="05 - Opening campaign" heading="One opening, two places to see it" body="We carried the same offer across the Instagram Story and street poster: a free small drink with any pastry. In the Story, the offer gives someone a reason to stop scrolling. On the poster, the date and address sit next to it so someone walking by can plan a visit." />
+                <Caption id="instagram" label="05 - Opening campaign" heading="One opening, two places to see it" body="We carried the same offer across the Instagram Story and grand opening poster: a free small drink with any pastry. In the Story, the offer gives someone a reason to stop scrolling. On the poster, the date and address sit next to it so someone who sees the post can plan a visit." />
                 <div className="phones">
                     <div><IgProfile
                         posts={IG} highlights={HIGHLIGHTS} highlightNames="Menu, Events, Space, Team"
@@ -106,6 +106,13 @@ export default function CommonGround() {
                         hint="Tap the profile picture"
                     /></div>
                     <div><StoryPlayer
+                        postOnly handle="commonground" postSub="Common Ground Café"
+                        avatar={LOGO} avatarZoom={560} avatarX={4.3} avatarY={1.5}
+                        post="/assets/common-ground/poster.jpg"
+                        alt="Grand opening poster for Common Ground Café"
+                        caption="Grand opening October 17 at 9 am, 40 St. George Street. Free small drink with any pastry."
+                    /></div>
+                    <div><StoryPlayer
                         images={[img("7J0G4Y9SeT3CnjtkX0pJrfo7Zjg.jpg")]} seconds={5} handle="commonground" ago="2h"
                         avatar={LOGO} avatarZoom={560} avatarX={4.3} avatarY={1.5} startOnFeed
                         post={img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")} postCrop="66% 50% / cover" friends="alex, sam, jordan" postSub="Common Ground Café"
@@ -114,10 +121,6 @@ export default function CommonGround() {
                     /></div>
                 </div>
                 <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
-
-                <div className="poster-row">
-                    <img className="poster-flat" src="/assets/common-ground/poster.jpg" alt="Common Ground grand opening poster" loading="lazy" />
-                </div>
 
                 <Caption id="guidelines" label="06 - Brand guidelines" body="We brought the identity, website and launch materials together in a 13-slide pitch. Common Ground placed first at UDesign’s DesignJam." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
