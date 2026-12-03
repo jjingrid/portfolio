@@ -486,11 +486,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__title span::after { bottom: -4px; right: -5.5px; }
 .about__body { width: 100%; }
 .about__education { width: 100%; }
-.about__education ul { display: grid; gap: 14px; padding: 0; margin: 14px 0 0; list-style: none; }
-.about__education li { display: grid; position: relative; gap: 2px; padding-left: 24px; }
-.about__education li::before { content: ""; position: absolute; top: 9px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+.about__education ul { display: grid; gap: 26px; padding: 0; margin: 22px 0 0; list-style: none; }
+.about__education li {
+  --folder-width: clamp(38px, 4vw, 54px);
+  display: grid; position: relative; align-content: start; gap: 2px;
+  min-height: 45px; padding-left: calc(var(--folder-width) + 16px);
+}
+.about__education li::before, .about__education li::after {
+  content: ""; position: absolute; left: 0; width: var(--folder-width); border-radius: 6px;
+}
+.about__education li::before {
+  top: 1px; height: calc(var(--folder-width) * .76); background: #d7789a;
+  clip-path: polygon(0 0, 36% 0, 49% 17%, 100% 17%, 100% 100%, 0 100%);
+}
+.about__education li::after {
+  top: calc(1px + var(--folder-width) * .23); height: calc(var(--folder-width) * .59); background: #f3a2bd;
+}
 .about__education li span { color: var(--muted); }
-.about__links { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+.about__links { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 16px; }
 @media (max-width: 1199.98px) {
   .about__desk { width: min(100%, 380px); height: 600px; }
 }
