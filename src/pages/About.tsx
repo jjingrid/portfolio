@@ -1,5 +1,13 @@
+import piggySticker from "../assets/about-piggy.webp"
 import AboutDesk from "../components/AboutDesk"
 import { img, LINKS } from "../lib/site"
+
+const ABOUT_SHORTCUTS = [
+    { label: "Resume", href: LINKS.resume, newTab: true },
+    { label: "LinkedIn", href: LINKS.linkedin, newTab: true },
+    { label: "View my work", href: "/work" },
+    { label: "Email", href: LINKS.email },
+]
 
 export default function About() {
     return (
@@ -29,8 +37,13 @@ export default function About() {
                 <div className="about__text">
                     <h1 className="t-display about__title" id="about-title"><span>About me</span></h1>
                     <div className="about__body t-body">
-                        <p>Hi, I’m Ingrid. I’ve always been curious about how people find their way, through a city and through a digital experience.</p>
-                        <p>Before UX, I worked in marketing. I’m now studying UX Design at the University of Toronto and looking for a UX co-op for Summer &amp; Fall 2027.</p>
+                        <p>Hi, I’m Ingrid. I study UX design at U of T and work as a web development TA. I’ll happily run another round of testing to see if a change actually helped.</p>
+                        <p>A little TMI about me? I love wearing colourful socks, and I collect the cute, goofy ones. I’ve even gone to McDonald’s just for the Home Alone socks.</p>
+                        <p>
+                            I have a{" "}
+                            <span className="about__piggy-phrase">little <img className="about__piggy" src={piggySticker} alt="piggy" width="144" height="107" />.</span>
+                        </p>
+                        <p>I’m looking for a UX co-op for Summer and Fall 2027.</p>
                     </div>
 
                     <section className="about__education" aria-labelledby="education-title">
@@ -47,16 +60,23 @@ export default function About() {
                             </li>
                         </ul>
                     </section>
-
-                    <div className="about__links t-nav">
-                        <a className="link" href="/work">View my work</a>
-                        <a className="link" href={LINKS.email}>Email</a>
-                        <a className="link" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-                        <a className="link" href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
-                    </div>
                 </div>
             </section>
 
+            <nav className="about__shortcuts" aria-label="Portfolio and contact links">
+                <div className="about__stick-figure" aria-hidden="true">
+                    <span className="about__stick-head" />
+                    <span className="about__stick-body" />
+                    <span className="about__stick-arms" />
+                    <span className="about__stick-legs" />
+                </div>
+                {ABOUT_SHORTCUTS.map(({ label, href, newTab }) => (
+                    <a className="about__shortcut" key={href} href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined}>
+                        <span className="about__folder-icon" aria-hidden="true" />
+                        {label}
+                    </a>
+                ))}
+            </nav>
         </main>
     )
 }

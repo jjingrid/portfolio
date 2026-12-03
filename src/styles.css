@@ -485,6 +485,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__title span::before { top: -4px; left: -5.5px; }
 .about__title span::after { bottom: -4px; right: -5.5px; }
 .about__body { width: 100%; }
+.about__piggy-phrase { white-space: nowrap; }
+.about__piggy {
+  display: inline-block;
+  width: 2.3em;
+  height: auto;
+  margin-inline: .16em .2em;
+  vertical-align: -.42em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about__piggy { animation: aboutPiggySway 1.45s ease-in-out 3; }
+  .about__piggy:hover { animation-iteration-count: infinite; }
+}
+@keyframes aboutPiggySway {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-.15em) rotate(-5deg); }
+  75% { transform: translateX(.15em) rotate(5deg); }
+}
 .about__education { width: 100%; }
 .about__education ul { display: grid; gap: 26px; padding: 0; margin: 22px 0 0; list-style: none; }
 .about__education li {
@@ -492,18 +509,111 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: grid; position: relative; align-content: start; gap: 2px;
   min-height: 45px; padding-left: calc(var(--folder-width) + 16px);
 }
-.about__education li::before, .about__education li::after {
-  content: ""; position: absolute; left: 0; width: var(--folder-width); border-radius: 6px;
+.about__education li::before, .about__education li::after,
+.about__folder-icon::before, .about__folder-icon::after {
+  content: ""; position: absolute; left: 0; width: var(--folder-width); border-radius: var(--folder-radius, 6px);
 }
-.about__education li::before {
+.about__education li::before, .about__folder-icon::before {
   top: 1px; height: calc(var(--folder-width) * .76); background: #d7789a;
   clip-path: polygon(0 0, 36% 0, 49% 17%, 100% 17%, 100% 100%, 0 100%);
 }
-.about__education li::after {
+.about__education li::after, .about__folder-icon::after {
   top: calc(1px + var(--folder-width) * .23); height: calc(var(--folder-width) * .59); background: #f3a2bd;
 }
 .about__education li span { color: var(--muted); }
-.about__links { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 16px; }
+.about__shortcuts {
+  display: grid;
+  grid-template-columns: 1fr minmax(250px, 350px) 1fr;
+  grid-template-rows: minmax(254px, auto) auto;
+  grid-template-areas: "resume portrait linkedin" "work portrait email";
+  gap: 12px clamp(18px, 5vw, 72px);
+  align-items: center;
+  justify-items: center;
+  width: min(100%, 900px);
+  margin: 24px auto 0;
+  padding-top: 42px;
+  border-top: 1px solid var(--line);
+}
+.about__shortcut {
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  gap: 7px;
+  min-width: 112px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-align: center;
+  transition: background-color .2s ease, color .2s ease;
+}
+.about__shortcut:nth-of-type(1) { grid-area: resume; justify-self: start; margin-top: 12px; }
+.about__shortcut:nth-of-type(2) { grid-area: linkedin; justify-self: start; margin-top: clamp(104px, 9.2vw, 130px); }
+.about__shortcut:nth-of-type(3) { grid-area: work; justify-self: end; margin-top: 42px; }
+.about__shortcut:nth-of-type(4) { grid-area: email; justify-self: end; margin-top: 67px; }
+.about__shortcut:is(:hover, :focus-visible) { color: #973854; background: #fff2f6; }
+.about__folder-icon {
+  --folder-width: clamp(76px, 7.5vw, 108px);
+  --folder-radius: 10px;
+  position: relative;
+  width: var(--folder-width);
+  height: calc(1px + var(--folder-width) * .82);
+}
+.about__stick-figure {
+  grid-area: portrait;
+  position: relative;
+  width: clamp(150px, 13vw, 182px);
+  aspect-ratio: .82;
+  color: #171717;
+  transform: rotate(-5deg);
+}
+.about__stick-head {
+  position: absolute;
+  top: 5%;
+  left: 30%;
+  width: 40%;
+  height: 32%;
+  border: 3px solid currentColor;
+  border-radius: 48% 52% 49% 51%;
+}
+.about__stick-head::before {
+  content: "";
+  position: absolute;
+  top: 39%;
+  left: 27%;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: clamp(11px, 1.3vw, 18px) -1px currentColor;
+}
+.about__stick-head::after {
+  content: "";
+  position: absolute;
+  top: 51%;
+  left: 37%;
+  width: 30%;
+  height: 23%;
+  border-bottom: 2px solid currentColor;
+  border-radius: 50%;
+}
+.about__stick-body, .about__stick-arms::before, .about__stick-arms::after,
+.about__stick-legs::before, .about__stick-legs::after {
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform-origin: top center;
+}
+.about__stick-body { top: 36%; height: 32%; transform: translateX(-50%); }
+.about__stick-arms::before, .about__stick-arms::after,
+.about__stick-legs::before, .about__stick-legs::after { content: ""; }
+.about__stick-arms::before { top: 46%; height: 23%; transform: rotate(53deg); }
+.about__stick-arms::after { top: 46%; height: 25%; transform: rotate(-121deg); }
+.about__stick-legs::before { top: 66%; height: 27%; transform: rotate(29deg); }
+.about__stick-legs::after { top: 66%; height: 27%; transform: rotate(-32deg); }
+@media (prefers-reduced-motion: reduce) {
+  .about__shortcut { transition: none; }
+}
 @media (max-width: 1199.98px) {
   .about__desk { width: min(100%, 380px); height: 600px; }
 }
@@ -512,6 +622,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__inner { grid-template-columns: 1fr; gap: 48px; }
   .about__text { grid-row: 1; gap: 22px; }
   .about__desk { width: 100%; height: auto; }
+  .about__shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: "portrait portrait" "resume linkedin" "work email";
+    width: min(100%, 480px);
+    gap: 12px;
+    padding-top: 30px;
+  }
+  .about__shortcut:nth-of-type(n) { justify-self: center; margin-top: 0; }
+  .about__shortcut:nth-of-type(2) { margin-top: 24px; }
+  .about__shortcut:nth-of-type(4) { margin-top: 12px; }
 }
 
 /* ---------- WORK, PLAY AND FALLBACK ---------- */
