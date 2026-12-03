@@ -54,34 +54,46 @@ export default function CommonGround() {
             <CaseHead
                 label="Brand Identity · DesignJam · 1st place"
                 title="Common Ground"
-                intro={"7.5 hours, one brief, a team of three. At UDesign’s first DesignJam, we were asked to brand Common Ground: a café between U of T and TMU for students and young creatives who need somewhere to go that isn’t the library and isn’t home.\n\nWe started from the name. Common ground is where people meet halfway, so we built the whole brand around that moment of meeting. It took 1st place."}
+                intro={"Where do you go between classes when you want to see a friend or make something together? That was the idea behind Common Ground, a fictional café and creative space between U of T and TMU.\n\nOur team of three had 7.5 hours at UDesign’s first DesignJam to give it an identity. We found our starting point in the name: two campuses, one place to meet halfway."}
                 info={[["My role", "Web Design", true], ["Team", "Ron Luo\nWendy Su"], ["Timeline", "7.5 hours"], ["Tools", "Figma\nIllustrator", true]]}
             />
 
             <div className="case-cover">
-                <Caption first id="logo" label="01 - Logo" body="The idea was hiding in the name. Look at the double “m” and it becomes three people holding hands. That one gesture carries the brand, from the full wordmark to a side-by-side lockup to an icon that stands on its own, in four colourways." />
+                <Caption first id="logo" label="01 - Logo" heading="Three people in two letters" body="We turned the two m’s in “common” into three people holding hands. It gave the café a mark that could say something about the place before you ever walked in. The same three figures sit inside the wordmark and work on their own when there’s less room." />
                 <LogoCycle image={LOGO} cols={4} rows={3} seconds={2.8} gap={16} zoom={1.35} tileRatio={1.34} order="1,3,2,4" outlinedColumns={[1, 3]} alt="Common Ground logo system" />
             </div>
 
             <div className="case-stack">
-                <Caption id="identity" label="02 - Visual system" heading="From the wordmark to the details" body="The three figures can stand on their own when the full name would be too small. We used the palette across the different logo versions and carried the hand-drawn details into the sleeve, poster and website." />
+                <Caption id="identity" label="02 - Visual system" heading="From the wordmark to the details" body="The three figures carry the idea of meeting halfway. The rest of the system gives that idea a consistent look across the café’s website, packaging and launch materials." />
                 <div className="grid-2">
-                    <img className="fig" src={img(SLIDES[5])} alt="Stacked and horizontal Common Ground wordmark lockups" loading="lazy" />
-                    <img className="fig" src={img(SLIDES[7])} alt="The Common Ground type system with headline and body samples" loading="lazy" />
-                    <img className="fig" src={img(SLIDES[8])} alt="Common Ground palette of dark navy, orange, blue and purple" loading="lazy" />
-                    <img className="fig" src={img(SLIDES[4])} alt="Hand-drawn characters and lettering from the Common Ground visual references" loading="lazy" />
+                    <figure className="fig-block">
+                        <img className="fig" src={img(SLIDES[5])} alt="Stacked and horizontal Common Ground wordmark lockups" loading="lazy" />
+                        <figcaption className="t-muted"><strong>Wordmark.</strong> The stacked and horizontal layouts give the same mark room to work in different formats.</figcaption>
+                    </figure>
+                    <figure className="fig-block">
+                        <img className="fig" src={img(SLIDES[7])} alt="The Common Ground type system with headline and body samples" loading="lazy" />
+                        <figcaption className="t-muted"><strong>Typography.</strong> I carried the wordmark’s typeface into the website so the name and headlines feel related.</figcaption>
+                    </figure>
+                    <figure className="fig-block">
+                        <img className="fig" src={img(SLIDES[8])} alt="Common Ground palette of dark navy, orange, blue and purple" loading="lazy" />
+                        <figcaption className="t-muted"><strong>Colour.</strong> On the website, I reused the orange, blue and purple as small dots against an off-white background.</figcaption>
+                    </figure>
+                    <figure className="fig-block">
+                        <img className="fig" src={img(SLIDES[4])} alt="Hand-drawn characters and lettering from the Common Ground visual references" loading="lazy" />
+                        <figcaption className="t-muted"><strong>Illustration.</strong> These references informed the hand-drawn details on the website and printed pieces.</figcaption>
+                    </figure>
                 </div>
 
-                <Caption id="website" label="03 - Website" heading="A café you can make things in" body="I designed the website. I chose photos of people making things together to show what visitors could do in the space. I gave Café, Workshops and Events equal weight in the navigation so someone coming for a workshop could find it as quickly as someone looking for a coffee." />
+                <Caption id="website" label="03 - Website" heading="Three reasons to come in" body="I designed the website around three reasons to come in: coffee, a workshop or an event. I gave each its own place in the navigation. On the homepage, photos of people making things together show what a workshop visit might look like." />
                 <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
 
-                <Caption id="sleeve" label="04 - Cup sleeve" body="In a café, the first thing you hold is the cup. The sleeve puts the logo on one side and the doodles on the other, so whichever way you turn it, it still says Common Ground. Try wrapping it yourself." />
+                <Caption id="sleeve" label="04 - Cup sleeve" body="The cup sleeve gives the mark a place in someone’s hand. We put the logo on one side and hand-drawn details on the other. Try wrapping the sleeve to see how the two sides come together." />
                 <div className="sleeves">
                     <div><SleeveWrap mode="interactive" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={36} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee sleeve wrapping onto a coffee cup" /></div>
                     <div><SleeveWrap mode="showcase" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee cup with its sleeve, turning" /></div>
                 </div>
 
-                <Caption id="instagram" label="05 - Opening campaign" heading="One opening, two places to see it" body="We used the same launch offer in the Instagram story and on the street poster. The story gives students a reason to visit: a free small drink with any pastry. The poster puts the date and address next to the offer so someone passing by can tell when and where to go." />
+                <Caption id="instagram" label="05 - Opening campaign" heading="One opening, two places to see it" body="We carried the same offer across the Instagram Story and street poster: a free small drink with any pastry. In the Story, the offer gives someone a reason to stop scrolling. On the poster, the date and address sit next to it so someone walking by can plan a visit." />
                 <div className="phones">
                     <div><IgProfile
                         posts={IG} highlights={HIGHLIGHTS} highlightNames="Menu, Events, Space, Team"
@@ -107,7 +119,7 @@ export default function CommonGround() {
                     <img className="poster-flat" src="/assets/common-ground/poster.jpg" alt="Common Ground grand opening poster" loading="lazy" />
                 </div>
 
-                <Caption id="guidelines" label="06 - Brand guidelines" body="Everything came together in the 13-slide deck we presented to the judges: the concept, the mark, colour, type and every application. Scroll through it the way they saw it." />
+                <Caption id="guidelines" label="06 - Brand guidelines" body="We brought the identity, website and launch materials together in a 13-slide pitch. Common Ground placed first at UDesign’s DesignJam." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
                     {SLIDES.map((s, i) => <img key={s} src={img(s)} alt={"Brand guidelines, slide " + (i + 1)} loading="lazy" draggable={false} />)}
                 </div>
