@@ -64,7 +64,6 @@ const sockStories = {
   special: "I went to McDonald’s for the socks.",
 }
 const albumItems = [...patterns, ...rewards]
-const storageKey = "sock-goblin.collection.v1"
 const pile = document.querySelector("#pile")
 const start = document.querySelector("#start")
 const timer = document.querySelector("#timer")
@@ -79,27 +78,8 @@ function sockImage(item) {
   return item.image ?? "assets/winter-" + item.id + ".webp"
 }
 
-function readCollection() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]")
-    if (Array.isArray(saved)) return new Set(saved.filter(id => id === resumePrize.id || id === starterSockFlag || albumItems.some(item => item.id === id)))
-  } catch {
-    // The game also works in browsers that block storage.
-  }
-  return new Set()
-}
-const collected = readCollection()
-const boxKey = "sock-goblin.blind-box-pending.v2"
+const collected = new Set()
 let boxEarned = false
-try {
-  const pending = localStorage.getItem(boxKey)
-  boxEarned = pending === "yes" || (
-    pending === null && !collected.has("special") &&
-    localStorage.getItem("sock-goblin.blind-box-earned.v1") === "yes"
-  )
-} catch {
-  // The prize remains available in the current session when storage is blocked.
-}
 
 function canEarnPrize() {
   return !collected.has(resumePrize.id) || rewards.some(item => !collected.has(item.id))
@@ -109,21 +89,6 @@ function maybeEarnBlindBox() {
   if (boxEarned || !canEarnPrize()) return
   if (collected.has(starterSockFlag) && Math.random() >= .4) return
   boxEarned = true
-  try {
-    localStorage.setItem(boxKey, "yes")
-  } catch {
-    // Keep the earned box available in this session.
-  }
-}
-
-function collect(id) {
-  if (collected.has(id)) return
-  collected.add(id)
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...collected]))
-  } catch {
-    // Keep the current session's collection available.
-  }
 }
 
 let cards = []
@@ -350,7 +315,7 @@ function pick(card) {
 
   if (first.pattern.id === card.pattern.id) {
     matched.add(card.pattern.id)
-    collect(card.pattern.id)
+    collected.add(card.pattern.id)
     renderScore()
     for (const match of [first, card]) {
       setSelected(match, false)
@@ -452,13 +417,8 @@ document.querySelector("#open-blind-box").addEventListener("click", () => {
   if (!canEarnPrize()) return
   const prize = !collected.has(resumePrize.id) ? resumePrize : available[Math.floor(Math.random() * available.length)]
   if (prize !== resumePrize) collected.add(starterSockFlag)
-  collect(prize.id)
+  collected.add(prize.id)
   boxEarned = false
-  try {
-    localStorage.setItem(boxKey, "no")
-  } catch {
-    // Keep the opened state in the current session.
-  }
   renderResult(true, prize)
   document.querySelector(prize === resumePrize ? "#result-resume" : "#result-collection").focus()
   window.sockEffects?.play("win")
@@ -474,7 +434,6 @@ function showAlbum() {
   if (result.open) result.close()
   document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || !canEarnPrize()
   document.querySelector("#album-summary").textContent = albumItems.filter(item => collected.has(item.id)).length + " of " + albumItems.length + " designs collected"
-  document.querySelector("#album-resume").hidden = !collected.has(resumePrize.id)
   document.querySelector("#home-progress").textContent = homeAlone.filter(item => collected.has(item.id)).length + " / " + homeAlone.length + " collected"
   const items = albumItems.map(item => {
     const unlocked = collected.has(item.id)

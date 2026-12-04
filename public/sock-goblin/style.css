@@ -241,8 +241,6 @@ img { display: block; max-width: 100%; }
 #home-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #home-list img { max-width: 100%; }
 #home-list .sock-silhouette { filter: brightness(0); opacity: .4; }
-#album-resume { display: inline-block; margin-top: 12px; }
-#album-resume[hidden] { display: none; }
 .album-list small { font-weight: 550; color: var(--muted); }
 .dialog--result { width: min(430px, calc(100% - 34px)); text-align: center; }
 .result-character > img { width: 112px; height: auto; margin: 0 auto 10px; }
