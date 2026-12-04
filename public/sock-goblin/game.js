@@ -425,6 +425,35 @@ document.querySelector("#open-blind-box").addEventListener("click", () => {
   window.sockEffects?.celebrate()
 })
 
+const compactAlbum = window.matchMedia("(max-width: 999px), (max-height: 899px)")
+const shortAlbum = window.matchMedia("(max-height: 649px)")
+const homeSeries = document.querySelector(".album-series")
+const albumList = document.querySelector("#album-list")
+const albumPages = document.querySelector(".album-pages")
+const previousPage = document.querySelector("#album-prev")
+const nextPage = document.querySelector("#album-next")
+let albumPage = 0
+
+function renderAlbumPage() {
+  const pageSize = 6
+  const homePage = shortAlbum.matches ? 1 : 0
+  const pageCount = Math.ceil(albumList.children.length / pageSize) + homePage
+  albumPage = Math.min(albumPage, Math.max(0, pageCount - 1))
+  homeSeries.hidden = Boolean(homePage && albumPage !== 0)
+  albumList.hidden = Boolean(homePage && albumPage === 0)
+  albumPages.hidden = !compactAlbum.matches
+  previousPage.disabled = albumPage === 0
+  nextPage.disabled = albumPage >= pageCount - 1
+  document.querySelector("#album-page").textContent = (albumPage + 1) + " / " + pageCount
+  for (const [index, card] of [...albumList.children].entries()) {
+    card.hidden = compactAlbum.matches && Math.floor(index / pageSize) + homePage !== albumPage
+  }
+}
+previousPage.addEventListener("click", () => { albumPage -= 1; renderAlbumPage() })
+nextPage.addEventListener("click", () => { albumPage += 1; renderAlbumPage() })
+compactAlbum.addEventListener("change", renderAlbumPage)
+shortAlbum.addEventListener("change", renderAlbumPage)
+
 function showAlbum() {
   if (playing) {
     tick()
@@ -478,7 +507,9 @@ function showAlbum() {
     return entry
   })
   document.querySelector("#home-list").replaceChildren(...items.filter((_, i) => homeAlone.includes(albumItems[i])))
-  document.querySelector("#album-list").replaceChildren(...items.filter((_, i) => !homeAlone.includes(albumItems[i])))
+  albumList.replaceChildren(...items.filter((_, i) => !homeAlone.includes(albumItems[i])))
+  albumPage = 0
+  renderAlbumPage()
   album.showModal()
 }
 

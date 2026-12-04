@@ -242,6 +242,28 @@ img { display: block; max-width: 100%; }
 #home-list img { max-width: 100%; }
 #home-list .sock-silhouette { filter: brightness(0); opacity: .4; }
 .album-list small { font-weight: 550; color: var(--muted); }
+#album { width: min(1060px, calc(100% - 24px)); padding: clamp(12px, 2.25vw, 28px); }
+#album .dialog-copy { margin-top: 4px; }
+#album .album-series { margin-block: 12px; }
+#album .album-list { gap: 8px; margin-block: 8px 0; }
+#album .album-list li { min-width: 0; padding: 6px 4px; gap: 2px; line-height: 1.2; overflow-wrap: anywhere; }
+#album .album-list img { width: clamp(35px, 8.5dvh, 70px); max-width: 100%; }
+#album-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#album .album-list[hidden], #album .album-list li[hidden], .album-pages[hidden] { display: none; }
+.album-pages { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.album-pages button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 999px), (max-height: 899px) {
+  #album-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #album .album-list li { font-size: .75rem; }
+  #album .album-list img { width: clamp(24px, 6.5dvh, 56px); }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  #album { padding: 8px 18px; }
+  #album h2 { font-size: 1.45rem; }
+  #album .album-list li { padding-block: 4px; }
+  #album-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #album .album-series { margin-block: 4px; }
+}
 .dialog--result { width: min(430px, calc(100% - 34px)); text-align: center; }
 .result-character > img { width: 112px; height: auto; margin: 0 auto 10px; }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
@@ -611,6 +633,9 @@ body {
   25% { opacity: 1; }
   100% { opacity: 0; transform: translateY(40px) rotate(45deg) scale(1.1); }
 }
+.resume-speech { display: none; }
+.is-resume .resume-speech { display: block; position: absolute; z-index: 2; top: 6%; right: 0; max-width: 42%; margin: 0; padding: 6px 10px; border-radius: 12px 12px 12px 2px; background: #ffe3ec; color: #702341; font-size: .8rem; font-weight: 800; line-height: 1.2; }
+.resume-speech::after { content: ""; position: absolute; top: 100%; left: 8px; border: 6px solid transparent; border-top-color: #ffe3ec; border-left-color: #ffe3ec; }
 .resume-gift { position: absolute; z-index: 2; inset: 41% 7% 16% 54%; border-radius: 8px; cursor: pointer; }
 .resume-gift[hidden] { display: none; }
 .resume-gift:focus-visible { outline: 2px solid #fff3db; outline-offset: 3px; }

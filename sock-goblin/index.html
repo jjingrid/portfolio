@@ -92,6 +92,11 @@
       <ul class="album-list" id="home-list"></ul>
     </section>
     <ul class="album-list" id="album-list"></ul>
+    <nav class="album-pages" aria-label="Collection pages" hidden>
+      <button class="collection-button" type="button" id="album-prev">Previous</button>
+      <span id="album-page" aria-live="polite"></span>
+      <button class="collection-button" type="button" id="album-next">Next</button>
+    </nav>
   </dialog>
 
   <dialog id="result" class="dialog dialog--result" aria-labelledby="result-title">
@@ -102,6 +107,7 @@
         <span class="result-tears" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="result-prize" hidden><img id="result-prize" width="264" height="288" alt=""></span>
       </div>
+      <p class="resume-speech">Please take a look at my resume!</p>
       <button class="blind-box-bubble" type="button" id="open-blind-box" hidden>Open blind box</button>
     </div>
     <canvas id="victory-sparkles" width="480" height="380" aria-hidden="true"></canvas>
