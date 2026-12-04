@@ -1,6 +1,10 @@
 "use strict"
 
-const levelSeconds = [15, 13, 11, 9, 7]
+const levelSeconds = [17, 16, 15, 15, 15]
+const dailySeconds = 15
+const closeColours = new Set(["stars", "checker", "snow", "mint", "night", "dots", "bows"])
+const similarPairsByLevel = [0, 0, 2, 3, 5]
+const resumePrize = { id: "resume", name: "Piggy’s secret resume", motif: "" }
 const pairsPerRound = 5
 const patterns = [
   { id: "stars", name: "Star Dust", motif: "Green sock with yellow stars" },
@@ -32,6 +36,7 @@ const rewards = [
   { id: "penguin", name: "Penguin Parade", motif: "Blue sock with small penguins and a pink cuff" },
   { id: "ginger", name: "Gingerbread Club", motif: "Green sock with gingerbread faces" },
 ]
+const homeAlone = rewards.slice(0, 4)
 const sockStories = {
   stars: "For the nights when the snow looks like stardust.",
   potatoes: "Best worn under a blanket with the remote within reach.",
@@ -74,7 +79,7 @@ function sockImage(item) {
 function readCollection() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "[]")
-    if (Array.isArray(saved)) return new Set(saved.filter(id => albumItems.some(item => item.id === id)))
+    if (Array.isArray(saved)) return new Set(saved.filter(id => id === resumePrize.id || albumItems.some(item => item.id === id)))
   } catch {
     // The game also works in browsers that block storage.
   }
@@ -93,8 +98,12 @@ try {
   // The prize remains available in the current session when storage is blocked.
 }
 
-function earnBlindBox() {
-  if (boxEarned || rewards.every(item => collected.has(item.id))) return
+function canEarnPrize() {
+  return !collected.has(resumePrize.id) || rewards.some(item => !collected.has(item.id))
+}
+
+function maybeEarnBlindBox() {
+  if (boxEarned || !canEarnPrize() || Math.random() >= .4) return
   boxEarned = true
   try {
     localStorage.setItem(boxKey, "yes")
@@ -121,6 +130,8 @@ let clock = 0
 let deadline = 0
 let remaining = levelSeconds[0] * 1000
 let level = 0
+let retryLayout = null
+let layout = []
 let playing = false
 let lastTickSound = 0
 let roundMode = "shuffle"
@@ -142,9 +153,16 @@ function dailyKey() {
   }).format(new Date())
 }
 
-function createPile(random = Math.random) {
-  const roundPatterns = shuffle([...patterns], random).slice(0, pairsPerRound)
-  const items = shuffle(roundPatterns.flatMap(pattern => ["Left", "Right"].map(side => ({ pattern, side }))), random)
+function makeLayout(random = Math.random, similarPairs = 0) {
+  const available = shuffle([...patterns], random)
+  const similar = available.filter(pattern => closeColours.has(pattern.id)).slice(0, similarPairs)
+  const others = similarPairs ? available.filter(pattern => !closeColours.has(pattern.id)) : available
+  const chosen = [...similar, ...others.slice(0, pairsPerRound - similar.length)]
+  return shuffle(chosen.flatMap(pattern => ["Left", "Right"].map(side => ({ pattern, side }))), random)
+}
+
+function createPile(items = makeLayout()) {
+  layout = items
   cards = items.map(({ pattern, side }) => {
     const button = document.createElement("button")
     const image = new Image(264, 288)
@@ -282,13 +300,15 @@ function begin(mode = "shuffle") {
   settling = 0
   selected = null
   matched = new Set()
-  const seconds = mode === "daily" ? levelSeconds[0] : levelSeconds[level]
+  const seconds = mode === "daily" ? dailySeconds : levelSeconds[level]
   remaining = seconds * 1000
   progress.max = seconds
   document.querySelector("#round-level").textContent = mode === "daily" ? "Daily challenge" : "Level " + (level + 1)
   playing = true
   pile.closest(".game-table").classList.add("is-playing")
-  createPile(mode === "daily" ? new Math.seedrandom("sock-goblin-v1-" + dailyKey()) : Math.random)
+  const random = mode === "daily" ? new Math.seedrandom("sock-goblin-v1-" + dailyKey()) : Math.random
+  createPile(mode === "shuffle" && retryLayout ? retryLayout : makeLayout(random, mode === "daily" ? 0 : similarPairsByLevel[level]))
+  if (mode === "shuffle") retryLayout = null
   renderScore()
   renderTimer()
   say(mode === "daily" ? "Daily challenge · Today’s five pairs." : "Pick two socks with the same pattern.")
@@ -335,7 +355,7 @@ function pick(card) {
     }
     say("Pair found! " + card.pattern.name + " goes in your collection.", "yes")
     if (matched.size === pairsPerRound) {
-      earnBlindBox()
+      maybeEarnBlindBox()
       finish(true)
     } else {
       window.sockEffects?.play("match")
@@ -371,6 +391,7 @@ function finish(won) {
     setSelected(card, false)
     card.button.disabled = true
   }
+  if (roundMode === "shuffle") retryLayout = won ? null : layout
   const advance = won && roundMode === "shuffle" && level < levelSeconds.length - 1
   if (advance) level += 1
   start.textContent = advance ? "Next level" : won ? "Play again" : "Try again"
@@ -385,32 +406,36 @@ function finish(won) {
 }
 
 function renderResult(won, prize = null) {
-  const canOpen = won && boxEarned && rewards.some(item => !collected.has(item.id))
+  const canOpen = won && boxEarned && canEarnPrize()
+  const resumeFound = prize === resumePrize
+  document.querySelector("#result-resume").hidden = !resumeFound
+  document.querySelector("#near-win").hidden = won || matched.size !== pairsPerRound - 1
   const art = document.querySelector("#result-art")
   const prizeArt = document.querySelector("#result-prize")
   art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp"
   art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying"
-  prizeArt.parentElement.hidden = !prize
-  if (prize) {
+  prizeArt.parentElement.hidden = !prize || resumeFound
+  if (prize && !resumeFound) {
     prizeArt.src = sockImage(prize)
     prizeArt.alt = prize.motif
   }
   result.classList.toggle("is-victory", won)
   result.classList.toggle("is-timeout", !won)
   document.querySelector("#open-blind-box").hidden = !canOpen
-  document.querySelector("#result-title").textContent = prize ? "Surprise! " + prize.name : won ? "You found all five!" : "Time’s up!"
+  document.querySelector("#result-title").textContent = resumeFound ? "Piggy’s helping me job hunt!" : prize ? "Surprise! " + prize.name : won ? "You found all five!" : "Time’s up!"
   document.querySelector("#result-copy").textContent = canOpen
     ? "Piggy brought you a blind box. Open it to find out what’s inside!"
     : won
-      ? prize ? prize.name + " is now in your collection." : "You’ve collected every blind-box design!"
+      ? resumeFound ? "Piggy snuck my resume into a blind box. Now I have a tiny helper on my job hunt!" : prize ? prize.name + " is now in your collection." : canEarnPrize() ? "No blind box this round. Your matched socks are in the collection." : "You’ve found every blind-box surprise!"
       : "You matched " + matched.size + " of 5 pairs. The socks you found are saved in your collection."
 }
 
 document.querySelector("#open-blind-box").addEventListener("click", () => {
   if (!boxEarned) return
   const available = rewards.filter(item => !collected.has(item.id))
-  if (!available.length) return
-  const prize = available[Math.floor(Math.random() * available.length)]
+  if (!canEarnPrize()) return
+  const resumeChance = !collected.has(resumePrize.id) && (available.length === 0 || Math.random() < .2)
+  const prize = resumeChance ? resumePrize : available[Math.floor(Math.random() * available.length)]
   collect(prize.id)
   boxEarned = false
   try {
@@ -419,7 +444,7 @@ document.querySelector("#open-blind-box").addEventListener("click", () => {
     // Keep the opened state in the current session.
   }
   renderResult(true, prize)
-  document.querySelector("#result-collection").focus()
+  document.querySelector(prize === resumePrize ? "#result-resume" : "#result-collection").focus()
   window.sockEffects?.play("win")
   window.sockEffects?.celebrate()
 })
@@ -431,8 +456,10 @@ function showAlbum() {
     clearClock()
   }
   if (result.open) result.close()
-  document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || rewards.every(item => collected.has(item.id))
-  document.querySelector("#album-summary").textContent = collected.size + " of " + albumItems.length + " designs collected"
+  document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || !canEarnPrize()
+  document.querySelector("#album-summary").textContent = albumItems.filter(item => collected.has(item.id)).length + " of " + albumItems.length + " designs collected"
+  document.querySelector("#album-resume").hidden = !collected.has(resumePrize.id)
+  document.querySelector("#home-progress").textContent = homeAlone.filter(item => collected.has(item.id)).length + " / " + homeAlone.length + " collected"
   const items = albumItems.map(item => {
     const unlocked = collected.has(item.id)
     const entry = document.createElement("li")
@@ -442,9 +469,11 @@ function showAlbum() {
     entry.dataset.locked = String(!unlocked)
     asset.alt = unlocked ? item.motif : ""
     const sealed = !unlocked && rewards.includes(item)
-    asset.src = sealed ? "assets/blind-box.webp" : sockImage(item)
-    label.textContent = sealed ? "Mystery blind box" : item.name
-    status.textContent = unlocked ? "Collected" : sealed ? "Match all five" : "Locked"
+    const silhouette = sealed && homeAlone.includes(item)
+    asset.classList.toggle("sock-silhouette", silhouette)
+    asset.src = sealed && !silhouette ? "assets/blind-box.webp" : sockImage(item)
+    label.textContent = silhouette ? "Mystery sock" : sealed ? "Mystery blind box" : item.name
+    status.textContent = unlocked ? "Collected" : sealed ? "Blind-box prize" : "Locked"
     if (unlocked) {
       const tag = document.createElement("button")
       tag.type = "button"
@@ -473,7 +502,8 @@ function showAlbum() {
     }
     return entry
   })
-  document.querySelector("#album-list").replaceChildren(...items)
+  document.querySelector("#home-list").replaceChildren(...items.filter((_, i) => homeAlone.includes(albumItems[i])))
+  document.querySelector("#album-list").replaceChildren(...items.filter((_, i) => !homeAlone.includes(albumItems[i])))
   album.showModal()
 }
 

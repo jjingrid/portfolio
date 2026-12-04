@@ -5,7 +5,7 @@
   <base href="/sock-goblin/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1731">
-  <meta name="description" content="Find five pairs of holiday socks in 15 seconds in Sock Goblin.">
+  <meta name="description" content="Match holiday socks with Piggy and collect blind-box surprises.">
   <title>Sock Goblin</title>
   <link rel="icon" href="/sock-goblin/assets/holiday-sock.webp">
   <link rel="stylesheet" href="/sock-goblin/style.css">
@@ -25,7 +25,7 @@
     <section class="intro" aria-labelledby="game-title">
       <div class="intro-heading">
         <h1 id="game-title">Sock Goblin</h1>
-        <p class="instructions"><strong>Hi, I’m Piggy!</strong> I’ll cheer you on from beside the tree. Stuck? Tap me once per round and I’ll make two matching socks wiggle.</p>
+        <p class="instructions"><strong>Hi, I’m Piggy!</strong> Help me match five pairs of holiday socks. If you get stuck, tap me by the tree and I’ll wiggle a matching pair.</p>
       </div>
       <div class="mascot-stage">
         <img src="assets/snowy-house.webp" width="1040" height="700" alt="A snow-covered brick house with warm windows and a carton of fries">
@@ -35,8 +35,9 @@
         <summary>How to play <span>5 levels · 5 pairs</span></summary>
         <ol>
           <li>Pick two socks with the same pattern. Each pair lights up the tree and goes into your collection.</li>
-          <li>Match all five pairs before the alarm rings to earn a mystery blind box. Open it to collect a surprise sock you don’t have yet.</li>
-          <li>Clear a level to unlock a shorter timer. The Daily challenge gives everyone 15 seconds on the same layout.</li>
+          <li>Find all five pairs before the alarm to advance. Later levels use more socks with similar colours, so watch the patterns. If time runs out, try the same layout again.</li>
+          <li>Some wins drop a blind box with a sock you haven’t collected or a rare surprise from Piggy.</li>
+          <li>The Daily challenge gives everyone the same layout and 15 seconds.</li>
         </ol>
       </details>
       <div class="round-actions">
@@ -83,6 +84,12 @@
     </div>
     <p class="dialog-copy" id="album-summary"></p>
     <button class="collection-button" type="button" id="reopen-blind-box" hidden>Open earned blind box</button>
+    <section class="album-series" aria-labelledby="home-title">
+      <h3 id="home-title">Home Alone</h3>
+      <p class="dialog-copy" id="home-progress"></p>
+      <ul class="album-list" id="home-list"></ul>
+    </section>
+    <a class="collection-button" id="album-resume" href="https://drive.google.com/file/d/1fiVSd7HMySA6JcnyM4fscbeNwtYBHcXc/view?usp=sharing" target="_blank" rel="noopener" hidden>Open my resume</a>
     <ul class="album-list" id="album-list"></ul>
   </dialog>
 
@@ -98,6 +105,8 @@
     <canvas id="victory-sparkles" width="480" height="380" aria-hidden="true"></canvas>
     <h2 id="result-title"></h2>
     <p class="dialog-copy" id="result-copy"></p>
+    <p class="dialog-copy" id="near-win" hidden>One more pair! We almost had it.</p>
+    <a class="collection-button" id="result-resume" href="https://drive.google.com/file/d/1fiVSd7HMySA6JcnyM4fscbeNwtYBHcXc/view?usp=sharing" target="_blank" rel="noopener" hidden>Open my resume</a>
     <div class="result-actions">
       <button class="action" type="button" id="replay">Play again</button>
       <button class="collection-button" type="button" id="result-collection">View collection</button>

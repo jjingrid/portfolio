@@ -236,6 +236,13 @@ img { display: block; max-width: 100%; }
 .album-list li { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 12px 5px; border: 1px solid var(--line); border-radius: 10px; background: #25395e; text-align: center; font-size: .875rem; font-weight: 690; }
 .album-list img { width: 78px; height: auto; }
 .album-list [data-locked="true"] img { filter: grayscale(1) brightness(.57) sepia(.16); opacity: .46; }
+.album-series { margin-block: 20px; }
+.album-series h3 { margin: 0; color: var(--ink); }
+#home-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#home-list img { max-width: 100%; }
+#home-list .sock-silhouette { filter: brightness(0); opacity: .4; }
+#album-resume, #result-resume { display: inline-block; margin-top: 12px; }
+#album-resume[hidden], #result-resume[hidden] { display: none; }
 .album-list small { font-weight: 550; color: var(--muted); }
 .dialog--result { width: min(430px, calc(100% - 34px)); text-align: center; }
 .result-character > img { width: 112px; height: auto; margin: 0 auto 10px; }
