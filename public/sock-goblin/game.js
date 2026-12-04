@@ -1,6 +1,6 @@
 "use strict"
 
-const roundSeconds = 15
+const levelSeconds = [15, 13, 11, 9, 7]
 const pairsPerRound = 5
 const patterns = [
   { id: "stars", name: "Star Dust", motif: "Green sock with yellow stars" },
@@ -21,10 +21,13 @@ const patterns = [
 const rewards = [
   {
     id: "special",
-    name: "Home Alone",
+    name: "Home Alone · Red",
     image: "assets/holiday-sock.webp",
     motif: "Red holiday sock with a green cuff and toe, cream knit patterns, and a hands-on-cheeks face",
   },
+  { id: "home-green", name: "Home Alone · Green", image: "assets/home-alone-green.webp", motif: "Green sock with a gold-faced character in a Santa hat" },
+  { id: "home-purple", name: "Home Alone · Purple", image: "assets/home-alone-purple.webp", motif: "Purple sock with a green-faced character in a striped hat" },
+  { id: "home-blue", name: "Home Alone · Blue", image: "assets/home-alone-blue.webp", motif: "Blue sock with red trim and a character in a dark cap" },
   { id: "aurora", name: "Northern Lights", motif: "Indigo sock with pale aqua sparkles" },
   { id: "penguin", name: "Penguin Parade", motif: "Blue sock with small penguins and a pink cuff" },
   { id: "ginger", name: "Gingerbread Club", motif: "Green sock with gingerbread faces" },
@@ -47,6 +50,9 @@ const sockStories = {
   aurora: "Piggy stayed up to watch these lights.",
   penguin: "A whole parade of tiny waddles.",
   ginger: "Fresh from Piggy’s very small oven.",
+  "home-green": "A little Christmas green for the movie marathon.",
+  "home-purple": "The purple pair from Piggy’s holiday sock hunt.",
+  "home-blue": "The blue pair goes with Piggy’s favourite winter pyjamas.",
   special: "I went to McDonald’s for the socks.",
 }
 const albumItems = [...patterns, ...rewards]
@@ -113,7 +119,8 @@ let selected = null
 let settling = 0
 let clock = 0
 let deadline = 0
-let remaining = roundSeconds * 1000
+let remaining = levelSeconds[0] * 1000
+let level = 0
 let playing = false
 let lastTickSound = 0
 let roundMode = "shuffle"
@@ -275,7 +282,10 @@ function begin(mode = "shuffle") {
   settling = 0
   selected = null
   matched = new Set()
-  remaining = roundSeconds * 1000
+  const seconds = mode === "daily" ? levelSeconds[0] : levelSeconds[level]
+  remaining = seconds * 1000
+  progress.max = seconds
+  document.querySelector("#round-level").textContent = mode === "daily" ? "Daily challenge" : "Level " + (level + 1)
   playing = true
   pile.closest(".game-table").classList.add("is-playing")
   createPile(mode === "daily" ? new Math.seedrandom("sock-goblin-v1-" + dailyKey()) : Math.random)
@@ -361,7 +371,10 @@ function finish(won) {
     setSelected(card, false)
     card.button.disabled = true
   }
-  start.textContent = "Play again"
+  const advance = won && roundMode === "shuffle" && level < levelSeconds.length - 1
+  if (advance) level += 1
+  start.textContent = advance ? "Next level" : won ? "Play again" : "Try again"
+  document.querySelector("#replay").textContent = start.textContent
   say(won ? "Every sock found its match!" : "Time’s up! Your pairs are in the collection.")
   renderResult(won)
   result.showModal()
@@ -375,14 +388,15 @@ function renderResult(won, prize = null) {
   const canOpen = won && boxEarned && rewards.some(item => !collected.has(item.id))
   const art = document.querySelector("#result-art")
   const prizeArt = document.querySelector("#result-prize")
-  art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/snowy-house.webp"
-  art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : ""
+  art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp"
+  art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying"
   prizeArt.parentElement.hidden = !prize
   if (prize) {
     prizeArt.src = sockImage(prize)
     prizeArt.alt = prize.motif
   }
   result.classList.toggle("is-victory", won)
+  result.classList.toggle("is-timeout", !won)
   document.querySelector("#open-blind-box").hidden = !canOpen
   document.querySelector("#result-title").textContent = prize ? "Surprise! " + prize.name : won ? "You found all five!" : "Time’s up!"
   document.querySelector("#result-copy").textContent = canOpen
