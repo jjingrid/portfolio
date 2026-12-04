@@ -301,6 +301,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-evidence--journey { max-width: 720px; padding: 0; }
 .at-hero .phone-trio__phone { height: 86%; }
 .at-intro__text { display: flex; flex-direction: column; gap: 20px; }
+.at-intro__text .t-body { margin-top: 10px; }
 .at-intro__text .t-body p + p { margin-top: 14px; }
 .at-intro__logo { display: block; margin: 0; width: 280px; max-width: 100%; aspect-ratio: 1024 / 356; background: #2e1f1e; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .at-hero { position: relative; height: clamp(340px, 36vw, 460px); overflow: hidden; }

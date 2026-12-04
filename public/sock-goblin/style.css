@@ -582,6 +582,8 @@ body {
 #reopen-blind-box { margin-top: 12px; }
 #reopen-blind-box[hidden] { display: none; }
 
+.result-prize { position: absolute; z-index: 2; right: 0; bottom: 8%; width: 32%; transform: rotate(12deg); }
+.result-prize img { display: block; width: 100%; height: auto; }
 .result-scene { position: relative; width: min(100%, 320px); margin-inline: auto; z-index: 1; }
 .result-scene:has(.blind-box-bubble:not([hidden])) > img { margin-inline-start: 3%; }
 .blind-box-bubble {

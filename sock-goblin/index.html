@@ -35,7 +35,7 @@
         <summary>How to play <span>15 seconds · 5 pairs</span></summary>
         <ol>
           <li>Pick two socks with the same pattern. Each pair lights up the tree and goes into your collection.</li>
-          <li>Match all five pairs before the alarm rings to earn a mystery blind box. Open it to collect your prize.</li>
+          <li>Match all five pairs before the alarm rings to earn a mystery blind box. Open it to collect a surprise sock you don’t have yet.</li>
           <li>Want another go? Start a round to shuffle the socks, or try the Daily challenge for a layout that changes each day.</li>
         </ol>
       </details>
@@ -88,6 +88,7 @@
   <dialog id="result" class="dialog dialog--result" aria-labelledby="result-title">
     <div class="result-scene">
       <img id="result-art" src="assets/pig-blind-box.webp" width="264" height="288" alt="">
+      <span class="result-prize" hidden><img id="result-prize" width="264" height="288" alt=""></span>
       <button class="blind-box-bubble" type="button" id="open-blind-box" hidden>Open blind box</button>
     </div>
     <canvas id="victory-sparkles" width="480" height="380" aria-hidden="true"></canvas>

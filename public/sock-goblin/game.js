@@ -13,13 +13,22 @@ const patterns = [
   { id: "snow", name: "Snow Day", motif: "Teal sock with cream snowflakes" },
   { id: "stripes", name: "Candy Cane", motif: "Coral sock with diagonal cream stripes" },
   { id: "bows", name: "Gift Wrap", motif: "Grape-purple sock with yellow bows" },
+  { id: "citrus", name: "Orange Peel", motif: "Orange sock with citrus slices" },
+  { id: "night", name: "Night Owl", motif: "Indigo sock with yellow crescent moons" },
+  { id: "mushroom", name: "Forager", motif: "Cream sock with red mushrooms" },
+  { id: "mint", name: "Mint Match", motif: "Teal sock with mint-green diamonds" },
 ]
-const reward = {
-  id: "special",
-  name: "Home Alone",
-  image: "assets/holiday-sock.webp",
-  motif: "Red holiday sock with a green cuff and toe, cream knit patterns, and a hands-on-cheeks face",
-}
+const rewards = [
+  {
+    id: "special",
+    name: "Home Alone",
+    image: "assets/holiday-sock.webp",
+    motif: "Red holiday sock with a green cuff and toe, cream knit patterns, and a hands-on-cheeks face",
+  },
+  { id: "aurora", name: "Northern Lights", motif: "Indigo sock with pale aqua sparkles" },
+  { id: "penguin", name: "Penguin Parade", motif: "Blue sock with small penguins and a pink cuff" },
+  { id: "ginger", name: "Gingerbread Club", motif: "Green sock with gingerbread faces" },
+]
 const sockStories = {
   stars: "For the nights when the snow looks like stardust.",
   potatoes: "Best worn under a blanket with the remote within reach.",
@@ -31,9 +40,16 @@ const sockStories = {
   snow: "For watching the first flakes from the warm side of the window.",
   stripes: "The candy cane that survived the holidays.",
   bows: "The gift wrap worth keeping.",
+  citrus: "For peeling oranges at the kitchen table.",
+  night: "For the walk home after the last streetlights come on.",
+  mushroom: "A little forest floor under each boot.",
+  mint: "Like the mint you find at the bottom of your coat pocket.",
+  aurora: "Piggy stayed up to watch these lights.",
+  penguin: "A whole parade of tiny waddles.",
+  ginger: "Fresh from Piggy’s very small oven.",
   special: "I went to McDonald’s for the socks.",
 }
-const albumItems = [...patterns, reward]
+const albumItems = [...patterns, ...rewards]
 const storageKey = "sock-goblin.collection.v1"
 const pile = document.querySelector("#pile")
 const start = document.querySelector("#start")
@@ -64,7 +80,7 @@ let boxEarned = false
 try {
   const pending = localStorage.getItem(boxKey)
   boxEarned = pending === "yes" || (
-    pending === null && !collected.has(reward.id) &&
+    pending === null && !collected.has("special") &&
     localStorage.getItem("sock-goblin.blind-box-earned.v1") === "yes"
   )
 } catch {
@@ -72,7 +88,7 @@ try {
 }
 
 function earnBlindBox() {
-  if (boxEarned) return
+  if (boxEarned || rewards.every(item => collected.has(item.id))) return
   boxEarned = true
   try {
     localStorage.setItem(boxKey, "yes")
@@ -355,31 +371,40 @@ function finish(won) {
   }
 }
 
-function renderResult(won, revealed = false) {
-  const canOpen = won && boxEarned
+function renderResult(won, prize = null) {
+  const canOpen = won && boxEarned && rewards.some(item => !collected.has(item.id))
   const art = document.querySelector("#result-art")
-  art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/winning-pig.webp" : "assets/snowy-house.webp"
-  art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy holding the Home Alone sock" : ""
+  const prizeArt = document.querySelector("#result-prize")
+  art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/snowy-house.webp"
+  art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : ""
+  prizeArt.parentElement.hidden = !prize
+  if (prize) {
+    prizeArt.src = sockImage(prize)
+    prizeArt.alt = prize.motif
+  }
   result.classList.toggle("is-victory", won)
   document.querySelector("#open-blind-box").hidden = !canOpen
-  document.querySelector("#result-title").textContent = revealed ? "Surprise! Home Alone" : won ? "You found all five!" : "Time’s up!"
+  document.querySelector("#result-title").textContent = prize ? "Surprise! " + prize.name : won ? "You found all five!" : "Time’s up!"
   document.querySelector("#result-copy").textContent = canOpen
     ? "Piggy brought you a blind box. Open it to find out what’s inside!"
     : won
-      ? revealed ? "The Home Alone sock is now in your collection." : "You lit up the tree again! Your Home Alone sock is in the collection."
+      ? prize ? prize.name + " is now in your collection." : "You’ve collected every blind-box design!"
       : "You matched " + matched.size + " of 5 pairs. The socks you found are saved in your collection."
 }
 
 document.querySelector("#open-blind-box").addEventListener("click", () => {
   if (!boxEarned) return
-  collect(reward.id)
+  const available = rewards.filter(item => !collected.has(item.id))
+  if (!available.length) return
+  const prize = available[Math.floor(Math.random() * available.length)]
+  collect(prize.id)
   boxEarned = false
   try {
     localStorage.setItem(boxKey, "no")
   } catch {
     // Keep the opened state in the current session.
   }
-  renderResult(true, true)
+  renderResult(true, prize)
   document.querySelector("#result-collection").focus()
   window.sockEffects?.play("win")
   window.sockEffects?.celebrate()
@@ -392,7 +417,7 @@ function showAlbum() {
     clearClock()
   }
   if (result.open) result.close()
-  document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || !collected.has(reward.id)
+  document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || rewards.every(item => collected.has(item.id))
   document.querySelector("#album-summary").textContent = collected.size + " of " + albumItems.length + " designs collected"
   const items = albumItems.map(item => {
     const unlocked = collected.has(item.id)
@@ -402,27 +427,10 @@ function showAlbum() {
     const status = document.createElement("small")
     entry.dataset.locked = String(!unlocked)
     asset.alt = unlocked ? item.motif : ""
-    const sealed = !unlocked && item.id === reward.id
+    const sealed = !unlocked && rewards.includes(item)
     asset.src = sealed ? "assets/blind-box.webp" : sockImage(item)
     label.textContent = sealed ? "Mystery blind box" : item.name
     status.textContent = unlocked ? "Collected" : sealed ? "Match all five" : "Locked"
-    if (sealed && boxEarned) {
-      status.textContent = "Ready to open"
-      entry.dataset.locked = "false"
-      if (!playing) {
-        const open = document.createElement("button")
-        open.type = "button"
-        open.className = "story-tag"
-        open.append(asset, label, status)
-        open.addEventListener("click", () => {
-          album.close()
-          renderResult(true)
-          result.showModal()
-        })
-        entry.append(open)
-        return entry
-      }
-    }
     if (unlocked) {
       const tag = document.createElement("button")
       tag.type = "button"
