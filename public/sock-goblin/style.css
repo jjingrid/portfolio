@@ -612,6 +612,10 @@ body {
   25% { opacity: 1; }
   100% { opacity: 0; transform: translateY(40px) rotate(45deg) scale(1.1); }
 }
+.resume-gift-tag { display: none; }
+.dialog--result.is-resume .result-character { width: min(260px, 100%); margin-inline: auto; }
+.dialog--result.is-resume .result-character > img { display: block; width: 100%; }
+.is-resume .resume-gift-tag { display: block; position: absolute; z-index: 2; top: 73%; left: 76%; transform: translate(-50%, -50%) rotate(-8deg); padding: 2px 5px; border: 1px solid #763745; border-radius: 3px; background: #fff3db; color: #58263a; font-size: clamp(8px, 3vw, 12px); font-weight: 800; }
 .result-prize { position: absolute; z-index: 2; right: 0; bottom: 8%; width: 32%; transform: rotate(12deg); }
 .result-prize img { display: block; width: 100%; height: auto; }
 .result-scene { position: relative; width: min(100%, 320px); margin-inline: auto; z-index: 1; }

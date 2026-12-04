@@ -4,6 +4,7 @@ const levelSeconds = [17, 16, 15, 15, 15]
 const dailySeconds = 15
 const closeColours = new Set(["stars", "checker", "snow", "mint", "night", "dots", "bows"])
 const similarPairsByLevel = [0, 0, 2, 3, 5]
+const starterSockFlag = "starter-sock-opened"
 const resumePrize = { id: "resume", name: "Piggy’s secret resume", motif: "" }
 const pairsPerRound = 5
 const patterns = [
@@ -79,7 +80,7 @@ function sockImage(item) {
 function readCollection() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "[]")
-    if (Array.isArray(saved)) return new Set(saved.filter(id => id === resumePrize.id || albumItems.some(item => item.id === id)))
+    if (Array.isArray(saved)) return new Set(saved.filter(id => id === resumePrize.id || id === starterSockFlag || albumItems.some(item => item.id === id)))
   } catch {
     // The game also works in browsers that block storage.
   }
@@ -103,7 +104,8 @@ function canEarnPrize() {
 }
 
 function maybeEarnBlindBox() {
-  if (boxEarned || !canEarnPrize() || Math.random() >= .4) return
+  if (boxEarned || !canEarnPrize()) return
+  if (collected.has(starterSockFlag) && Math.random() >= .4) return
   boxEarned = true
   try {
     localStorage.setItem(boxKey, "yes")
@@ -412,8 +414,8 @@ function renderResult(won, prize = null) {
   document.querySelector("#near-win").hidden = won || matched.size !== pairsPerRound - 1
   const art = document.querySelector("#result-art")
   const prizeArt = document.querySelector("#result-prize")
-  art.src = canOpen ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp"
-  art.alt = canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying"
+  art.src = canOpen || resumeFound ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp"
+  art.alt = resumeFound ? "Piggy holding a gift box with a resume inside" : canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying"
   prizeArt.parentElement.hidden = !prize || resumeFound
   if (prize && !resumeFound) {
     prizeArt.src = sockImage(prize)
@@ -421,6 +423,7 @@ function renderResult(won, prize = null) {
   }
   result.classList.toggle("is-victory", won)
   result.classList.toggle("is-timeout", !won)
+  result.classList.toggle("is-resume", resumeFound)
   document.querySelector("#open-blind-box").hidden = !canOpen
   document.querySelector("#result-title").textContent = resumeFound ? "Piggy’s helping me job hunt!" : prize ? "Surprise! " + prize.name : won ? "You found all five!" : "Time’s up!"
   document.querySelector("#result-copy").textContent = canOpen
@@ -434,8 +437,8 @@ document.querySelector("#open-blind-box").addEventListener("click", () => {
   if (!boxEarned) return
   const available = rewards.filter(item => !collected.has(item.id))
   if (!canEarnPrize()) return
-  const resumeChance = !collected.has(resumePrize.id) && (available.length === 0 || Math.random() < .2)
-  const prize = resumeChance ? resumePrize : available[Math.floor(Math.random() * available.length)]
+  const prize = !collected.has(resumePrize.id) ? resumePrize : available[Math.floor(Math.random() * available.length)]
+  if (prize !== resumePrize) collected.add(starterSockFlag)
   collect(prize.id)
   boxEarned = false
   try {
