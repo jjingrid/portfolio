@@ -241,8 +241,8 @@ img { display: block; max-width: 100%; }
 #home-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #home-list img { max-width: 100%; }
 #home-list .sock-silhouette { filter: brightness(0); opacity: .4; }
-#album-resume, #result-resume { display: inline-block; margin-top: 12px; }
-#album-resume[hidden], #result-resume[hidden] { display: none; }
+#album-resume { display: inline-block; margin-top: 12px; }
+#album-resume[hidden] { display: none; }
 .album-list small { font-weight: 550; color: var(--muted); }
 .dialog--result { width: min(430px, calc(100% - 34px)); text-align: center; }
 .result-character > img { width: 112px; height: auto; margin: 0 auto 10px; }
@@ -428,6 +428,7 @@ img { display: block; max-width: 100%; }
   color: var(--muted); text-underline-offset: 3px; text-decoration: underline;
   font-size: .875rem;
 }
+.result-character img.is-decoding { visibility: hidden; }
 .result-character { position: relative; }
 .dialog--result.is-victory .result-character > img { width: min(220px, 75%); }
 #victory-sparkles { position: absolute; inset: 0 0 auto; width: 100%; height: auto; pointer-events: none; }
@@ -612,10 +613,12 @@ body {
   25% { opacity: 1; }
   100% { opacity: 0; transform: translateY(40px) rotate(45deg) scale(1.1); }
 }
-.resume-gift-tag { display: none; }
+.resume-gift { position: absolute; z-index: 2; inset: 41% 7% 16% 54%; border-radius: 8px; cursor: pointer; }
+.resume-gift[hidden] { display: none; }
+.resume-gift:focus-visible { outline: 2px solid #fff3db; outline-offset: 3px; }
 .dialog--result.is-resume .result-character { width: min(260px, 100%); margin-inline: auto; }
 .dialog--result.is-resume .result-character > img { display: block; width: 100%; }
-.is-resume .resume-gift-tag { display: block; position: absolute; z-index: 2; top: 73%; left: 76%; transform: translate(-50%, -50%) rotate(-8deg); padding: 2px 5px; border: 1px solid #763745; border-radius: 3px; background: #fff3db; color: #58263a; font-size: clamp(8px, 3vw, 12px); font-weight: 800; }
+.resume-gift-tag { display: block; position: absolute; top: 74%; left: 56%; transform: translate(-50%, -50%) rotate(-8deg); padding: 2px 5px; border: 1px solid #763745; border-radius: 3px; background: #fff3db; color: #58263a; font-size: clamp(8px, 3vw, 12px); font-weight: 800; }
 .result-prize { position: absolute; z-index: 2; right: 0; bottom: 8%; width: 32%; transform: rotate(12deg); }
 .result-prize img { display: block; width: 100%; height: auto; }
 .result-scene { position: relative; width: min(100%, 320px); margin-inline: auto; z-index: 1; }

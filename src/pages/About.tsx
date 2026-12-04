@@ -15,7 +15,7 @@ export default function About() {
                 <div className="about__text">
                     <h1 className="t-display" id="about-title">About me</h1>
                     <div className="about__body t-body">
-                        <p>Hi, I’m Ingrid. I study UX design at U of T and work as a web development TA. I’ll happily run another round of testing to see if a change actually helped.</p>
+                        <p>Hi, I’m Ingrid. I study UX design at U of T and work as a web development TA. I like showing people a draft early, while there’s still plenty to change. When someone points out where they got stuck, I’m happy to go back into the file and try a few more versions until it feels easier to use.</p>
                         <p>A little TMI about me? I love wearing colourful socks, and I collect the cute, goofy ones. I’ve even gone to McDonald’s just for the Home Alone socks.</p>
                         <p>
                             I have a{" "}

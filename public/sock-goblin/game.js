@@ -22,6 +22,7 @@ const patterns = [
   { id: "night", name: "Night Owl", motif: "Indigo sock with yellow crescent moons" },
   { id: "mushroom", name: "Forager", motif: "Cream sock with red mushrooms" },
   { id: "mint", name: "Mint Match", motif: "Teal sock with mint-green diamonds" },
+  { id: "globes", name: "Snow Globe", motif: "Rose-pink sock with blue snow globes and gold trim" },
 ]
 const rewards = [
   {
@@ -52,6 +53,7 @@ const sockStories = {
   citrus: "For peeling oranges at the kitchen table.",
   night: "For the walk home after the last streetlights come on.",
   mushroom: "A little forest floor under each boot.",
+  globes: "Shake once for a little snow under the tree.",
   mint: "Like the mint you find at the bottom of your coat pocket.",
   aurora: "Piggy stayed up to watch these lights.",
   penguin: "A whole parade of tiny waddles.",
@@ -407,6 +409,18 @@ function finish(won) {
   }
 }
 
+function setResultImage(image, source, alt) {
+  image.alt = alt
+  if (image.getAttribute("src") === source) return
+  image.classList.add("is-decoding")
+  image.src = source
+  image.decode().then(() => {
+    if (image.getAttribute("src") === source) image.classList.remove("is-decoding")
+  }).catch(() => {
+    // Keep the empty space if the image fails to load.
+  })
+}
+
 function renderResult(won, prize = null) {
   const canOpen = won && boxEarned && canEarnPrize()
   const resumeFound = prize === resumePrize
@@ -414,13 +428,12 @@ function renderResult(won, prize = null) {
   document.querySelector("#near-win").hidden = won || matched.size !== pairsPerRound - 1
   const art = document.querySelector("#result-art")
   const prizeArt = document.querySelector("#result-prize")
-  art.src = canOpen || resumeFound ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp"
-  art.alt = resumeFound ? "Piggy holding a gift box with a resume inside" : canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying"
+  const holdingGift = canOpen || resumeFound
+  setResultImage(art,
+    holdingGift ? "assets/pig-blind-box.webp" : won ? "assets/cheering-pig.webp" : "assets/crying-pig.webp",
+    resumeFound ? "Piggy holding a gift box with a resume inside" : canOpen ? "Piggy holding a wrapped blind box" : won ? "Piggy cheering" : "Piggy crying")
   prizeArt.parentElement.hidden = !prize || resumeFound
-  if (prize && !resumeFound) {
-    prizeArt.src = sockImage(prize)
-    prizeArt.alt = prize.motif
-  }
+  if (prize && !resumeFound) setResultImage(prizeArt, sockImage(prize), prize.motif)
   result.classList.toggle("is-victory", won)
   result.classList.toggle("is-timeout", !won)
   result.classList.toggle("is-resume", resumeFound)
@@ -429,7 +442,7 @@ function renderResult(won, prize = null) {
   document.querySelector("#result-copy").textContent = canOpen
     ? "Piggy brought you a blind box. Open it to find out what’s inside!"
     : won
-      ? resumeFound ? "Piggy snuck my resume into a blind box. Now I have a tiny helper on my job hunt!" : prize ? prize.name + " is now in your collection." : canEarnPrize() ? "No blind box this round. Your matched socks are in the collection." : "You’ve found every blind-box surprise!"
+      ? resumeFound ? "Piggy snuck my resume into the box. Tap the gift to take a look!" : prize ? prize.name + " is now in your collection." : canEarnPrize() ? "No blind box this round. Your matched socks are in the collection." : "You’ve found every blind-box surprise!"
       : "You matched " + matched.size + " of 5 pairs. The socks you found are saved in your collection."
 }
 

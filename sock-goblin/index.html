@@ -13,6 +13,8 @@
   <script src="/sock-goblin/assets/howler-2.2.4.js" defer></script>
   <script type="module" src="/sock-goblin/effects.mjs"></script>
   <script src="/sock-goblin/assets/seedrandom-3.0.5.js" defer></script>
+  <link rel="preload" as="image" href="/sock-goblin/assets/crying-pig.webp">
+  <link rel="preload" as="image" href="/sock-goblin/assets/cheering-pig.webp">
   <script src="/sock-goblin/game.js" defer></script>
   <script type="module" src="/src/sock-goblin-frame.tsx"></script>
 </head>
@@ -97,7 +99,7 @@
     <div class="result-scene">
       <div class="result-character">
         <img id="result-art" src="assets/pig-blind-box.webp" width="264" height="288" alt="">
-        <span class="resume-gift-tag" aria-hidden="true">Resume</span>
+        <a class="resume-gift" id="result-resume" aria-label="Open resume from Piggy’s gift box" href="https://drive.google.com/file/d/1fiVSd7HMySA6JcnyM4fscbeNwtYBHcXc/view?usp=sharing" target="_blank" rel="noopener" hidden><span class="resume-gift-tag">Resume</span></a>
         <span class="result-tears" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="result-prize" hidden><img id="result-prize" width="264" height="288" alt=""></span>
       </div>
@@ -107,7 +109,6 @@
     <h2 id="result-title"></h2>
     <p class="dialog-copy" id="result-copy"></p>
     <p class="dialog-copy" id="near-win" hidden>One more pair! We almost had it.</p>
-    <a class="collection-button" id="result-resume" href="https://drive.google.com/file/d/1fiVSd7HMySA6JcnyM4fscbeNwtYBHcXc/view?usp=sharing" target="_blank" rel="noopener" hidden>Open my resume</a>
     <div class="result-actions">
       <button class="action" type="button" id="replay">Play again</button>
       <button class="collection-button" type="button" id="result-collection">View collection</button>
