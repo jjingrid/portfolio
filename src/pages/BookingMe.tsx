@@ -38,11 +38,28 @@ const HEARD: [string, string][] = [
 ]
 
 // the screens that carry the idea, with the part each one is about
+const anim = (name: string) => "/assets/booking/anim-" + name + ".webp"
 const KEY: KeyScreen[] = [
-    { src: screen(3), label: "Your free time", title: "Say when you’re free", text: "Pick a day first, then a start and an end. The hours in between are shaded, so it reads as free time, not an appointment. The button says it back: “Continue with 9 am – 5 pm.”", box: [8, 40, 84, 27], tap: [85, 64] },
-    { src: screen(4), label: "Choose a clinic", title: "Only clinics that fit", text: "Every clinic shows how many of its times fit your hours. The pins on the map are named like the list, so nobody has to tap back and forth to check.", box: [4, 47, 92, 38], tap: [50, 61] },
-    { src: screen(7), label: "Choose a time", title: "Times inside your window", text: "Your free time stays pinned at the top. Fully booked times are crossed out instead of greyed, and the one you pick is clearly selected.", box: [5, 22, 80, 6], tap: [50, 57] },
-    { src: screen(1), label: "Home", title: "Every booking in one week", text: "Testers couldn’t tell if the old calendar showed open slots or their own bookings. Now it’s a labelled week of your appointments, with the next one big at the top.", box: [4, 44, 92, 10], tap: [50, 48] },
+    {
+        label: "Your free time", title: "Say when you’re free",
+        text: "Pick a day first, and only then do the hours appear. Tap a start and an end, and the hours in between fill in, so it reads as free time, not an appointment. The button says it back.",
+        frames: [{ src: anim("free-0"), taps: [[50, 30]] }, { src: anim("free-1"), taps: [[32.5, 51.3], [85, 63.8]] }, { src: screen(3) }],
+    },
+    {
+        label: "Choose a clinic", title: "Only clinics that fit",
+        text: "Every clinic shows how many of its times fit your hours. The pins on the map are named like the list, and picking one highlights both.",
+        frames: [{ src: anim("clinic-0"), taps: [[50, 65.5]] }, { src: screen(4) }],
+    },
+    {
+        label: "Choose a time", title: "Times inside your window",
+        text: "Your free time stays pinned at the top. Fully booked times are crossed out, and the one you pick is clearly selected. The button names it.",
+        frames: [{ src: anim("time-0"), taps: [[50, 54.7]] }, { src: screen(7) }],
+    },
+    {
+        label: "Home", title: "Every booking in one week",
+        text: "Back home, the new appointment slots into your week next to everything else you’ve booked, marked New.",
+        frames: [{ src: screen(1) }, { src: anim("home-1") }],
+    },
 ]
 
 const TESTING: [string, string][] = [["8", "rounds of one-on-one testing"], ["8", "people, one per round"], ["90%", "average task completion"], ["15", "screens in the prototype"]]

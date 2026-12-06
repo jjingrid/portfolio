@@ -1,20 +1,54 @@
 import * as React from "react"
 
 /**
- * Key screens, one at a time. On wide screens the phone stays put while the text scrolls past,
- * and each block swaps in its screen, draws a highlight around the part it talks about and taps it.
- * On narrow screens every block carries its own phone and animates when it scrolls into view.
- * box = [left, top, width, height] and tap = [x, y], all in % of the screen image.
+ * Key screens, one at a time, played like the prototype: a finger taps, the screen changes.
+ * On wide screens the phone stays put while the text scrolls past; each block plays its own taps.
+ * On narrow screens every block carries its own phone and plays when it scrolls into view.
+ * Each frame is a screen state; `taps` ([x %, y %] on that screen) happen in order before the next frame.
  */
-export type KeyScreen = { src: string; label: string; title: string; text: string; box: [number, number, number, number]; tap: [number, number] }
+export type KeyFrame = { src: string; taps?: [number, number][] }
+export type KeyScreen = { label: string; title: string; text: string; frames: KeyFrame[] }
+
+const HOLD = 900, TAP_GAP = 650, AFTER_TAP = 380, END_HOLD = 2600
+
+/** frame index and current tap, looping while `on` */
+function usePlayback(item: KeyScreen, on: boolean) {
+    const [frame, setFrame] = React.useState(on ? 0 : item.frames.length - 1)
+    const [tap, setTap] = React.useState<{ x: number; y: number; k: number } | null>(null)
+    React.useEffect(() => {
+        if (!on) { setFrame(item.frames.length - 1); setTap(null); return }
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setFrame(item.frames.length - 1); return }
+        const timers: number[] = []
+        let k = 0
+        const run = () => {
+            setFrame(0); setTap(null)
+            let t = HOLD
+            item.frames.forEach((f, i) => {
+                if (i === item.frames.length - 1) return
+                ;(f.taps ?? []).forEach(([x, y], j) => {
+                    timers.push(window.setTimeout(() => setTap({ x, y, k: ++k }), t))
+                    if (j < (f.taps?.length ?? 0) - 1) t += TAP_GAP
+                })
+                t += AFTER_TAP
+                timers.push(window.setTimeout(() => setFrame(i + 1), t))
+                t += HOLD
+            })
+            timers.push(window.setTimeout(run, t + END_HOLD - HOLD))
+        }
+        run()
+        return () => timers.forEach(clearTimeout)
+    }, [on])
+    return { frame, tap }
+}
 
 function Phone({ item, on, alt }: { item: KeyScreen; on: boolean; alt: string }) {
-    const [l, t, w, h] = item.box
+    const { frame, tap } = usePlayback(item, on)
     return (
         <div className={"ks__layer" + (on ? " is-on" : "")}>
-            <img src={item.src} alt={alt} width={402} height={874} loading="lazy" />
-            <span className="ks__box" style={{ left: l + "%", top: t + "%", width: w + "%", height: h + "%" }} />
-            <span className="ks__tap" style={{ left: item.tap[0] + "%", top: item.tap[1] + "%" }} />
+            {item.frames.map((f, i) => (
+                <img key={f.src} className={"ks__frame" + (i === frame ? " is-shown" : "")} src={f.src} alt={i === item.frames.length - 1 ? alt : ""} width={402} height={874} loading="lazy" />
+            ))}
+            {tap && <span className="ks__tap" key={tap.k} style={{ left: tap.x + "%", top: tap.y + "%" }} />}
         </div>
     )
 }
