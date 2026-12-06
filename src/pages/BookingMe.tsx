@@ -67,7 +67,7 @@ const STEPS: [string, string, string][] = [
 const STORY: [string, string][] = [
     ["Check the week", "Sees what’s booked, taps Book an appointment."],
     ["Pick a type", "Physiotherapy."],
-    ["Say when he’s free", "Picks Thursday and his free hours."],
+    ["Say when he’s free", "Thursday, 5 to 8 pm."],
     ["Pick a clinic", "Each clinic shows how many times fit."],
     ["Check the clinic", "Details, then one Book button."],
     ["Pick a service", "Initial assessment, $90."],
