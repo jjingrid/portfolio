@@ -5,7 +5,7 @@ import { img } from "../lib/site"
 /**
  * Opening animation, every time the homepage is loaded or refreshed: a ring traces around my photo as it appears, my name rises,
  * confetti (simple shapes + doodles from Aftertaste and Common Ground) bursts around it,
- * then the whole thing closes into the page. Click anywhere to skip.
+ * then the whole thing closes into the page. It always plays through; clicks do nothing.
  */
 const INK = "#17150f"
 const COLORS = ["#c2456e", "#f2c14e", "#5aa9e6", "#3a8a4c", "#e8962e", "#BC4BBC"]
@@ -84,7 +84,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
 
     if (state === "off") return null
     return (
-        <div className={"splash" + (state === "close" ? " is-closing" : "")} onClick={() => setState("close")} role="presentation">
+        <div className={"splash" + (state === "close" ? " is-closing" : "")} aria-hidden="true">
             <div className="splash__confetti" aria-hidden="true">
                 {list.map((p, i) => (
                     <span key={i} className="splash__piece" style={{ left: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", animationDelay: p.d + "s" }}>

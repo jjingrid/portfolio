@@ -1,5 +1,5 @@
 import PhoneTrio from "../components/PhoneTrio"
-import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
+import KeyScreens, { type KeyScreen } from "../components/KeyScreens"
 import { ProjectNavigation, CaseLayout, Caption, Info } from "../components/Site"
 
 const screen = (n: number) => "/assets/booking/step-" + n + "-after.webp"
@@ -9,6 +9,7 @@ const TOC = [
     { id: "overview", label: "Overview" },
     { id: "problem", label: "Problem" },
     { id: "idea", label: "The idea" },
+    { id: "screens", label: "Key screens" },
     { id: "testing", label: "Testing" },
     { id: "design", label: "Final design" },
     { id: "next", label: "What’s next" },
@@ -36,12 +37,12 @@ const HEARD: [string, string][] = [
     ["Time is the scarce part", "People have very little free time, so picking their own available slot matters more than picking a provider."],
 ]
 
-// the availability screen, annotated with what changed after testing
-const TIME_NOTES: Note[] = [
-    { side: "right", phone: 0, top: 12, dot: [14, 16.6], title: "Step 2 of 7", text: "A progress bar on every booking screen, so you know how much is left." },
-    { side: "left", phone: 0, top: 26, dot: [50, 25], title: "One day at a time", text: "Pick a day first. The hours come after, so there’s one decision at a time." },
-    { side: "right", phone: 0, top: 56, dot: [72, 64], title: "A window, not a slot", text: "Pick a start and an end. The hours in between are shaded, so it reads as free time." },
-    { side: "left", phone: 0, top: 84, dot: [10, 92], title: "The button says it back", text: "“Continue with 9 am – 5 pm.” The exact appointment time comes later." },
+// the screens that carry the idea, with the part each one is about
+const KEY: KeyScreen[] = [
+    { src: screen(3), label: "Your free time", title: "Say when you’re free", text: "Pick a day first, then a start and an end. The hours in between are shaded, so it reads as free time, not an appointment. The button says it back: “Continue with 9 am – 5 pm.”", box: [8, 40, 84, 27], tap: [85, 64] },
+    { src: screen(4), label: "Choose a clinic", title: "Only clinics that fit", text: "Every clinic shows how many of its times fit your hours. The pins on the map are named like the list, so nobody has to tap back and forth to check.", box: [4, 47, 92, 38], tap: [50, 61] },
+    { src: screen(7), label: "Choose a time", title: "Times inside your window", text: "Your free time stays pinned at the top. Fully booked times are crossed out instead of greyed, and the one you pick is clearly selected.", box: [5, 22, 80, 6], tap: [50, 57] },
+    { src: screen(1), label: "Home", title: "Every booking in one week", text: "Testers couldn’t tell if the old calendar showed open slots or their own bookings. Now it’s a labelled week of your appointments, with the next one big at the top.", box: [4, 44, 92, 10], tap: [50, 48] },
 ]
 
 const TESTING: [string, string][] = [["8", "rounds of one-on-one testing"], ["8", "people, one per round"], ["90%", "average task completion"], ["15", "screens in the prototype"]]
@@ -132,10 +133,11 @@ export default function BookingMe() {
                         </div>
                     ))}
                 </div>
-                <div className="at-sub"><h3 className="t-section">The free-time screen</h3><p className="t-body">Everything after it only shows what fits.</p></div>
-                <AnnotatedScreens screens={[screen(3)]} notes={TIME_NOTES} alt={["When are you free screen"]} />
 
-                <Caption id="testing" label="03 - Testing" heading="Eight rounds, one person each" body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. Each tester walked the golden path, booking an appointment from start to finish, and we changed the design between rounds." />
+                <Caption id="screens" label="03 - Key screens" heading="Four screens that do the work" />
+                <KeyScreens items={KEY} />
+
+                <Caption id="testing" label="04 - Testing" heading="Eight rounds, one person each" body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. Each tester walked the golden path, booking an appointment from start to finish, and we changed the design between rounds." />
                 <div className="grid-4 at-outcome">
                     {TESTING.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
@@ -146,7 +148,7 @@ export default function BookingMe() {
                     <div className="ba">{STEPS.map((_, i) => i).filter((i) => !KEY_STEPS.includes(i)).map(baRow)}</div>
                 </details>
 
-                <Caption id="design" label="04 - Final design" heading="Owen books a physio visit" />
+                <Caption id="design" label="05 - Final design" heading="Owen books a physio visit" />
                 <div className="bm-flow">
                     {STORY.map(([title, text], i) => (
                         <div className="bm-flow__step" key={title}>
@@ -158,7 +160,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="next" label="05 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
+                <Caption id="next" label="06 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
             </div>
 
             <ProjectNavigation />
