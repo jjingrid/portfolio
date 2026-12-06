@@ -828,7 +828,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cg-sys { grid-template-columns: 1fr; gap: 24px; }
 .cg-sys .cg-sys__art > .cg-crop { max-width: 760px; }
 .cg-sys .cg-sys__art > .cg-crop[style*="52%"] { width: 34% !important; }
-.cg-sys__card { margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 4px; }
+.cg-sys__card { margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 0; border: 0; }
 .cg-sys__card .t-meta { margin: 0; }
 .cg-sys__art { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 200px; }
 .cg-crop { position: relative; overflow: hidden; }
