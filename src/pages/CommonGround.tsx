@@ -20,6 +20,24 @@ const TOC = [
 
 const LOGO = img("BzKOiAfA06wBmQJIwXvk6nNDVE.png")
 const DIELINE = img("L7zL44CGYOpyClZAboZY8SY1cec.png")
+// the four visual-system slides, cropped to their content: box = [x, y, width, height] in % of the 1600×900 slide
+const SYSTEM: { label: string; slide: number; box: [number, number, number, number]; alt: string; text: string; narrow?: boolean }[] = [
+    { label: "Logo", slide: 5, box: [3, 34, 86, 44], alt: "Stacked and horizontal Common Ground wordmark lockups", text: "Stacked and horizontal layouts for different formats." },
+    { label: "Type", slide: 7, box: [4, 25, 90, 60], alt: "Common Ground type system: Bricolage Grotesque and DM Sans", text: "The wordmark’s typeface carries into the website headlines." },
+    { label: "Colour", slide: 8, box: [4, 25, 92, 60], alt: "Common Ground palette: navy #22213E, orange #F2A65A, blue #1C6A96, purple #BC4BBC", text: "On the website, orange, blue and purple appear as small dots on off-white." },
+    { label: "Inspiration", slide: 4, box: [55, 10, 44, 82], alt: "Hand-drawn doodles inspired by HEYTEA", narrow: true, text: "HEYTEA’s playful, hand-drawn style, made softer with pastel colours and friendly doodles for a cozier café." },
+]
+
+/** Shows one part of a slide image: box = [x, y, width, height] in % of the image. */
+function Crop({ src, box, alt, narrow }: { src: string; box: [number, number, number, number]; alt: string; narrow?: boolean }) {
+    const [x, y, w, h] = box
+    return (
+        <div className="cg-crop" style={{ aspectRatio: `${16 * w} / ${9 * h}`, width: narrow ? "52%" : "100%" }}>
+            <img src={src} alt={alt} loading="lazy" style={{ width: (100 / w) * 100 + "%", left: (-x / w) * 100 + "%", top: (-y / h) * 100 + "%" }} />
+        </div>
+    )
+}
+
 const SLIDES = [
     "zLrnjvLS7KT5w79hl8zwPnvVQ.jpg", "pDO8F2BKsAozLhVjGPLEkJmhpQ.jpg", "qnpuCMRXBoWdFmZ4ZX5lRe0s.jpg", "xKU1GNAEtcPs1yvhj8lpVKVflw.jpg",
     "KoEkBr9PJy44c4NgjAODhDpu7EY.jpg", "28hCQ38t62cyEfKmXpXIwVU.jpg", "L01jBn1MC8OBOD4OZAMdHJ2TT0.jpg", "dQsBBhNkuOqRsmQHfSbzH17C0Q.jpg",
@@ -65,23 +83,16 @@ export default function CommonGround() {
 
             <div className="case-stack">
                 <Caption id="identity" label="02 - Visual system" heading="From the wordmark to the details" body="The three figures carry the idea of meeting halfway. The rest of the system gives that idea a consistent look across the café’s website, packaging and launch materials." />
-                <div className="grid-2">
-                    <figure className="fig-block">
-                        <img className="fig" src={img(SLIDES[5])} alt="Stacked and horizontal Common Ground wordmark lockups" loading="lazy" />
-                        <figcaption className="t-muted"><strong>Wordmark.</strong> The stacked and horizontal layouts give the same mark room to work in different formats.</figcaption>
-                    </figure>
-                    <figure className="fig-block">
-                        <img className="fig" src={img(SLIDES[7])} alt="The Common Ground type system with headline and body samples" loading="lazy" />
-                        <figcaption className="t-muted"><strong>Typography.</strong> I carried the wordmark’s typeface into the website so the name and headlines feel related.</figcaption>
-                    </figure>
-                    <figure className="fig-block">
-                        <img className="fig" src={img(SLIDES[8])} alt="Common Ground palette of dark navy, orange, blue and purple" loading="lazy" />
-                        <figcaption className="t-muted"><strong>Colour.</strong> On the website, I reused the orange, blue and purple as small dots against an off-white background.</figcaption>
-                    </figure>
-                    <figure className="fig-block">
-                        <img className="fig" src={img(SLIDES[4])} alt="Hand-drawn characters and lettering from the Common Ground visual references" loading="lazy" />
-                        <figcaption className="t-muted"><strong>Illustration.</strong> These references informed the hand-drawn details on the website and printed pieces.</figcaption>
-                    </figure>
+                <div className="grid-2 cg-sys">
+                    {SYSTEM.map((c) => (
+                        <figure className="cg-sys__card" key={c.label}>
+                            <p className="t-meta">{c.label}</p>
+                            <div className="cg-sys__art">
+                                <Crop src={img(SLIDES[c.slide])} box={c.box} alt={c.alt} narrow={c.narrow} />
+                            </div>
+                            <figcaption>{c.text}</figcaption>
+                        </figure>
+                    ))}
                 </div>
 
                 <Caption id="website" label="03 - Website" heading="Three reasons to come in" body="I designed the website around three reasons to come in: coffee, a workshop or an event. I gave each its own place in the navigation. On the homepage, photos of people making things together show what a workshop visit might look like." />
