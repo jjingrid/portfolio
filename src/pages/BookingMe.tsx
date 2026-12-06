@@ -121,7 +121,7 @@ export default function BookingMe() {
                         </div>
                     </div>
                     <div className="at-hero">
-                        <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="OneBook app screens" />
+                        <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="OneBook app screens" ratio={[402, 874]} />
                     </div>
                 </div>
                 <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />

@@ -19,7 +19,7 @@ const covers = {
     ),
     "/work/onebook": (
         <div className="work-row__cover work-row__cover--phones">
-            <PhoneTrio screens={ONEBOOK_SCREENS} label="OneBook app screens" />
+            <PhoneTrio screens={ONEBOOK_SCREENS} label="OneBook app screens" ratio={[402, 874]} />
         </div>
     ),
     "/work/twin-paths-of-fate": (

@@ -4,7 +4,7 @@ import * as React from "react"
  * A 3D carousel of phones: the centre one faces you, the ones either side turn away.
  * Every few seconds everything steps one place to the left, playing the screens in order.
  */
-export default function PhoneTrio({ screens, seconds = 2.6, label }: { screens: string[]; seconds?: number; label: string }) {
+export default function PhoneTrio({ screens, seconds = 2.6, label, ratio = [560, 1149] }: { screens: string[]; seconds?: number; label: string; ratio?: [number, number] }) {
     const [step, setStep] = React.useState(0)
     const ref = React.useRef<HTMLDivElement>(null)
     const n = screens.length
@@ -31,7 +31,7 @@ export default function PhoneTrio({ screens, seconds = 2.6, label }: { screens: 
     return (
         <div ref={ref} className="phone-trio" role="img" aria-label={label}>
             {screens.map((src, j) => (
-                <img key={src} src={src} alt="" width={560} height={1149} draggable={false} className={"phone-trio__phone is-" + place(j)} />
+                <img key={src} src={src} alt="" width={ratio[0]} height={ratio[1]} style={{ aspectRatio: ratio[0] + " / " + ratio[1] }} draggable={false} className={"phone-trio__phone is-" + place(j)} />
             ))}
         </div>
     )
