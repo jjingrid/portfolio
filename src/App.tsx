@@ -7,6 +7,7 @@ import Play from "./pages/Play"
 import About from "./pages/About"
 import CommonGround from "./pages/CommonGround"
 import Aftertaste from "./pages/Aftertaste"
+import BookingMe from "./pages/BookingMe"
 import { SiteBar, SiteFooter } from "./components/Site"
 import BackToTop from "./components/BackToTop"
 import Intro, { introWillPlay } from "./components/Intro"
@@ -19,6 +20,7 @@ const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> 
     "/about": { page: About, title: "About" },
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
     "/work/aftertaste": { page: Aftertaste, title: "Aftertaste" },
+    "/work/booking-me": { page: BookingMe, title: "Booking Me" },
 }
 
 function NotFound() {

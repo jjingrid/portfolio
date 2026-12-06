@@ -19,7 +19,6 @@ export const PROJECTS = [
         selected: false,
         description: "A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.",
         tags: ["UX research", "UX design", "Interviews", "Prototype"],
-        comingSoon: true,
     },
     {
         path: "/work/twin-paths-of-fate",

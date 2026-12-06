@@ -336,6 +336,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .flow__doodle { height: 64px; width: auto; max-width: 90%; object-fit: contain; margin-bottom: 10px; }
 .flow__screen { width: 100%; height: auto; margin-top: 14px; filter: drop-shadow(0 10px 16px rgba(60, 40, 10, 0.12)); }
 .flow__step--end .flow__screen { width: 86%; }
+/* storyboard without doodles: line runs through the numbers, screens sit right under the text */
+.flow--plain { align-items: start; }
+.flow--plain::before { top: 52px; }
+.flow--plain .flow__text { flex: none; min-height: 3em; }
 .anno { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr); padding: 48px 0; }
 .anno--two { grid-template-columns: minmax(0, 1fr) 540px minmax(0, 1fr); }
 .anno__phones { grid-column: 2; grid-row: 1; display: flex; justify-content: center; gap: 40px; }
@@ -367,7 +371,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .feature--flip .feature__shots { order: 0; }
   .feature__shots { padding: 28px 16px; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; padding: 28px 16px; }
-  .flow::before { display: none; }
+  .flow::before, .flow--plain::before { display: none; }
   .flow__step--end { grid-column: 1 / -1; }
   .flow__step--end .flow__screen { width: 60%; }
   .anno, .anno.anno--two { grid-template-columns: 1fr; gap: 20px; padding: 24px 0; }
