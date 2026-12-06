@@ -856,3 +856,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-stack .anno__note::after, .bm-stack .flow::before { border-top-color: #b3abe6; }
 .bm-stack .flow__num { border-color: #5b4cc4; color: #5b4cc4; }
 .bm-stack .flow__step--end .flow__num { color: #fff; }
+/* Booking Me final flow: all 9 screens, same size */
+.bm-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 20px; }
+.bm-flow__step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.bm-flow .flow__text { flex: none; min-height: 2.9em; }
+.bm-flow .flow__screen { margin-top: 8px; }
+.bm-stack .bm-flow__step:last-child .flow__num { background: #5b4cc4; color: #fff; }
+@media (max-width: 899.98px) { .bm-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 559.98px) { .bm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; } }

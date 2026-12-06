@@ -59,14 +59,18 @@ const STEPS: [string, string, string][] = [
     ["Booking confirmed", "Two big buttons competed for attention.", "The time is the biggest thing on screen, with one main button."],
 ]
 
-// Owen books a physio visit: [screen, title, what happens]
-const STORY: [number, string, string][] = [
-    [1, "Check the week", "Owen sees what’s booked, then taps Book an appointment."],
-    [3, "Say when he’s free", "He picks Thursday and his free hours."],
-    [4, "Pick a clinic", "Each clinic shows how many times fit."],
-    [7, "Choose a time", "Only times inside his window. He takes 6:15."],
+// Owen books a physio visit, every screen: [title, what happens] — screen n = index + 1
+const STORY: [string, string][] = [
+    ["Check the week", "Sees what’s booked, taps Book an appointment."],
+    ["Pick a type", "Physiotherapy."],
+    ["Say when he’s free", "Picks Thursday and his free hours."],
+    ["Pick a clinic", "Each clinic shows how many times fit."],
+    ["Check the clinic", "Details, then one Book button."],
+    ["Pick a service", "Initial assessment, $90."],
+    ["Choose a time", "Only times in his window. He takes 6:15."],
+    ["Review", "One card, then Confirm booking."],
+    ["Booked", "The time is the first thing he sees."],
 ]
-const STORY_END: [number, string, string] = [9, "Booked", "The time is the first thing he sees."]
 
 function baRow(i: number) {
     const [name, said, fix] = STEPS[i]
@@ -143,21 +147,15 @@ export default function BookingMe() {
                 </details>
 
                 <Caption id="design" label="04 - Final design" heading="Owen books a physio visit" />
-                <div className="flow flow--plain">
-                    {STORY.map(([n, title, text], i) => (
-                        <div className="flow__step" key={title}>
+                <div className="bm-flow">
+                    {STORY.map(([title, text], i) => (
+                        <div className="bm-flow__step" key={title}>
                             <span className="flow__num">{i + 1}</span>
                             <p className="flow__title">{title}</p>
                             <p className="flow__text">{text}</p>
-                            <img className="flow__screen" src={screen(n)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
                         </div>
                     ))}
-                    <div className="flow__step flow__step--end">
-                        <span className="flow__num">5</span>
-                        <p className="flow__title">{STORY_END[1]}</p>
-                        <p className="flow__text">{STORY_END[2]}</p>
-                        <img className="flow__screen" src={screen(STORY_END[0])} alt={STORY_END[1] + " screen"} width={402} height={874} loading="lazy" />
-                    </div>
                 </div>
 
                 <Caption id="next" label="05 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
