@@ -82,8 +82,8 @@ function baRow(i: number) {
                 <p className="ba__said">{said}</p>
                 <p className="ba__fix">{fix}</p>
             </div>
-            <figure className="ba__shot ba__shot--before"><img src={before(i + 1)} alt={name + ", before"} width={390} height={836} loading="lazy" /><figcaption>Before</figcaption></figure>
-            <figure className="ba__shot"><img src={screen(i + 1)} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After</figcaption></figure>
+            <figure className="ba__shot ba__shot--before"><img src={before(i + 1)} alt={name + ", before"} width={390} height={836} loading="lazy" /><figcaption>Before · Team</figcaption></figure>
+            <figure className="ba__shot"><img src={screen(i + 1)} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After · My redesign</figcaption></figure>
         </div>
     )
 }
@@ -100,14 +100,14 @@ export default function BookingMe() {
                         <div className="t-body">
                             <p>Owen works full time and is only free after 5 pm. Most booking apps make him pick a clinic first, then hunt through calendars for an evening slot.</p>
                             <p>Booking Me starts with when you’re free, then shows only the clinics and times that fit.</p>
-                            <p>The research was a team effort. The UI and the prototype are my own work.</p>
+                            <p>The research and the first prototype were a team effort. The colour redesign is my own work.</p>
                         </div>
                     </div>
                     <div className="at-hero">
                         <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="Booking Me app screens" />
                     </div>
                 </div>
-                <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Research team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
+                <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
             </section>
 
             <div className="case-stack at-stack bm-stack">
@@ -135,21 +135,21 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="screens" label="03 - Key screens" heading="Four screens that do the work" body="UI design and prototype by me." />
+                <Caption id="screens" label="03 - Key screens" heading="Four screens that do the work" body="From my colour redesign." />
                 <KeyScreens items={KEY} />
 
-                <Caption id="testing" label="04 - Testing" heading="Eight rounds, one person each" body="I refined the user flow, then designed the UI and built the whole prototype on my own. Each tester walked the golden path, booking an appointment from start to finish, and we changed the design between rounds." />
+                <Caption id="testing" label="04 - Testing" heading="Eight rounds, one person each" body="We tested our team’s prototype one-on-one with 8 people, one per round. For it, I refined the user flow, fixed the wireframes against it and built the interactions. Each tester walked the golden path, booking an appointment from start to finish." />
                 <div className="grid-4 at-outcome">
                     {TESTING.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
-                <div className="at-sub"><h3 className="t-section">What testers ran into, and what changed</h3></div>
+                <div className="at-sub"><h3 className="t-section">What testers ran into, and what changed</h3><p className="t-body">Before is the team prototype we tested. After is my colour redesign, which I designed and built on my own.</p></div>
                 <div className="ba">{KEY_STEPS.map(baRow)}</div>
                 <details className="cmp-more">
                     <summary>See the other 5 screens</summary>
                     <div className="ba">{STEPS.map((_, i) => i).filter((i) => !KEY_STEPS.includes(i)).map(baRow)}</div>
                 </details>
 
-                <Caption id="design" label="05 - Final design" heading="Owen books a physio visit" body="Every screen of the final prototype, which I designed and built." />
+                <Caption id="design" label="05 - Final design" heading="Owen books a physio visit" body="Every screen of my colour redesign, which I designed and built on my own." />
                 <div className="bm-flow">
                     {STORY.map(([title, text], i) => (
                         <div className="bm-flow__step" key={title}>
