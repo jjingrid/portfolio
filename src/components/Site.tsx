@@ -200,7 +200,8 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
             let cur = items[0]?.id
             const { scrollY, innerHeight } = window
             const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1
-            const readingLine = atBottom ? innerHeight : Math.min((header?.offsetHeight ?? 0) + 32, innerHeight)
+            // a section counts as current once its top passes 40% of the screen (it used to lag one section behind)
+            const readingLine = atBottom ? innerHeight : Math.max((header?.offsetHeight ?? 0) + 32, innerHeight * 0.4)
             for (const it of items) {
                 const el = document.getElementById(it.id)
                 if (el && el.getBoundingClientRect().top < readingLine) cur = it.id

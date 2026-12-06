@@ -97,7 +97,7 @@ export default function CommonGround() {
                 <Caption id="website" label="03 - Website" heading="Three reasons to come in" body="I designed the website around three reasons to come in: coffee, a workshop or an event. I gave each its own place in the navigation. On the homepage, photos of people making things together show what a workshop visit might look like." />
                 <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
 
-                <Caption id="sleeve" label="04 - Cup sleeve" body="The cup sleeve gives the mark a place in someone’s hand. We put the logo on one side and hand-drawn details on the other. Try wrapping the sleeve to see how the two sides come together." />
+                <Caption id="sleeve" label="04 - Cup sleeve" heading="The mark in your hand" body="The cup sleeve gives the mark a place in someone’s hand. We put the logo on one side and hand-drawn details on the other. Try wrapping the sleeve to see how the two sides come together." />
                 <div className="sleeves">
                     <div><SleeveWrap mode="interactive" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={36} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee sleeve wrapping onto a coffee cup" /></div>
                     <div><SleeveWrap mode="showcase" spinSpeed={24} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} duration={2.8} hintFlat="Drag or click to wrap the sleeve" hintWrapped="Drag to turn the cup · Click to unwrap" alt="Common Ground coffee cup with its sleeve, turning" /></div>
@@ -132,7 +132,7 @@ export default function CommonGround() {
                 </div>
                 <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
 
-                <Caption id="guidelines" label="06 - Brand guidelines" body="We brought the identity, website and launch materials together in a 13-slide pitch. Common Ground placed first at UDesign’s DesignJam." />
+                <Caption id="guidelines" label="06 - Brand guidelines" heading="Everything in one pitch" body="We brought the identity, website and launch materials together in a 13-slide pitch. Common Ground placed first at UDesign’s DesignJam." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
                     {SLIDES.map((s, i) => <img key={s} src={img(s)} alt={"Brand guidelines, slide " + (i + 1)} loading="lazy" draggable={false} />)}
                 </div>

@@ -80,9 +80,9 @@ const ASK_NOTES: Note[] = [
 const REPLY_NOTES: Note[] = [
     { side: "left", phone: 0, top: 30, dot: [8, 30], title: "Follow the crumbs", text: "Clues are pinned like notes on a board: ingredients, taste, where and when." },
     { side: "left", phone: 0, top: 78, dot: [8, 80], title: "Replies under the clues", text: "Helpers read the clues and answer in the same place." },
-    { side: "right", phone: 1, top: 46, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
-    { side: "right", phone: 1, top: 64, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
-    { side: "right", phone: 1, top: 82, dot: [84, 71], title: "Mark as found", text: "Once the recipe is found, the post says so and the search is closed." },
+    { side: "right", phone: 1, top: 40, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
+    { side: "right", phone: 1, top: 60, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
+    { side: "right", phone: 1, top: 86, dot: [84, 71], title: "Mark as found", text: "Once the recipe is found, the post says so and the search is closed." },
 ]
 
 export default function Aftertaste() {
@@ -99,7 +99,7 @@ export default function Aftertaste() {
                         <h1 className="at-intro__logo" style={{ WebkitMaskImage: `url(${aftertasteMark})`, maskImage: `url(${aftertasteMark})` }}><span className="sr-only">Aftertaste</span></h1>
                         <div className="t-body">
                             <p>Sweet, sticky, crispy. Sophia remembers the snack her grandma bought her after school in Changsha. She can’t remember what it was called.</p>
-                            <p>Aftertaste is a prototype for finding recipes by asking people who might remember them. Sophia’s story shows how it works.</p>
+                            <p>Aftertaste is an app concept for finding recipes by asking people who might remember them. Sophia’s story shows how it works.</p>
                         </div>
                     </div>
                     <div className="at-hero">
@@ -209,11 +209,11 @@ export default function Aftertaste() {
                 <div className="at-sub"><h3 className="t-section">A recipe book on screen</h3><p className="t-body">We used orange, olive and cream, Apple Garamond headings and hand-drawn doodles to give Aftertaste the feel of a family recipe book.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" width={1600} height={824} loading="lazy" />
 
-                <Caption id="outcome" label="06 - Outcome" heading="What we brought to the pitch" body="We pitched the Figma prototype in four minutes and placed second at Rekindle Designathon, hosted by UW/UX and UW Blueprint at the University of Waterloo." />
+                <Caption id="outcome" label="06 - Outcome" heading="What we brought to the pitch" body="We pitched our high-fidelity Figma screens in four minutes and placed second at Rekindle Designathon, hosted by UW/UX and UW Blueprint at the University of Waterloo." />
                 <div className="grid-4 at-outcome">
                     {OUTCOME.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted ink">{t}</p></div>)}
                 </div>
-                <p className="t-muted at-note">We haven’t tested the prototype with users yet. I’d start by asking people who live away from home to post a food memory and seeing which clues they reach for.</p>
+                <p className="t-muted at-note">We haven’t tested the design with users yet. I’d start by asking people who live away from home to post a food memory and seeing which clues they reach for.</p>
 
                 <Caption id="slides" label="07 - Slides" heading="Our pitch deck" body="The 19 slides we presented to the judges." />
                 <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
