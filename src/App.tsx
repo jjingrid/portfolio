@@ -20,7 +20,8 @@ const ROUTES: Record<string, { page: () => React.ReactElement; title: string }> 
     "/about": { page: About, title: "About" },
     "/work/common-ground": { page: CommonGround, title: "Common Ground" },
     "/work/aftertaste": { page: Aftertaste, title: "Aftertaste" },
-    "/work/booking-me": { page: BookingMe, title: "Booking Me" },
+    "/work/onebook": { page: BookingMe, title: "OneBook" },
+    "/work/booking-me": { page: BookingMe, title: "OneBook" },
 }
 
 function NotFound() {

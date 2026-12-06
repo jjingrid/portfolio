@@ -15,10 +15,10 @@ const TOC = [
     { id: "next", label: "What’s next" },
 ]
 
-// the order of a booking: most apps vs Booking Me
+// the order of a booking: most apps vs OneBook
 const ORDER: [string, string[]][] = [
     ["Most booking apps", ["Pick a clinic", "Open its calendar", "Hunt for a slot that fits"]],
-    ["Booking Me", ["Say when you’re free", "See clinics that fit", "Pick a time"]],
+    ["OneBook", ["Say when you’re free", "See clinics that fit", "Pick a time"]],
 ]
 
 // the before/after rows shown open; the rest sit behind "see all"
@@ -107,21 +107,21 @@ function baRow(i: number) {
 
 export default function BookingMe() {
     return (
-        <CaseLayout letter="B" toc={TOC}>
+        <CaseLayout letter="O" toc={TOC}>
             <section className="case-head" id="overview">
                 <div className="at-intro">
                     <div className="at-intro__text">
                         <p className="t-meta">UX Research &amp; Design · INF 1611 · Fall 2026</p>
-                        <h1 className="case-title">Booking Me</h1>
+                        <h1 className="case-title">OneBook</h1>
                         <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
                             <p>Owen works full time and is only free after 5 pm. Most booking apps make him pick a clinic first, then hunt through calendars for an evening slot.</p>
-                            <p>Booking Me starts with when you’re free, then shows only the clinics and times that fit.</p>
+                            <p>OneBook starts with when you’re free, then shows only the clinics and times that fit.</p>
                             <p>The research and the first prototype were a team effort. The colour redesign is my own work.</p>
                         </div>
                     </div>
                     <div className="at-hero">
-                        <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="Booking Me app screens" />
+                        <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="OneBook app screens" />
                     </div>
                 </div>
                 <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />

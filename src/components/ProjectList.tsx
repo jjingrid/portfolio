@@ -15,14 +15,13 @@ const covers = {
             <PhoneTrio screens={AFTERTASTE_SCREENS} label="Aftertaste app screens" />
         </div>
     ),
-    "/work/booking-me": (
+    "/work/onebook": (
         <div className="work-row__cover work-row__cover--preview">
             <BookingScreens label="" />
         </div>
     ),
     "/work/twin-paths-of-fate": (
         <div className="work-row__cover work-row__cover--pending">
-            <p className="t-meta">In progress</p>
         </div>
     ),
     "/sock-goblin": (

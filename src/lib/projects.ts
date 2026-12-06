@@ -1,10 +1,10 @@
 export const PROJECTS = [
     {
-        path: "/work/common-ground",
-        title: "Common Ground",
+        path: "/work/onebook",
+        title: "OneBook",
         selected: true,
-        description: "A full café brand identity, built in 7.5 hours. 1st place at DesignJam 2026.",
-        tags: ["Branding", "Visual identity", "Web"],
+        description: "Every appointment in one app, booked around your free time. From interviews to a prototype tested over 8 rounds.",
+        tags: ["UX research", "UX design", "Interviews", "Prototype"],
     },
     {
         path: "/work/aftertaste",
@@ -14,19 +14,11 @@ export const PROJECTS = [
         tags: ["UI design", "UX research", "Brand identity"],
     },
     {
-        path: "/work/booking-me",
-        title: "Booking Me",
+        path: "/work/common-ground",
+        title: "Common Ground",
         selected: false,
-        description: "A booking flow that starts with your free time. From interviews to a prototype tested over 8 rounds.",
-        tags: ["UX research", "UX design", "Interviews", "Prototype"],
-    },
-    {
-        path: "/work/twin-paths-of-fate",
-        title: "Twin Paths of Fate",
-        selected: false,
-        description: "A strategy board game inspired by the Shan Hai Jing, refined over six playtests.",
-        tags: ["Board game design", "Visual design", "Playtesting"],
-        comingSoon: true,
+        description: "A full café brand identity, built in 7.5 hours. 1st place at DesignJam 2026.",
+        tags: ["Branding", "Visual identity", "Web"],
     },
     {
         path: "/sock-goblin",
@@ -35,6 +27,14 @@ export const PROJECTS = [
         description: "Help Piggy match five pairs of holiday socks before the alarm rings.",
         tags: ["Vibe coding mini-game"],
         playable: true,
+    },
+    {
+        path: "/work/twin-paths-of-fate",
+        title: "Twin Paths of Fate",
+        selected: false,
+        description: "A strategy board game inspired by the Shan Hai Jing, refined over six playtests.",
+        tags: ["Board game design", "Visual design", "Playtesting"],
+        comingSoon: true,
     },
 ] as const
 
