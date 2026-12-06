@@ -9,20 +9,18 @@ const TOC = [
     { id: "overview", label: "Overview" },
     { id: "problem", label: "Problem" },
     { id: "idea", label: "The idea" },
-    { id: "screens", label: "Key screens" },
-    { id: "testing", label: "Testing" },
-    { id: "design", label: "Final design" },
+    { id: "testing", label: "Testing & redesign" },
+    { id: "design", label: "Booking walkthrough" },
     { id: "next", label: "What’s next" },
 ]
 
 // the order of a booking: most apps vs OneBook
 const ORDER: [string, string[]][] = [
-    ["Most booking apps", ["Pick a clinic", "Open its calendar", "Hunt for a slot that fits"]],
+    ["Clinic-first booking", ["Pick a clinic", "Open its calendar", "Hunt for a slot that fits"]],
     ["OneBook", ["Say when you’re free", "See clinics that fit", "Pick a time"]],
 ]
 
-// the before/after rows shown open; the rest sit behind "see all"
-const KEY_STEPS = [0, 2, 6, 8]
+const AVAILABILITY_STEP = 2
 
 const RESEARCH: [string, string][] = [
     ["12", "people answered our screener"],
@@ -41,34 +39,22 @@ const HEARD: [string, string][] = [
 const anim = (name: string) => "/assets/booking/anim-" + name + ".webp"
 const KEY: KeyScreen[] = [
     {
-        label: "Your free time", title: "Say when you’re free",
-        text: "Pick a day first, and only then do the hours appear. Tap a start and an end, and the hours in between fill in, so it reads as free time, not an appointment. The button says it back.",
-        frames: [{ src: anim("free-0"), taps: [[50, 30]] }, { src: anim("free-1"), taps: [[32.5, 51.3], [85, 63.8]] }, { src: screen(3) }],
-    },
-    {
         label: "Choose a clinic", title: "Only clinics that fit",
-        text: "Every clinic shows how many of its times fit your hours. The pins on the map are named like the list, and picking one highlights both.",
+        text: "Restore has three openings between 5 and 8 pm. Showing the count lets Owen compare clinics before opening another calendar. The map pins use the same names as the list.",
         frames: [{ src: anim("clinic-0"), taps: [[50, 65.5]] }, { src: screen(4) }],
     },
     {
         label: "Choose a time", title: "Times inside your window",
-        text: "Your free time stays pinned at the top. Fully booked times are crossed out, and the one you pick is clearly selected. The button names it.",
+        text: "Owen’s 5–8 pm window stays visible while he picks 6:15 pm. Fully booked slots have their own label, and the button repeats the selected start time.",
         frames: [{ src: anim("time-0"), taps: [[50, 54.7]] }, { src: screen(7) }],
     },
-    {
-        label: "Home", title: "Every booking in one week",
-        text: "Back home, the new appointment slots into your week next to everything else you’ve booked, marked New.",
-        frames: [{ src: screen(1) }, { src: anim("home-1") }],
-    },
 ]
-
-const TESTING: [string, string][] = [["8", "rounds of one-on-one testing"], ["8", "people, one per round"], ["90%", "average task completion"], ["15", "screens in the prototype"]]
 
 // the 9 screens we changed after testing: [name, what testers ran into, what changed]
 const STEPS: [string, string, string][] = [
     ["Home", "Testers couldn’t tell if the calendar showed open slots or their own bookings.", "A labelled week of your bookings, with the next appointment big at the top."],
     ["Appointment type", "Five identical grey cards tired people out early.", "Short rows with examples you can scan, and “Step 1 of 7” from the start."],
-    ["Your free time", "“Why pick a time twice?” and no clear selected day.", "Pick a day first, then drag the range of hours you’re free."],
+    ["Your free time", "“Why pick a time twice?” and no clear selected day.", "Choose a day and mark the hours you’re free. The button repeats that range. The specific appointment time comes later."],
     ["Choose a clinic", "People tapped a pin, then the list, to check they matched.", "Pins named like the list, and how many times fit your hours."],
     ["Clinic details", "Continue got lost next to Call, Text and Email.", "One “Book” button; contact options became small links."],
     ["Select a service", "Long, dense cards when people were already tired.", "One short card per service: price, length and one plain line."],
@@ -115,9 +101,9 @@ export default function BookingMe() {
                         <h1 className="case-title">OneBook</h1>
                         <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
-                            <p>Owen works full time and is only free after 5 pm. Most booking apps make him pick a clinic first, then hunt through calendars for an evening slot.</p>
+                            <p>Owen works full time and is only free after 5 pm. To book physiotherapy, he has to check individual clinic calendars for an evening slot.</p>
                             <p>OneBook starts with when you’re free, then shows only the clinics and times that fit.</p>
-                            <p>The research and the first prototype were a team effort. The colour redesign is my own work.</p>
+                            <p>On the team prototype, I refined the booking flow, revised the wireframes and built the interactions. I then designed and built the next iteration independently.</p>
                         </div>
                     </div>
                     <div className="at-hero">
@@ -142,7 +128,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Most booking apps ask “who?” first. For someone like Owen, the real question is “when?” So we flipped the order." />
+                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Interview participants described fitting appointments into limited free time. We moved availability to the start so Owen could see which clinics had an evening slot before opening individual calendars." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
@@ -152,33 +138,35 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="screens" label="03 - Key screens" heading="Four screens that do the work" body="From my colour redesign." />
+                <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
+                <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
+                <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Once they choose a clinic, they can pick a time for the actual appointment.</p>
+
+                <div className="at-sub"><h3 className="t-section">From a free evening to a 6:15 appointment</h3></div>
                 <KeyScreens items={KEY} />
 
-                <Caption id="testing" label="04 - Testing" heading="Eight rounds, one person each" body="We tested our team’s prototype one-on-one with 8 people, one per round. For it, I refined the user flow, fixed the wireframes against it and built the interactions. Each tester walked the golden path, booking an appointment from start to finish." />
-                <div className="grid-4 at-outcome">
-                    {TESTING.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
-                </div>
-                <div className="at-sub"><h3 className="t-section">What testers ran into, and what changed</h3><p className="t-body">Before is the team prototype we tested. After is my colour redesign, which I designed and built on my own.</p></div>
-                <div className="ba">{KEY_STEPS.map(baRow)}</div>
                 <details className="cmp-more">
-                    <summary>See the other 5 screens</summary>
-                    <div className="ba">{STEPS.map((_, i) => i).filter((i) => !KEY_STEPS.includes(i)).map(baRow)}</div>
+                    <summary>See the other eight before-and-after screens</summary>
+                    <div className="ba">{STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP).map(baRow)}</div>
                 </details>
 
-                <Caption id="design" label="05 - Final design" heading="Owen books a physio visit" body="Every screen of my colour redesign, which I designed and built on my own." />
-                <div className="bm-flow">
-                    {STORY.map(([title, text], i) => (
-                        <div className="bm-flow__step" key={title}>
-                            <span className="flow__num">{i + 1}</span>
-                            <p className="flow__title">{title}</p>
-                            <p className="flow__text">{text}</p>
-                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
-                        </div>
-                    ))}
-                </div>
+                <Caption id="design" label="04 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
+                <details className="cmp-more">
+                    <summary>See the full nine-screen walkthrough</summary>
+                    <p className="t-body">The availability screen shows a daytime sample range. The clinic and time screens show Owen’s evening booking.</p>
+                    <div className="bm-flow">
+                        {STORY.map(([title, text], i) => (
+                            <div className="bm-flow__step" key={title}>
+                                <span className="flow__num">{i + 1}</span>
+                                <p className="flow__title">{title}</p>
+                                <p className="flow__text">{text}</p>
+                                <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                            </div>
+                        ))}
+                    </div>
+                </details>
 
-                <Caption id="next" label="06 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
+                <Caption id="next" label="05 - What’s next" heading="Test the two time decisions" body="In the next usability round, I’d ask people to explain what they’re choosing at each time step. I’d also give them a day with no matching openings to see whether they can change their availability and recover the booking." />
             </div>
 
             <ProjectNavigation />
