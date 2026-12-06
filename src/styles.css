@@ -806,7 +806,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Booking Me: in-progress note */
 .bm-wip { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: #6f6b64; }
-.bm-wip span { width: 8px; height: 8px; border-radius: 50%; background: #e8962e; box-shadow: 0 0 0 4px rgba(232, 150, 46, .18); }
+.bm-wip span { width: 8px; height: 8px; border-radius: 50%; background: #5b4cc4; box-shadow: 0 0 0 4px rgba(91, 76, 196, .18); }
 
 /* Booking Me: before → after */
 .ba { display: flex; flex-direction: column; gap: 64px; }
@@ -848,5 +848,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-order li + li::before { content: "→"; margin: 0 14px; color: #c9c4bb; }
 .bm-order__row + .bm-order__row { padding-top: 28px; border-top: 1px solid #ebe7e0; }
 .bm-order__row + .bm-order__row ol { color: var(--ink); }
-.bm-order__row + .bm-order__row li:first-child { color: #d9822b; }
+.bm-order__row + .bm-order__row li:first-child { color: #5b4cc4; }
 @media (max-width: 720px) { .bm-order__row { grid-template-columns: 1fr; gap: 8px; } .bm-order ol { font-size: 17px; } }
+/* Booking Me uses the app's purple instead of the orange accent */
+.bm-stack .anno__badge, .bm-stack .flow__step--end .flow__num { background: #5b4cc4; }
+.bm-stack .anno__dot { box-shadow: 0 0 0 4px rgba(91, 76, 196, .25); }
+.bm-stack .anno__note::after, .bm-stack .flow::before { border-top-color: #b3abe6; }
+.bm-stack .flow__num { border-color: #5b4cc4; color: #5b4cc4; }
+.bm-stack .flow__step--end .flow__num { color: #fff; }

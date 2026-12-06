@@ -40,7 +40,7 @@ const HEARD: [string, string][] = [
 const TIME_NOTES: Note[] = [
     { side: "right", phone: 0, top: 12, dot: [14, 16.6], title: "Step 2 of 7", text: "A progress bar on every booking screen, so you know how much is left." },
     { side: "left", phone: 0, top: 26, dot: [50, 25], title: "One day at a time", text: "Pick a day first. The hours come after, so there’s one decision at a time." },
-    { side: "right", phone: 0, top: 56, dot: [69, 64], title: "A window, not a slot", text: "Pick a start and an end. The hours in between are shaded, so it reads as free time." },
+    { side: "right", phone: 0, top: 56, dot: [72, 64], title: "A window, not a slot", text: "Pick a start and an end. The hours in between are shaded, so it reads as free time." },
     { side: "left", phone: 0, top: 84, dot: [10, 92], title: "The button says it back", text: "“Continue with 9 am – 5 pm.” The exact appointment time comes later." },
 ]
 
@@ -104,7 +104,7 @@ export default function BookingMe() {
                 <Info items={[["My role", "UX Research\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
             </section>
 
-            <div className="case-stack at-stack">
+            <div className="case-stack at-stack bm-stack">
                 <Caption id="problem" label="01 - Problem" heading="Booking is scattered, and time is short" body="Our team’s research question for INF 1611 at U of T was how adults book, track and manage their appointments. I wrote the user experience questions for our interview guide, ran two of the interviews, coded them, and wrote the background and methodology for our report." />
                 <div className="grid-4">
                     {RESEARCH.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
