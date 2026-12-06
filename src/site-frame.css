@@ -48,6 +48,13 @@
   :root { --site-bar-height: 64px; }
   .site-bar { padding: 12px 12px 8px 20px; }
 }
+/* keep the five links on one line on phones (Resume used to drop to a second line) */
+@media (max-width: 479.98px) {
+  .site-bar__links { flex-wrap: nowrap; white-space: nowrap; gap: 12px; font-size: 14px; }
+}
+@media (max-width: 359.98px) {
+  .site-bar__links { gap: 9px; font-size: 13px; }
+}
 
 .site-footer {
   margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
