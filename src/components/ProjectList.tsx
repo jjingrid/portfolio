@@ -1,10 +1,12 @@
-import BookingScreens from "./BookingScreens"
 import PhoneTrio from "./PhoneTrio"
 import { PROJECTS } from "../lib/projects"
 import { img } from "../lib/site"
 
 // Start on the story of the day, then show the flow in order.
 const AFTERTASTE_SCREENS = Array.from({ length: 8 }, (_, index) => img(`aftertaste/phone-${index + 1}.webp`))
+
+// The redesigned OneBook flow, from home to booked.
+const ONEBOOK_SCREENS = Array.from({ length: 9 }, (_, index) => `/assets/booking/step-${index + 1}-after.webp`)
 
 const covers = {
     "/work/common-ground": (
@@ -16,8 +18,8 @@ const covers = {
         </div>
     ),
     "/work/onebook": (
-        <div className="work-row__cover work-row__cover--preview">
-            <BookingScreens label="" />
+        <div className="work-row__cover work-row__cover--phones">
+            <PhoneTrio screens={ONEBOOK_SCREENS} label="OneBook app screens" />
         </div>
     ),
     "/work/twin-paths-of-fate": (
