@@ -22,7 +22,6 @@ const LOGO = img("BzKOiAfA06wBmQJIwXvk6nNDVE.png")
 const DIELINE = img("L7zL44CGYOpyClZAboZY8SY1cec.png")
 // the four visual-system slides, cropped to their content: box = [x, y, width, height] in % of the 1600×900 slide
 const SYSTEM: { label: string; slide: number; box: [number, number, number, number]; alt: string; text: string; narrow?: boolean }[] = [
-    { label: "Logo", slide: 5, box: [3, 34, 86, 44], alt: "Stacked and horizontal Common Ground wordmark lockups", text: "Stacked and horizontal layouts for different formats." },
     { label: "Type", slide: 7, box: [4, 25, 90, 60], alt: "Common Ground type system: Bricolage Grotesque and DM Sans", text: "The wordmark’s typeface carries into the website headlines." },
     { label: "Colour", slide: 8, box: [4, 25, 92, 60], alt: "Common Ground palette: navy #22213E, orange #F2A65A, blue #1C6A96, purple #BC4BBC", text: "On the website, orange, blue and purple appear as small dots on off-white." },
     { label: "Inspiration", slide: 4, box: [55, 10, 44, 82], alt: "Hand-drawn doodles inspired by HEYTEA", narrow: true, text: "HEYTEA’s playful, hand-drawn style, made softer with pastel colours and friendly doodles for a cozier café." },
@@ -77,7 +76,7 @@ export default function CommonGround() {
             />
 
             <div className="case-cover">
-                <Caption first id="logo" label="01 - Logo" heading="Three people in two letters" body="We turned the two m’s in “common” into three people holding hands. It gave the café a mark that could say something about the place before you ever walked in. The same three figures sit inside the wordmark and work on their own when there’s less room." />
+                <Caption first id="logo" label="01 - Logo" heading="Three people in two letters" body="We turned the two m’s in “common” into three people holding hands. It gave the café a mark that could say something about the place before you ever walked in. The same three figures sit inside the wordmark and work on their own when there’s less room, in a stacked or a horizontal layout." />
                 <LogoCycle image={LOGO} cols={4} rows={3} seconds={2.8} gap={16} zoom={1.35} tileRatio={1.34} order="1,3,2,4" outlinedColumns={[1, 3]} alt="Common Ground logo system" />
             </div>
 
