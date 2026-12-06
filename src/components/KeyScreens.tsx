@@ -2,8 +2,7 @@ import * as React from "react"
 
 /**
  * Key screens, one at a time, played like the prototype: a finger taps, the screen changes.
- * On wide screens the phone stays put while the text scrolls past; each block plays its own taps.
- * On narrow screens every block carries its own phone and plays when it scrolls into view.
+ * Each phone sits next to its explanation and plays as its section scrolls into view.
  * Each frame is a screen state; `taps` ([x %, y %] on that screen) happen in order before the next frame.
  */
 export type KeyFrame = { src: string; taps?: [number, number][] }
@@ -44,7 +43,7 @@ function usePlayback(item: KeyScreen, on: boolean) {
 function Phone({ item, on, alt }: { item: KeyScreen; on: boolean; alt: string }) {
     const { frame, tap } = usePlayback(item, on)
     return (
-        <div className={"ks__layer" + (on ? " is-on" : "")}>
+        <div className="ks__layer">
             {item.frames.map((f, i) => (
                 <img key={f.src} className={"ks__frame" + (i === frame ? " is-shown" : "")} src={f.src} alt={i === item.frames.length - 1 ? alt : ""} width={402} height={874} loading="lazy" />
             ))}
@@ -54,32 +53,35 @@ function Phone({ item, on, alt }: { item: KeyScreen; on: boolean; alt: string })
 }
 
 export default function KeyScreens({ items }: { items: KeyScreen[] }) {
-    const [active, setActive] = React.useState(0)
-    const refs = React.useRef<(HTMLDivElement | null)[]>([])
+    const [active, setActive] = React.useState<number[]>([])
+    const refs = React.useRef<(HTMLElement | null)[]>([])
     React.useEffect(() => {
         const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)) })
-        }, { rootMargin: "-45% 0px -45% 0px" })
+            setActive((previous) => {
+                const visible = new Set(previous)
+                for (const entry of entries) {
+                    const index = Number((entry.target as HTMLElement).dataset.i)
+                    if (entry.isIntersecting) visible.add(index)
+                    else visible.delete(index)
+                }
+                return [...visible]
+            })
+        }, { rootMargin: "-15% 0px -15% 0px" })
         refs.current.forEach((el) => el && io.observe(el))
         return () => io.disconnect()
     }, [])
     return (
         <div className="ks">
-            <div className="ks__steps">
-                {items.map((item, i) => (
-                    <div className={"ks__step" + (i === active ? " is-active" : "")} data-i={i} ref={(el) => { refs.current[i] = el }} key={item.title}>
+            {items.map((item, i) => (
+                <section className="ks__step" data-i={i} ref={(el) => { refs.current[i] = el }} key={item.title}>
+                    <div className="ks__copy">
                         <p className="t-meta"><span className="ks__n">{i + 1}</span>{item.label}</p>
                         <h3 className="t-section">{item.title}</h3>
                         <p className="t-body">{item.text}</p>
-                        <div className="ks__phone ks__phone--inline"><Phone item={item} on={i === active} alt={item.label + " screen"} /></div>
                     </div>
-                ))}
-            </div>
-            <div className="ks__stage" aria-hidden="true">
-                <div className="ks__phone">
-                    {items.map((item, i) => <Phone item={item} on={i === active} alt="" key={item.title} />)}
-                </div>
-            </div>
+                    <div className="ks__phone"><Phone item={item} on={active.includes(i)} alt={item.label + " screen"} /></div>
+                </section>
+            ))}
         </div>
     )
 }

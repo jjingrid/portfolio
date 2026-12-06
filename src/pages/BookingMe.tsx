@@ -138,7 +138,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
+                <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
                 <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
                 <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Once they choose a clinic, they can pick a time for the actual appointment.</p>
 
@@ -166,7 +166,7 @@ export default function BookingMe() {
                     </div>
                 </details>
 
-                <Caption id="next" label="05 - What’s next" heading="Test the two time decisions" body="In the next usability round, I’d ask people to explain what they’re choosing at each time step. I’d also give them a day with no matching openings to see whether they can change their availability and recover the booking." />
+                <Caption id="next" label="05 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit." />
             </div>
 
             <ProjectNavigation />
