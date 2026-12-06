@@ -7,14 +7,21 @@ const before = (n: number) => "/assets/booking/step-" + n + "-before.jpg"
 
 const TOC = [
     { id: "overview", label: "Overview" },
-    { id: "challenge", label: "Challenge" },
-    { id: "research", label: "Research" },
-    { id: "findings", label: "Key findings" },
-    { id: "decisions", label: "Design decisions" },
+    { id: "problem", label: "Problem" },
+    { id: "idea", label: "The idea" },
     { id: "testing", label: "Testing" },
     { id: "design", label: "Final design" },
     { id: "next", label: "What’s next" },
 ]
+
+// the order of a booking: most apps vs Booking Me
+const ORDER: [string, string[]][] = [
+    ["Most booking apps", ["Pick a clinic", "Open its calendar", "Hunt for a slot that fits"]],
+    ["Booking Me", ["Say when you’re free", "See clinics that fit", "Pick a time"]],
+]
+
+// the before/after rows shown open; the rest sit behind "see all"
+const KEY_STEPS = [0, 2, 6, 8]
 
 const RESEARCH: [string, string][] = [
     ["12", "people answered our screener"],
@@ -61,6 +68,21 @@ const STORY: [number, string, string][] = [
 ]
 const STORY_END: [number, string, string] = [9, "Booked", "The time is the first thing he sees."]
 
+function baRow(i: number) {
+    const [name, said, fix] = STEPS[i]
+    return (
+        <div className="ba__row" key={name}>
+            <div className="ba__text">
+                <p className="t-meta">{String(i + 1).padStart(2, "0")} · {name}</p>
+                <p className="ba__said">{said}</p>
+                <p className="ba__fix">{fix}</p>
+            </div>
+            <figure className="ba__shot ba__shot--before"><img src={before(i + 1)} alt={name + ", before"} width={390} height={836} loading="lazy" /><figcaption>Before</figcaption></figure>
+            <figure className="ba__shot"><img src={screen(i + 1)} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After</figcaption></figure>
+        </div>
+    )
+}
+
 export default function BookingMe() {
     return (
         <CaseLayout letter="B" toc={TOC}>
@@ -83,14 +105,11 @@ export default function BookingMe() {
             </section>
 
             <div className="case-stack at-stack">
-                <Caption id="challenge" label="01 - Challenge" heading="How do adults book, track and manage their appointments?" body="That was our team’s research question for INF 1611 at U of T. Under it sat a second one: what gets in the way? I wrote the user experience questions for our interview guide." />
-
-                <Caption id="research" label="02 - Research" heading="We started by listening" body="A screener survey to find the right people, then one-on-one interviews over Teams. I ran two of them, de-identified and coded the transcripts, and wrote the background and methodology for our research report." />
+                <Caption id="problem" label="01 - Problem" heading="Booking is scattered, and time is short" body="Our team’s research question for INF 1611 at U of T was how adults book, track and manage their appointments. I wrote the user experience questions for our interview guide, ran two of the interviews, coded them, and wrote the background and methodology for our report." />
                 <div className="grid-4">
                     {RESEARCH.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
-
-                <Caption id="findings" label="03 - Key findings" heading="Three things kept coming up" />
+                <div className="at-sub"><h3 className="t-section">Three things kept coming up</h3></div>
                 <div className="grid-3">
                     {HEARD.map(([title, text]) => (
                         <div className="card" key={title}>
@@ -100,29 +119,30 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="decisions" label="04 - Design decisions" heading="Start with when, not who" body="Most booking apps ask “who?” first. For someone like Owen, the real question is “when?” So the flow asks for your free time before anything else, and every screen after it only shows what fits." />
-                <AnnotatedScreens screens={[screen(3)]} notes={TIME_NOTES} alt={["When are you free screen"]} />
-
-                <Caption id="testing" label="05 - Testing" heading="Eight rounds, one person each" body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. Each tester walked the golden path, booking an appointment from start to finish, and we changed the design between rounds." />
-                <div className="grid-4 at-outcome">
-                    {TESTING.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
-                </div>
-                <div className="at-sub"><h3 className="t-section">What changed after testing</h3><p className="t-body">Nine screens, before and after.</p></div>
-                <div className="ba">
-                    {STEPS.map(([name, said, fix], i) => (
-                        <div className="ba__row" key={name}>
-                            <div className="ba__text">
-                                <p className="t-meta">{String(i + 1).padStart(2, "0")} · {name}</p>
-                                <p className="ba__said">{said}</p>
-                                <p className="ba__fix">{fix}</p>
-                            </div>
-                            <figure className="ba__shot ba__shot--before"><img src={before(i + 1)} alt={name + ", before"} width={390} height={836} loading="lazy" /><figcaption>Before</figcaption></figure>
-                            <figure className="ba__shot"><img src={screen(i + 1)} alt={name + ", after"} width={402} height={874} loading="lazy" /><figcaption>After</figcaption></figure>
+                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Most booking apps ask “who?” first. For someone like Owen, the real question is “when?” So we flipped the order." />
+                <div className="bm-order">
+                    {ORDER.map(([name, steps]) => (
+                        <div className="bm-order__row" key={name}>
+                            <p className="t-meta">{name}</p>
+                            <ol>{steps.map((st) => <li key={st}>{st}</li>)}</ol>
                         </div>
                     ))}
                 </div>
+                <div className="at-sub"><h3 className="t-section">The free-time screen</h3><p className="t-body">Everything after it only shows what fits.</p></div>
+                <AnnotatedScreens screens={[screen(3)]} notes={TIME_NOTES} alt={["When are you free screen"]} />
 
-                <Caption id="design" label="06 - Final design" heading="Owen books a physio visit" />
+                <Caption id="testing" label="03 - Testing" heading="Eight rounds, one person each" body="I refined the user flow, fixed the wireframes against it, and built the prototype’s interactions. Each tester walked the golden path, booking an appointment from start to finish, and we changed the design between rounds." />
+                <div className="grid-4 at-outcome">
+                    {TESTING.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
+                </div>
+                <div className="at-sub"><h3 className="t-section">What testers ran into, and what changed</h3></div>
+                <div className="ba">{KEY_STEPS.map(baRow)}</div>
+                <details className="cmp-more">
+                    <summary>See the other 5 screens</summary>
+                    <div className="ba">{STEPS.map((_, i) => i).filter((i) => !KEY_STEPS.includes(i)).map(baRow)}</div>
+                </details>
+
+                <Caption id="design" label="04 - Final design" heading="Owen books a physio visit" />
                 <div className="flow flow--plain">
                     {STORY.map(([n, title, text], i) => (
                         <div className="flow__step" key={title}>
@@ -140,7 +160,7 @@ export default function BookingMe() {
                     </div>
                 </div>
 
-                <Caption id="next" label="07 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
+                <Caption id="next" label="05 - What’s next" heading="Still in progress" body="The visual design is still being refined. The research report and a full prototype walkthrough will be added here." />
             </div>
 
             <ProjectNavigation />
