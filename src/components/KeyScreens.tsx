@@ -40,7 +40,7 @@ function usePlayback(item: KeyScreen, on: boolean) {
     return { frame, tap }
 }
 
-function Phone({ item, on, alt }: { item: KeyScreen; on: boolean; alt: string }) {
+export function Phone({ item, on, alt }: { item: KeyScreen; on: boolean; alt: string }) {
     const { frame, tap } = usePlayback(item, on)
     return (
         <div className="ks__layer">
