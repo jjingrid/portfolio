@@ -126,9 +126,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .selected__list { align-self: stretch; display: flex; flex-direction: column; gap: 40px; }
 .selected__all { font-size: 15px; font-weight: 500; line-height: 1.5; }
 
-.work-row { display: flex; align-items: center; overflow: hidden; }
+.work-row { display: flex; align-items: center; }
 .work-row--reverse .work-row__body { order: -1; }
-.work-row__cover { position: relative; flex: 1 1 0; height: 440px; background: center / cover no-repeat; }
+.work-row__cover { position: relative; flex: 1 1 0; height: 440px; overflow: hidden; background: center / cover no-repeat; }
 .work-row__cover--pending {
   display: grid; place-items: center; background-color: #efeeeb;
 }
