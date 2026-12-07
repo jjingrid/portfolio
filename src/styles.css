@@ -985,8 +985,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-gap .t-muted { margin: 0; font-size: 14px; }
 .bm-gap__none { align-self: center; margin: 0; display: flex; align-items: center; gap: 10px; color: #473daa; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .bm-gap__none span { font-size: 16px; font-weight: 400; letter-spacing: 0; color: #7f73dd; }
-.bm-persona { display: grid; grid-template-columns: 1.3fr 2fr; gap: 40px; margin-top: 48px; padding: 40px; border-radius: 10px; background: #ecE9fb; }
-.bm-persona__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 32px; align-content: start; }
+.bm-persona { display: grid; grid-template-columns: 1.3fr 2fr; gap: 32px; margin-top: 0; padding: 32px; border-radius: 10px; background: #ecE9fb; }
+.bm-persona__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; align-content: start; }
 @media (max-width: 559.98px) { .bm-persona__lists { grid-template-columns: 1fr; gap: 18px; } }
 .bm-persona .t-meta { margin: 0 0 10px; }
 .bm-persona__head .t-section { margin: 0 0 8px; }
