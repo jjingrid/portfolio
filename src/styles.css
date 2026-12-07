@@ -1032,3 +1032,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-row__more:hover span::before { content: ""; position: absolute; inset: -3px -8px; border: 1px solid #e9a5ba; border-radius: 999px; pointer-events: none; }
 }
 .obc__p.obc__dev { aspect-ratio: auto; height: auto; }
+/* OneBook: section text runs the full width of the column */
+.bm-stack .caption .t-body, .bm-stack .at-sub .t-body { max-width: none; }
