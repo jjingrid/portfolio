@@ -27,9 +27,9 @@ const AVAILABILITY_STEP = 2
 const NUMBERS: [string, string][] = [["13", "booking tools reviewed"], ["12", "screener responses"], ["8", "interviews"], ["7 of 8", "used two or more booking channels"]]
 
 // who did what, stage by stage: team stages are outlined, mine are filled
-const PROCESS: { stage: string; who: "team" | "me"; items: string[]; mine?: string }[] = [
-    { stage: "Research", who: "team", items: ["13-tool competitive review", "Screener survey", "8 interviews", "2 personas, 2 journey maps"], mine: "I wrote the interview questions, ran and coded 2 interviews, and wrote the summary, background and methodology of our report." },
-    { stage: "First prototype", who: "team", items: ["User flow", "Wireframes", "15-screen prototype"], mine: "I refined the flow, revised the wireframes and built the interactions." },
+const PROCESS: { stage: string; who: "team" | "me"; items: string[] }[] = [
+    { stage: "Research", who: "team", items: ["13-tool competitive review", "Screener survey", "8 interviews", "2 personas, 2 journey maps"] },
+    { stage: "First prototype", who: "team", items: ["User flow", "Wireframes", "15-screen prototype"] },
     { stage: "Testing", who: "team", items: ["8 one-on-one rounds", "Golden-path booking task", "90% task completion"] },
     { stage: "Style tile", who: "me", items: ["Colours and type", "Components"] },
     { stage: "Redesign", who: "me", items: ["9 screens reworked from tester feedback", "New prototype with interactions"] },
@@ -143,7 +143,6 @@ export default function BookingMe() {
                             <li className={"bm-process__card is-" + p.who} key={p.stage}>
                                 <p className="bm-process__stage">{p.stage}</p>
                                 <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-                                {p.mine && <p className="bm-process__mine">{p.mine}</p>}
                             </li>
                         ))}
                     </ol>
