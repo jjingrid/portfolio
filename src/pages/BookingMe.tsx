@@ -227,6 +227,7 @@ export default function BookingMe() {
                         <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
                         <p>The style tile below shows the appointment colours, deep lavender for primary actions and the Plus Jakarta Sans type scale.</p>
                     </figcaption>
+                    <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
                 <div className="bm-system">
                     <div className="bm-system__card">
