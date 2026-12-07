@@ -1020,7 +1020,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* "View case study" hovers like the header links: pink text with a pill outline */
 @media (hover: hover) and (pointer: fine) {
   .work-row__more span { position: relative; transition: color .15s; }
-  .work-row__more:hover span, .work-row:hover .work-row__more span { color: var(--pink); text-decoration-color: transparent; }
-  .work-row__more:hover span::before, .work-row:hover .work-row__more span::before { content: ""; position: absolute; inset: -3px -8px; border: 1px solid #e9a5ba; border-radius: 999px; pointer-events: none; }
+  .work-row__more:hover span { color: var(--pink); text-decoration-color: transparent; }
+  .work-row__more:hover span::before { content: ""; position: absolute; inset: -3px -8px; border: 1px solid #e9a5ba; border-radius: 999px; pointer-events: none; }
 }
 .obc__p.obc__dev { aspect-ratio: auto; height: auto; }
