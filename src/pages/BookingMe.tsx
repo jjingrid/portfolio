@@ -56,7 +56,6 @@ const OWEN = {
 
 // each finding, and the design decision that answers it: [finding no., decision, screen]
 const ANSWERS: [number, string, string, number][] = [
-    [1, "Start with your free time", "You say when you’re free first; clinics and times are filtered to fit.", 3],
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
 ]
@@ -172,6 +171,16 @@ export default function BookingMe() {
                     ))}
                 </div>
 
+                <Caption id="idea" label="02 - The idea" heading="Start with your free time" body="Work hours ruled out appointments for P4, and P6 settled for a weekend walk-in. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
+                <div className="bm-order">
+                    {ORDER.map(([name, steps]) => (
+                        <div className="bm-order__row" key={name}>
+                            <p className="t-meta">{name}</p>
+                            <ol>{steps.map((st) => <li key={st}>{st}</li>)}</ol>
+                        </div>
+                    ))}
+                </div>
+
                 <div className="bm-persona">
                     <div className="bm-persona__head">
                         <img className="bm-persona__img" src="/assets/booking/owen.webp" alt="Illustration of Owen, our first persona" width={219} height={251} loading="lazy" />
@@ -197,16 +206,6 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Interview participants described fitting appointments into limited free time. We [[moved availability to the start]] so Owen could see which clinics had an evening slot before opening individual calendars." />
-                <div className="bm-order">
-                    {ORDER.map(([name, steps]) => (
-                        <div className="bm-order__row" key={name}>
-                            <p className="t-meta">{name}</p>
-                            <ol>{steps.map((st) => <li key={st}>{st}</li>)}</ol>
-                        </div>
-                    ))}
-                </div>
-
                 <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
                 <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
                 <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Once they choose a clinic, they can pick a time for the actual appointment.</p>
@@ -219,7 +218,14 @@ export default function BookingMe() {
                     <div className="ba">{STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP).map(baRow)}</div>
                 </details>
 
-                <Caption id="visual" label="04 - Visual design" heading="Calm, friendly, all in one" body="Before the redesign I set up one style tile to keep every screen consistent: [[deep lavender]] for anything you can tap, a [[soft colour for each appointment type]] so a week of bookings reads at a glance, and Plus Jakarta Sans throughout." />
+                <Caption id="visual" label="04 - Visual design" heading="Making a week of appointments easier to scan" />
+                <figure className="bm-visual-example">
+                    <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
+                    <figcaption className="t-body">
+                        <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
+                        <p>The style tile below shows the appointment colours, deep lavender for primary actions and the Plus Jakarta Sans type scale.</p>
+                    </figcaption>
+                </figure>
                 <div className="bm-system">
                     <div className="bm-system__card">
                         <p className="t-meta">Colour</p>
