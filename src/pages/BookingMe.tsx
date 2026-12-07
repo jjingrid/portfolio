@@ -39,9 +39,9 @@ const PROCESS: { stage: string; who: "team" | "me"; items: string[] }[] = [
 const COLOURS: [string, string][] = [["Deep lavender", "#473DAA"], ["Lavender", "#7F73DD"], ["Lavender tint", "#ECE9FB"], ["Ink", "#1C1C1E"], ["Slate", "#505359"], ["Line", "#E4E6EA"], ["Paper", "#F2F4F7"], ["White", "#FFFFFF"]]
 const TYPES: [string, string][] = [["Dental", "#789BE9"], ["Beauty", "#F49A7C"], ["Physio", "#5EC49B"], ["Health", "#EE8BAE"], ["Vision", "#EDB45C"]]
 
-// three findings from our research report (P = interview participant)
+// three findings from our research report
 const HEARD: [string, string][] = [
-    ["An open slot has to fit your life", "P4 stopped going because work took all day and the provider wasn’t open on weekends. P6 settled for a weekend walk-in."],
+    ["An open slot has to fit your life", "One interview participant stopped going because the provider’s hours overlapped with work and there were no weekend appointments. Another ended up going to a walk-in clinic on the weekend."],
     ["Keeping track depends on your routine", "Participants used provider emails, phone calendars, paper planners, or nothing at all. One found a 15-minute reminder far too late."],
     ["Booking is split across places", "Health, beauty and government services each use their own system, and 7 of 8 participants booked through two or more channels."],
 ]
@@ -175,7 +175,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="Work hours ruled out appointments for P4, and P6 settled for a weekend walk-in. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
+                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
