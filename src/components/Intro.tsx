@@ -14,19 +14,24 @@ const FACES = 7
 type Piece = { x: number; y: number; r: number; s: number; d: number; kind: string; c: string; v: number }
 
 function pieces(): Piece[] {
+    // bigger screens get more (and slightly bigger) pieces so the edges never look empty
+    const w = typeof window === "undefined" ? 1280 : window.innerWidth, h = typeof window === "undefined" ? 800 : window.innerHeight
+    const count = Math.round(Math.min(96, Math.max(38, (w * h) / 24000)))
+    const gap = 9 * Math.sqrt(38 / count)
+    const grow = Math.min(1.5, Math.max(1, w / 1300))
     // deterministic scatter that keeps the middle clear for the photo and name
     let seed = 7
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
     const kinds = ["sparkle", "star", "burst", "heart", "spiky", "sparkle", "flower", "star", "burst", "sparkle", "heart", "spiky"]
     const out: Piece[] = []
     let i = 0
-    while (out.length < 38 && i < 500) {
+    while (out.length < count && i < 3000) {
         i++
         const x = 4 + rnd() * 92, y = 5 + rnd() * 90
         if (Math.abs(x - 50) < 17 && Math.abs(y - 50) < 24) continue
-        if (out.some((p) => Math.hypot((p.x - x) * 1.6, p.y - y) < 9)) continue
+        if (out.some((p) => Math.hypot((p.x - x) * 1.6, p.y - y) < gap)) continue
         const n = out.length
-        out.push({ x, y, r: Math.round(rnd() * 70 - 35), s: 0.8 + rnd() * 0.9, d: 1.0 + rnd() * 0.7, kind: kinds[n % kinds.length], c: COLORS[n % COLORS.length], v: n })
+        out.push({ x, y, r: Math.round(rnd() * 70 - 35), s: (0.8 + rnd() * 0.9) * grow, d: 1.0 + rnd() * 0.7, kind: kinds[n % kinds.length], c: COLORS[n % COLORS.length], v: n })
     }
     // little faces spread evenly around the middle (every 3rd piece by angle), plus two NCTzen notes
     const byAngle = [...out].sort((p, q) => Math.atan2(p.y - 50, p.x - 50) - Math.atan2(q.y - 50, q.x - 50))
