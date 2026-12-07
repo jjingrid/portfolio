@@ -980,3 +980,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bm-gap { grid-template-columns: 1fr; } .bm-gap__none { justify-self: center; }
   .bm-persona { grid-template-columns: 1fr; gap: 18px; }
 }
+.bm-persona__img { display: block; width: 96px; height: auto; margin-bottom: 16px; border-radius: 8px; }
