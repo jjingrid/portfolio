@@ -159,7 +159,10 @@ export default function BookingMe() {
                 <div className="bm-big">
                     {NUMBERS.map(([n, t]) => <div key={t}><p className="bm-big__n">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
-                <div className="at-sub"><h3 className="t-section">Then we asked 8 adults</h3></div>
+                <div className="at-sub">
+                    <h3 className="t-section">Then we asked 8 adults</h3>
+                    <p className="t-body">I wrote the interview questions and conducted and coded two of our eight interviews.</p>
+                </div>
                 <div className="grid-3">
                     {HEARD.map(([title, text], i) => (
                         <div className="card" key={title}>
