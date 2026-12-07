@@ -1,18 +1,18 @@
-import PhoneTrio from "./PhoneTrio"
 import OneBookCover from "./OneBookCover"
 import { PROJECTS } from "../lib/projects"
 import { img } from "../lib/site"
 
 // Start on the story of the day, then show the flow in order.
-const AFTERTASTE_SCREENS = Array.from({ length: 8 }, (_, index) => img(`aftertaste/phone-${index + 1}.webp`))
-
 const covers = {
     "/work/common-ground": (
         <div className="work-row__cover work-row__cover--storefront" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: `url(${img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")})` }} />
     ),
     "/work/aftertaste": (
-        <div className="work-row__cover work-row__cover--phones">
-            <PhoneTrio screens={AFTERTASTE_SCREENS} label="Aftertaste app screens" />
+        <div className="work-row__cover work-row__cover--at" role="img" aria-label="Aftertaste app screens">
+            <span className="atc__blob atc__blob--1" /><span className="atc__blob atc__blob--2" /><span className="atc__blob atc__blob--3" />
+            <div className="atc__row">
+                {[1, 4, 8].map((n) => <img key={n} src={img(`aftertaste/phone-${n}.webp`)} alt="" width={560} height={1149} loading="lazy" />)}
+            </div>
         </div>
     ),
     "/work/onebook": <OneBookCover />,

@@ -999,3 +999,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* small "In progress" marker next to a project title */
 .work-row__wip { display: inline-flex; align-items: center; gap: 7px; margin-left: 14px; vertical-align: middle; font-family: var(--body, inherit); font-size: 14px; font-weight: 400; letter-spacing: 0; color: #6f6b64; }
 .work-row__wip span { width: 8px; height: 8px; border-radius: 50%; background: #5b4cc4; box-shadow: 0 0 0 3px rgba(91, 76, 196, .18); }
+/* Aftertaste card cover: three phones in a row on a warm, soft-blob ground */
+.work-row__cover--at { overflow: hidden; background: #fbf7f1; }
+.atc__blob { position: absolute; border-radius: 50%; filter: blur(30px); opacity: .55; }
+.atc__blob--1 { width: 34%; aspect-ratio: 1; left: -10%; top: -14%; background: #f6c27a; }
+.atc__blob--2 { width: 30%; aspect-ratio: 1; right: -8%; top: -10%; background: #c9dcb0; }
+.atc__blob--3 { width: 36%; aspect-ratio: 1; left: -6%; bottom: -22%; background: #f3a98c; }
+.atc__row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4%; }
+.atc__row img { width: 25%; height: auto; filter: drop-shadow(0 16px 26px rgba(90, 55, 20, .16)); }
+.atc__row img:nth-child(2) { width: 26.5%; transform: translateY(-2%); }
+.work-row__wip { text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px; }
