@@ -19,10 +19,11 @@ function runLength(item: KeyScreen) {
 
 /** frame index and current tap, looping while `on` */
 function usePlayback(item: KeyScreen, on: boolean) {
-    const [frame, setFrame] = React.useState(on ? 0 : item.frames.length - 1)
+    // before (and between) plays, show the first state: nothing picked yet
+    const [frame, setFrame] = React.useState(0)
     const [tap, setTap] = React.useState<{ x: number; y: number; k: number } | null>(null)
     React.useEffect(() => {
-        if (!on) { setFrame(item.frames.length - 1); setTap(null); return }
+        if (!on) { setFrame(0); setTap(null); return }
         if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setFrame(item.frames.length - 1); return }
         const timers: number[] = []
         let k = 0
