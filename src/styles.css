@@ -1031,3 +1031,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-stack .at-sub .t-body { max-width: none; }
 /* About: key phrases get a soft pink marker underline */
 .about__hl { color: inherit; background: linear-gradient(transparent 58%, #fbd3e0 58%, #fbd3e0 92%, transparent 92%); padding: 0 2px; margin: 0 -2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* About: no stick figure; the four folders sit in a loose 2x2, centred against the text */
+.about__shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; grid-template-areas: "resume linkedin" "work email"; min-height: 0; gap: 56px 40px; align-self: center; width: min(100%, 440px); justify-self: center; }
+.about__shortcut:nth-of-type(n) { justify-self: center; margin-top: 0; }
+.about__shortcut:nth-of-type(2), .about__shortcut:nth-of-type(4) { margin-top: 40px; }
+@media (max-width: 809.98px) {
+  .about__shortcuts { grid-template-areas: "resume linkedin" "work email"; gap: 28px 12px; justify-self: start; }
+  .about__shortcut:nth-of-type(2), .about__shortcut:nth-of-type(4) { margin-top: 24px; }
+}

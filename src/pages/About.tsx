@@ -29,12 +29,6 @@ export default function About() {
                 </div>
 
                 <nav className="about__shortcuts" aria-label="Portfolio and contact links">
-                    <div className="about__stick-figure" aria-hidden="true">
-                        <span className="about__stick-head" />
-                        <span className="about__stick-body" />
-                        <span className="about__stick-arms" />
-                        <span className="about__stick-legs" />
-                    </div>
                     {ABOUT_SHORTCUTS.map(({ label, href, newTab }) => (
                         <a className="about__shortcut" key={href} href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined}>
                             <span className="about__folder-icon" aria-hidden="true" />
