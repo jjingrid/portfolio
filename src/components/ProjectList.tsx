@@ -3,6 +3,9 @@ import { PROJECTS } from "../lib/projects"
 import { img } from "../lib/site"
 
 // Start on the story of the day, then show the flow in order.
+// character cards cropped from the rulebook spread: [x %, y %] background positions
+const TWIN_CARDS: [number, number][] = [[5, 76.4], [33.3, 23.3], [5, 23.3], [33.3, 49.8], [33.3, 76.4]]
+
 const covers = {
     "/work/common-ground": (
         <div className="work-row__cover work-row__cover--storefront" role="img" aria-label="Common Ground café storefront" style={{ backgroundImage: `url(${img("k1o3XsQC9q7br0WiUQaWNQLgIs.jpg")})` }} />
@@ -17,7 +20,8 @@ const covers = {
     ),
     "/work/onebook": <OneBookCover />,
     "/work/twin-paths-of-fate": (
-        <div className="work-row__cover work-row__cover--pending">
+        <div className="work-row__cover work-row__cover--twin" role="img" aria-label="Twin Paths of Fate character cards">
+            {TWIN_CARDS.map(([x, y], i) => <span key={i} className={"twc__card twc__card--" + (i + 1)} style={{ backgroundImage: `url(${img("WnBbA9nxMf4dyExOuSgi7TDM3c.jpg")})`, backgroundPosition: `${x}% ${y}%` }} />)}
         </div>
     ),
     "/sock-goblin": (
