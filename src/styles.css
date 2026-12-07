@@ -968,7 +968,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-answers { display: flex; flex-direction: column; }
 .bm-answers__row { display: grid; grid-template-columns: minmax(0, 460px) 210px; justify-content: space-between; grid-template-areas: "from shot" "to shot"; column-gap: 48px; row-gap: 14px; align-content: center; padding: 28px 0; border-top: 1px solid #ebe7e0; }
 .bm-answers__row:last-child { border-bottom: 1px solid #ebe7e0; }
-.bm-answers__from { grid-area: from; align-self: end; margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #6f6b64; }
+.bm-answers__from { grid-area: from; align-self: end; margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; color: #6f6b64; }
+.bm-answers__from .bm-num { font-size: 16px; }
+.bm-answers__to .t-title { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; }
+.bm-answers__to .t-muted { font-size: 18px; line-height: 1.55; }
 .bm-answers__from .bm-num { margin: 0; }
 .bm-answers__arrow { display: none; }
 .bm-answers__to { grid-area: to; align-self: start; max-width: 520px; }
