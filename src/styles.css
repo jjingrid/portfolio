@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .at-intro + .info { padding-top: 8px; }
 .at-stack { padding-top: 0; }
 .at-stack :is(h2, h3) { text-wrap: balance; }
-.at-stack .caption .t-body { max-width: 68ch; }
+.at-stack .caption .t-body { max-width: none; }
 .at-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 56px); padding-top: 40px; }
 @media (min-width: 960px) {
   .at-split--findings { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
@@ -966,7 +966,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* OneBook: numbered findings mapped to design decisions */
 .bm-num { margin: 0 0 10px; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: #473daa; }
 .bm-answers { display: flex; flex-direction: column; }
-.bm-answers__row { display: grid; grid-template-columns: minmax(0, 460px) 210px; justify-content: space-between; grid-template-areas: "from shot" "to shot"; column-gap: 48px; row-gap: 14px; align-content: center; padding: 28px 0; border-top: 1px solid #ebe7e0; }
+.bm-answers__row { display: grid; grid-template-columns: minmax(0, 620px) 210px; justify-content: start; grid-template-areas: "from shot" "to shot"; column-gap: 72px; row-gap: 14px; align-content: center; padding: 28px 0; border-top: 1px solid #ebe7e0; }
 .bm-answers__row:last-child { border-bottom: 1px solid #ebe7e0; }
 .bm-answers__from { grid-area: from; align-self: end; margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; color: #6f6b64; }
 .bm-answers__from .bm-num { font-size: 16px; }
@@ -974,7 +974,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-answers__to .t-muted { font-size: 18px; line-height: 1.55; }
 .bm-answers__from .bm-num { margin: 0; }
 .bm-answers__arrow { display: none; }
-.bm-answers__to { grid-area: to; align-self: start; max-width: 520px; }
+.bm-answers__to { grid-area: to; align-self: start; }
 .bm-answers__to .t-title { margin: 0 0 6px; }
 .bm-answers__to .t-muted { margin: 0; }
 .bm-answers__shot { grid-area: shot; width: 210px; height: auto; filter: drop-shadow(0 12px 22px rgba(60, 45, 150, .14)); }
@@ -1033,12 +1033,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .obc__p.obc__dev { aspect-ratio: auto; height: auto; }
 /* OneBook: section text runs the full width of the column */
+<<<<<<< HEAD
 .bm-stack .caption .t-body, .bm-stack .at-sub .t-body { max-width: none; }
 /* Twin Paths card: a fan of the character cards on black and gold, matching the case study */
 .work-row__cover--twin { overflow: hidden; background: radial-gradient(60% 70% at 50% 60%, #3a2d12 0%, #17120a 55%, #0b0907 100%); }
-.twc__card { position: absolute; left: 50%; top: 52%; width: 36%; aspect-ratio: 248 / 158; background-size: 488% 529%; background-repeat: no-repeat; border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 162, 39, .55), 0 14px 28px rgba(0, 0, 0, .55); transform-origin: 50% 160%; }
-.twc__card--1 { transform: translate(-50%, -50%) rotate(-24deg); }
-.twc__card--2 { transform: translate(-50%, -50%) rotate(-12deg); }
+.twc__card { position: absolute; left: 50%; top: 56%; width: 46%; aspect-ratio: 248 / 158; background-size: 488% 529%; background-repeat: no-repeat; border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 162, 39, .55), 0 14px 28px rgba(0, 0, 0, .55); transform-origin: 50% 230%; }
+.twc__card--1 { transform: translate(-50%, -50%) rotate(-20deg); }
+.twc__card--2 { transform: translate(-50%, -50%) rotate(-10deg); }
 .twc__card--3 { transform: translate(-50%, -50%) rotate(0deg); z-index: 1; }
-.twc__card--4 { transform: translate(-50%, -50%) rotate(12deg); z-index: 2; }
-.twc__card--5 { transform: translate(-50%, -50%) rotate(24deg); z-index: 3; }
+.twc__card--4 { transform: translate(-50%, -50%) rotate(10deg); z-index: 2; }
+.twc__card--5 { transform: translate(-50%, -50%) rotate(20deg); z-index: 3; }
+=======
+.at-stack .at-sub .t-body { max-width: none; }
+>>>>>>> main
