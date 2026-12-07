@@ -1029,3 +1029,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .obc__p.obc__dev { aspect-ratio: auto; height: auto; }
 /* OneBook: section text runs the full width of the column */
 .at-stack .at-sub .t-body { max-width: none; }
+/* About: key phrases get a soft pink marker underline */
+.about__hl { color: inherit; background: linear-gradient(transparent 58%, #fbd3e0 58%, #fbd3e0 92%, transparent 92%); padding: 0 2px; margin: 0 -2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

@@ -15,15 +15,16 @@ export default function About() {
                 <div className="about__text">
                     <h1 className="t-display" id="about-title">About me</h1>
                     <div className="about__body t-body">
-                        <p>Hi, I’m Ingrid. I’m studying UX design in the Master of Information program at U of T, and I TA a web design and development course. Before UX, I worked in content and marketing, and my geography degree taught me to map and analyze data, which still shapes how I do research.</p>
-                        <p>I like showing people a draft early, while there’s still plenty to change. When someone points out where they got stuck, I’m happy to go back into the file and try a few more versions until it feels easier to use.</p>
+                        <p>Hi, I’m Ingrid. I’m studying UX design in the <mark className="about__hl">Master of Information</mark> program at U of T, and I TA a web design and development course.</p>
+                        <p>Before UX, I worked in <mark className="about__hl">content and marketing</mark>, and my geography degree taught me to <mark className="about__hl">map and analyze data</mark>, which still shapes how I do research.</p>
+                        <p>I like <mark className="about__hl">showing people a draft early</mark>, while there’s still plenty to change. When someone points out where they got stuck, I’m happy to go back into the file and try a few more versions until it feels easier to use.</p>
                         <p>
-                            A little TMI? I collect colourful, goofy socks. I’ve even gone to McDonald’s just for the Home Alone ones. My{" "}
-                            <span className="about__piggy-phrase">little <img className="about__piggy" src={piggySticker} alt="piggy" width="144" height="107" /></span>
-                            {" "}loves socks too. Would you help my little pig collect some?{" "}
+                            A little TMI? I collect colourful, goofy socks. I’ve even gone to McDonald’s just for the Home Alone ones. My little pig{" "}
+                            <span className="about__piggy-phrase"><img className="about__piggy" src={piggySticker} alt="" width="144" height="107" /></span>
+                            {" "}loves socks too. Would you help it collect some?{" "}
                             <a className="link" href="/sock-goblin" data-native-navigation>Play Sock Goblin</a>, a little game I vibe-coded.
                         </p>
-                        <p>I’m looking for a UX co-op for Summer and Fall 2027. <a className="link" href={LINKS.email}>Say hi</a>.</p>
+                        <p>I’m looking for a <mark className="about__hl">UX co-op for Summer and Fall 2027</mark>. <a className="link" href={LINKS.email}>Say hi</a>.</p>
                     </div>
                 </div>
 
