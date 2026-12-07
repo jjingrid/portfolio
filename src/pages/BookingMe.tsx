@@ -24,11 +24,11 @@ const ORDER: [string, string[]][] = [
 const AVAILABILITY_STEP = 2
 
 // big numbers across the whole project
-const NUMBERS: [string, string][] = [["12", "screener responses"], ["8", "interviews"], ["8", "rounds of testing"], ["90%", "task completion"]]
+const NUMBERS: [string, string][] = [["13", "booking tools reviewed"], ["12", "screener responses"], ["8", "interviews"], ["7 of 8", "used two or more booking channels"]]
 
 // who did what, stage by stage: team stages are outlined, mine are filled
 const PROCESS: { stage: string; who: "team" | "me"; items: string[]; mine?: string }[] = [
-    { stage: "Research", who: "team", items: ["Screener survey", "8 interviews", "8 insights → 6 design implications"], mine: "I wrote the interview questions, ran and coded 2 interviews, and wrote the background and methodology." },
+    { stage: "Research", who: "team", items: ["13-tool competitive review", "Screener survey", "8 interviews", "2 personas, 2 journey maps"], mine: "I wrote the interview questions, ran and coded 2 interviews, and wrote the summary, background and methodology of our report." },
     { stage: "First prototype", who: "team", items: ["User flow", "Wireframes", "15-screen prototype"], mine: "I refined the flow, revised the wireframes and built the interactions." },
     { stage: "Testing", who: "team", items: ["8 one-on-one rounds", "Golden-path booking task", "90% task completion"] },
     { stage: "Style tile", who: "me", items: ["Colours and type", "Components"] },
@@ -39,17 +39,26 @@ const PROCESS: { stage: string; who: "team" | "me"; items: string[]; mine?: stri
 const COLOURS: [string, string][] = [["Deep lavender", "#473DAA"], ["Lavender", "#7F73DD"], ["Lavender tint", "#ECE9FB"], ["Ink", "#1C1C1E"], ["Slate", "#505359"], ["Line", "#E4E6EA"], ["Paper", "#F2F4F7"], ["White", "#FFFFFF"]]
 const TYPES: [string, string][] = [["Dental", "#789BE9"], ["Beauty", "#F49A7C"], ["Physio", "#5EC49B"], ["Health", "#EE8BAE"], ["Vision", "#EDB45C"]]
 
+// three findings from our research report (P = interview participant)
 const HEARD: [string, string][] = [
-    ["Too many places to book", "Each provider has its own app, website or phone line, so people switch between platforms just to make one appointment."],
-    ["Appointments slip through", "With bookings spread across different places, it’s easy to forget one."],
-    ["Time is the scarce part", "People have very little free time, so picking their own available slot matters more than picking a provider."],
+    ["An open slot has to fit your life", "P4 stopped going because work took all day and the provider wasn’t open on weekends. P6 settled for a weekend walk-in."],
+    ["Keeping track depends on your routine", "Participants used provider emails, phone calendars, paper planners, or nothing at all. One found a 15-minute reminder far too late."],
+    ["Booking is split across places", "Health, beauty and government services each use their own system, and 7 of 8 participants booked through two or more channels."],
 ]
+
+// Owen, persona 1 from our report
+const OWEN = {
+    about: "A working adult with a busy schedule. He books for after work, around 5 pm, and values quick, few-step online booking.",
+    needs: ["Book appointments online", "Find appointments after 5 pm", "Book quickly and easily"],
+    frustrations: ["Having to call when he’d rather book online", "Finding availability after 5 pm", "Unclear registration deadlines"],
+    quote: "I just want to book my appointments online, rather than calling! And why aren’t there any appointments after work hours?!",
+}
 
 // each finding, and the design decision that answers it: [finding no., decision, screen]
 const ANSWERS: [number, string, string, number][] = [
-    [1, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
+    [1, "Start with your free time", "You say when you’re free first; clinics and times are filtered to fit.", 3],
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
-    [3, "Start with your free time", "You say when you’re free first; clinics and times are filtered to fit.", 3],
+    [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
 ]
 
 // the screens that carry the idea, with the part each one is about
@@ -143,11 +152,16 @@ export default function BookingMe() {
             </section>
 
             <div className="case-stack at-stack bm-stack">
-                <Caption id="problem" label="01 - Problem" heading="Booking is scattered, and time is short" body="Our team’s research question for INF 1611 at U of T was how adults book, track and manage their appointments. I wrote the user experience questions for our interview guide, ran two of the interviews, coded them, and wrote the background and methodology for our report." />
+                <Caption id="problem" label="01 - Problem" heading="Nothing connects your calendar to a clinic’s" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
+                <div className="bm-gap">
+                    <div><p className="t-meta">Calendars</p><p className="t-title">Know when you’re free</p><p className="t-muted">Apple Calendar, Outlook, Cozi, paper planners</p></div>
+                    <p className="bm-gap__none" aria-label="No link between them">No link</p>
+                    <div><p className="t-meta">Booking tools</p><p className="t-title">Know when the provider is open</p><p className="t-muted">Fresha, Vagaro, Jane App, ServiceOntario, phone calls</p></div>
+                </div>
                 <div className="bm-big">
                     {NUMBERS.map(([n, t]) => <div key={t}><p className="bm-big__n">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
-                <div className="at-sub"><h3 className="t-section">Three things kept coming up</h3></div>
+                <div className="at-sub"><h3 className="t-section">Then we asked 8 adults</h3></div>
                 <div className="grid-3">
                     {HEARD.map(([title, text], i) => (
                         <div className="card" key={title}>
@@ -157,6 +171,18 @@ export default function BookingMe() {
                         </div>
                     ))}
                 </div>
+
+                <div className="bm-persona">
+                    <div className="bm-persona__head">
+                        <p className="t-meta">Persona 1 of 2</p>
+                        <p className="t-section">Owen, the online booker</p>
+                        <p className="t-muted">{OWEN.about}</p>
+                        <blockquote>“{OWEN.quote}”</blockquote>
+                    </div>
+                    <div><p className="t-meta">Core needs</p><ul>{OWEN.needs.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Frustrations</p><ul>{OWEN.frustrations.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                </div>
+                <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
 
                 <div className="at-sub"><h3 className="t-section">From findings to design</h3></div>
                 <div className="bm-answers">
