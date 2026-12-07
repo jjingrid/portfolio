@@ -174,7 +174,7 @@ export default function BookingMe() {
 
                 <div className="bm-persona">
                     <div className="bm-persona__head">
-                        <img className="bm-persona__img" src="/assets/booking/owen.webp" alt="Illustration of Owen, our first persona" width={240} height={264} loading="lazy" />
+                        <img className="bm-persona__img" src="/assets/booking/owen.webp" alt="Illustration of Owen, our first persona" width={219} height={251} loading="lazy" />
                         <p className="t-meta">Persona 1 of 2</p>
                         <p className="t-section">Owen, the online booker</p>
                         <p className="t-muted">{OWEN.about}</p>
