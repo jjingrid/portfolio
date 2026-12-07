@@ -891,7 +891,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .obc__trio { position: absolute; inset: 0; }
 .obc__p { position: absolute; width: 26%; height: auto; aspect-ratio: 402 / 874; filter: drop-shadow(0 18px 30px rgba(20, 12, 70, .35)); }
 .obc__p--1 { left: 9%; top: 30%; }
-.obc__p--2 { left: 50%; top: 13%; transform: translateX(-50%); z-index: 1; filter: none; }
+.obc__p--2 { left: 50%; top: 13%; transform: translateX(-50%); z-index: 1; }
 .obc__p--3 { right: 9%; top: -8%; }
 .obc__phone { position: absolute; }
 .obc__phone .ks__frame { filter: drop-shadow(0 18px 30px rgba(20, 12, 70, .35)); }
