@@ -966,22 +966,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* OneBook: numbered findings mapped to design decisions */
 .bm-num { margin: 0 0 10px; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: #473daa; }
 .bm-answers { display: flex; flex-direction: column; }
-.bm-answers__row { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.4fr) 92px; gap: 20px; align-items: center; padding: 18px 0; border-top: 1px solid #ebe7e0; }
+.bm-answers__row { display: grid; grid-template-columns: minmax(0, 460px) 210px; justify-content: space-between; grid-template-areas: "from shot" "to shot"; column-gap: 48px; row-gap: 14px; align-content: center; padding: 28px 0; border-top: 1px solid #ebe7e0; }
 .bm-answers__row:last-child { border-bottom: 1px solid #ebe7e0; }
-.bm-answers__from { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 17px; color: #6f6b64; }
+.bm-answers__from { grid-area: from; align-self: end; margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 16px; color: #6f6b64; }
 .bm-answers__from .bm-num { margin: 0; }
-.bm-answers__arrow { color: #b3abe6; font-size: 20px; text-align: center; }
-.bm-answers__to .t-title { margin: 0 0 4px; }
+.bm-answers__arrow { display: none; }
+.bm-answers__to { grid-area: to; align-self: start; max-width: 520px; }
+.bm-answers__to .t-title { margin: 0 0 6px; }
 .bm-answers__to .t-muted { margin: 0; }
-.bm-answers__shot { width: 92px; height: auto; filter: drop-shadow(0 8px 14px rgba(60, 45, 150, .14)); }
+.bm-answers__shot { grid-area: shot; width: 210px; height: auto; filter: drop-shadow(0 12px 22px rgba(60, 45, 150, .14)); }
 @media (max-width: 719.98px) {
-  .bm-answers__row { grid-template-columns: 1fr 72px; gap: 8px 16px; }
-  .bm-answers__from { grid-column: 1; }
-  .bm-answers__arrow { display: none; }
-  .bm-answers__to { grid-column: 1; }
-  .bm-answers__shot { grid-column: 2; grid-row: 1 / span 2; width: 72px; }
+  .bm-answers__row { grid-template-columns: 1fr; grid-template-areas: "from" "to" "shot"; }
+  .bm-answers__shot { width: min(240px, 70%); justify-self: center; margin-top: 8px; }
 }
-
 /* OneBook: the calendar / booking-tool gap, and Owen's persona */
 .bm-gap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; }
 .bm-gap > div { padding: 22px; border-radius: 10px; background: #f2f4f7; }
