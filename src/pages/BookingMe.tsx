@@ -10,6 +10,7 @@ const TOC = [
     { id: "problem", label: "Problem" },
     { id: "idea", label: "The idea" },
     { id: "testing", label: "Testing & redesign" },
+    { id: "visual", label: "Visual design" },
     { id: "design", label: "Booking walkthrough" },
     { id: "next", label: "What’s next" },
 ]
@@ -22,12 +23,21 @@ const ORDER: [string, string[]][] = [
 
 const AVAILABILITY_STEP = 2
 
-const RESEARCH: [string, string][] = [
-    ["12", "people answered our screener"],
-    ["8", "were recruited for interviews"],
-    ["2", "interviews I ran, de-identified and coded"],
-    ["8 → 6", "insights, synthesized into 6 design implications"],
+// big numbers across the whole project
+const NUMBERS: [string, string][] = [["12", "screener responses"], ["8", "interviews"], ["8", "rounds of testing"], ["90%", "task completion"]]
+
+// who did what, stage by stage: team stages are outlined, mine are filled
+const PROCESS: { stage: string; who: "team" | "me"; items: string[]; mine?: string }[] = [
+    { stage: "Research", who: "team", items: ["Screener survey", "8 interviews", "8 insights → 6 design implications"], mine: "I wrote the interview questions, ran and coded 2 interviews, and wrote the background and methodology." },
+    { stage: "First prototype", who: "team", items: ["User flow", "Wireframes", "15-screen prototype"], mine: "I refined the flow, revised the wireframes and built the interactions." },
+    { stage: "Testing", who: "team", items: ["8 one-on-one rounds", "Golden-path booking task", "90% task completion"] },
+    { stage: "Style tile", who: "me", items: ["Colours and type", "Components"] },
+    { stage: "Redesign", who: "me", items: ["9 screens reworked from tester feedback", "New prototype with interactions"] },
 ]
+
+// the visual system (Style Tile A)
+const COLOURS: [string, string][] = [["Deep lavender", "#473DAA"], ["Lavender", "#7F73DD"], ["Lavender tint", "#ECE9FB"], ["Ink", "#1C1C1E"], ["Slate", "#505359"], ["Line", "#E4E6EA"], ["Paper", "#F2F4F7"], ["White", "#FFFFFF"]]
+const TYPES: [string, string][] = [["Dental", "#789BE9"], ["Beauty", "#F49A7C"], ["Physio", "#5EC49B"], ["Health", "#EE8BAE"], ["Vision", "#EDB45C"]]
 
 const HEARD: [string, string][] = [
     ["Too many places to book", "Each provider has its own app, website or phone line, so people switch between platforms just to make one appointment."],
@@ -111,12 +121,24 @@ export default function BookingMe() {
                     </div>
                 </div>
                 <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
+                <div className="bm-process" aria-label="How the work was split">
+                    <p className="bm-process__legend"><span className="is-team">Team</span><span className="is-me">Me, independently</span></p>
+                    <ol className="bm-process__list">
+                        {PROCESS.map((p) => (
+                            <li className={"bm-process__card is-" + p.who} key={p.stage}>
+                                <p className="bm-process__stage">{p.stage}</p>
+                                <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                                {p.mine && <p className="bm-process__mine">{p.mine}</p>}
+                            </li>
+                        ))}
+                    </ol>
+                </div>
             </section>
 
             <div className="case-stack at-stack bm-stack">
                 <Caption id="problem" label="01 - Problem" heading="Booking is scattered, and time is short" body="Our team’s research question for INF 1611 at U of T was how adults book, track and manage their appointments. I wrote the user experience questions for our interview guide, ran two of the interviews, coded them, and wrote the background and methodology for our report." />
-                <div className="grid-4">
-                    {RESEARCH.map(([n, t]) => <div className="stat" key={t}><p className="t-section">{n}</p><p className="t-muted">{t}</p></div>)}
+                <div className="bm-big">
+                    {NUMBERS.map(([n, t]) => <div key={t}><p className="bm-big__n">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
                 <div className="at-sub"><h3 className="t-section">Three things kept coming up</h3></div>
                 <div className="grid-3">
@@ -128,7 +150,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Interview participants described fitting appointments into limited free time. We moved availability to the start so Owen could see which clinics had an evening slot before opening individual calendars." />
+                <Caption id="idea" label="02 - The idea" heading="Start with when, not who" body="Interview participants described fitting appointments into limited free time. We [[moved availability to the start]] so Owen could see which clinics had an evening slot before opening individual calendars." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
@@ -150,10 +172,23 @@ export default function BookingMe() {
                     <div className="ba">{STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP).map(baRow)}</div>
                 </details>
 
-                <Caption id="design" label="04 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
+                <Caption id="visual" label="04 - Visual design" heading="Calm, friendly, all in one" body="Before the redesign I set up one style tile to keep every screen consistent: [[deep lavender]] for anything you can tap, a [[soft colour for each appointment type]] so a week of bookings reads at a glance, and Plus Jakarta Sans throughout." />
+                <div className="bm-system">
+                    <div className="bm-system__card">
+                        <p className="t-meta">Colour</p>
+                        <div className="bm-swatches">{COLOURS.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
+                        <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
+                    </div>
+                    <div className="bm-system__card">
+                        <p className="t-meta">Type · Plus Jakarta Sans</p>
+                        <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={425} height={330} loading="lazy" />
+                    </div>
+                </div>
+                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Buttons, fields, cards, time slots and icons" width={1140} height={600} loading="lazy" /></figure>
+
+                <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
                 <details className="cmp-more">
                     <summary>See the full nine-screen walkthrough</summary>
-                    <p className="t-body">The availability screen shows a daytime sample range. The clinic and time screens show Owen’s evening booking.</p>
                     <div className="bm-flow">
                         {STORY.map(([title, text], i) => (
                             <div className="bm-flow__step" key={title}>
@@ -166,7 +201,7 @@ export default function BookingMe() {
                     </div>
                 </details>
 
-                <Caption id="next" label="05 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit." />
+                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit." />
             </div>
 
             <ProjectNavigation />

@@ -176,11 +176,16 @@ export function Coords() {
 /* ---------------- case study building blocks ---------------- */
 
 /** Text with blank lines turned into paragraphs and single line breaks kept. */
+/** [[words]] in a paragraph become a highlighted span */
+function highlight(line: string) {
+    return line.split(/\[\[|\]\]/).map((part, k) => (k % 2 ? <span className="hl" key={k}>{part}</span> : part))
+}
+
 export function Paras({ text }: { text: string }) {
     return (
         <>
             {text.trim().split(/\n\s*\n/).map((p, i) => (
-                <p key={i}>{p.split("\n").map((l, j) => (j ? [<br key={j} />, l] : l))}</p>
+                <p key={i}>{p.split("\n").map((l, j) => (j ? [<br key={j} />, highlight(l)] : highlight(l)))}</p>
             ))}
         </>
     )
