@@ -433,6 +433,7 @@ const albumPages = document.querySelector(".album-pages")
 const previousPage = document.querySelector("#album-prev")
 const nextPage = document.querySelector("#album-next")
 let albumPage = 0
+let returnToResult = false
 
 function renderAlbumPage() {
   const pageSize = 6
@@ -460,7 +461,8 @@ function showAlbum() {
     if (!playing) return
     clearClock()
   }
-  if (result.open) result.close()
+  returnToResult = result.open
+  if (returnToResult) result.close()
   document.querySelector("#reopen-blind-box").hidden = !boxEarned || playing || !canEarnPrize()
   document.querySelector("#album-summary").textContent = albumItems.filter(item => collected.has(item.id)).length + " of " + albumItems.length + " designs collected"
   document.querySelector("#home-progress").textContent = homeAlone.filter(item => collected.has(item.id)).length + " / " + homeAlone.length + " collected"
@@ -515,12 +517,18 @@ function showAlbum() {
 
 document.querySelector("#reopen-blind-box").addEventListener("click", () => {
   if (!boxEarned || playing) return
+  returnToResult = false
   album.close()
   renderResult(true)
   result.showModal()
 })
 
 album.addEventListener("close", () => {
+  if (returnToResult) {
+    returnToResult = false
+    result.showModal()
+    document.querySelector("#result-collection").focus()
+  }
   if (playing && !clock) startClock()
 })
 hintButton.addEventListener("click", giveHint)

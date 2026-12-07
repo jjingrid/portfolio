@@ -175,7 +175,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The idea" heading="Start with your free time" body="Work hours ruled out appointments for P4, and P6 settled for a weekend walk-in. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
+                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="Work hours ruled out appointments for P4, and P6 settled for a weekend walk-in. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
