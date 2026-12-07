@@ -1042,7 +1042,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__shortcut:nth-of-type(n) { justify-self: center; margin-top: 0; }
   .about__shortcut:nth-of-type(1), .about__shortcut:nth-of-type(2) { align-self: start; }
   .about__shortcut:nth-of-type(3), .about__shortcut:nth-of-type(4) { align-self: end; }
-  .about__folder-icon { --folder-width: clamp(96px, 9vw, 136px); transform: scale(.92); }
+  .about__folder-icon { --folder-width: clamp(96px, 9vw, 136px); transform: scale(.86); }
   /* a little up-and-down: Resume and Email stay on the text edges, the other two drift inwards */
   .about__shortcut:nth-of-type(2) { transform: translateY(56px); }
   .about__shortcut:nth-of-type(3) { transform: translateY(-56px); }
