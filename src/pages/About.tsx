@@ -16,7 +16,7 @@ export default function About() {
                     <h1 className="t-display" id="about-title">About me</h1>
                     <div className="about__body t-body">
                         <p>Hi, I’m Ingrid. I’m studying UX design in the <mark className="about__hl">Master of Information</mark> program at U of T, and I TA a web design and development course.</p>
-                        <p>Before UX, I worked in <mark className="about__hl">content and marketing</mark>, and my geography degree taught me to <mark className="about__hl">map and analyze data</mark>, which still shapes how I do research.</p>
+                        <p>Before UX, I worked in <mark className="about__hl">content and marketing</mark>, and my geography degree taught me <mark className="about__hl">data research and analysis</mark>, working with population and transportation data. That still shapes how I approach UX research.</p>
                         <p>I like <mark className="about__hl">showing people a draft early</mark>, while there’s still plenty to change. When someone points out where they got stuck, I’m happy to go back into the file and try a few more versions until it feels easier to use.</p>
                         <p>
                             A little TMI? I collect colourful, goofy socks. I’ve even gone to McDonald’s just for the Home Alone ones. My little pig{" "}
