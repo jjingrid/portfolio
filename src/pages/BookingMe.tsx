@@ -51,6 +51,8 @@ const OWEN = {
     about: "A working adult with a busy schedule. He books for after work, around 5 pm, and values quick, few-step online booking.",
     needs: ["Book appointments online", "Find appointments after 5 pm", "Book quickly and easily"],
     frustrations: ["Having to call when he’d rather book online", "Finding availability after 5 pm", "Unclear registration deadlines"],
+    habits: ["Books on the provider’s own website", "Finds providers on Google Maps or by recommendation", "Books a week or less in advance"],
+    tracking: ["Digital calendar and email notifications", "Messages providers to reschedule", "Cancels on the provider’s website"],
     quote: "I just want to book my appointments online, rather than calling! And why aren’t there any appointments after work hours?!",
 }
 
@@ -191,8 +193,12 @@ export default function BookingMe() {
                         <p className="t-muted">{OWEN.about}</p>
                         <blockquote>“{OWEN.quote}”</blockquote>
                     </div>
+                    <div className="bm-persona__lists">
                     <div><p className="t-meta">Core needs</p><ul>{OWEN.needs.map((n) => <li key={n}>{n}</li>)}</ul></div>
                     <div><p className="t-meta">Frustrations</p><ul>{OWEN.frustrations.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Habits</p><ul>{OWEN.habits.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Tracking &amp; changes</p><ul>{OWEN.tracking.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    </div>
                 </div>
                 <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
 
