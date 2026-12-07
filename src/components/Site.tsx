@@ -218,15 +218,21 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
         window.addEventListener("resize", update)
         return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update) }
     }, [items])
+    const links = items.map((item) => (
+        <a key={item.id} href={"#" + item.id} aria-current={item.id === active ? "location" : undefined}>{item.label}</a>
+    ))
+
     return (
-        <aside className="toc">
-            <p className="t-meta toc__letter" aria-hidden="true">{letter}</p>
-            <nav className="toc__items" aria-label="On this page">
-                {items.map((it) => (
-                    <a key={it.id} href={"#" + it.id} aria-current={it.id === active ? "location" : undefined}>{it.label}</a>
-                ))}
-            </nav>
-        </aside>
+        <>
+            <aside className="toc">
+                <p className="t-meta toc__letter" aria-hidden="true">{letter}</p>
+                <nav className="toc__items" aria-label="On this page">{links}</nav>
+            </aside>
+            <details className="toc-mobile">
+                <summary>On this page</summary>
+                <nav className="toc__items" aria-label="On this page">{links}</nav>
+            </details>
+        </>
     )
 }
 

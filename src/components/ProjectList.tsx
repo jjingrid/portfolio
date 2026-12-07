@@ -28,8 +28,10 @@ const covers = {
     ),
 }
 
-export default function ProjectList({ heading: Heading, selectedOnly = false }: { heading: "h2" | "h3"; selectedOnly?: boolean }) {
-    const projects = selectedOnly ? PROJECTS.filter((project) => project.selected) : PROJECTS
+export default function ProjectList({ heading: Heading, selectedOnly = false, playableOnly = false }: { heading: "h2" | "h3"; selectedOnly?: boolean; playableOnly?: boolean }) {
+    const projects = PROJECTS.filter((project) =>
+        (!selectedOnly || project.selected) && (!playableOnly || "playable" in project),
+    )
     return (
         <div className="selected__list">
             {projects.map((project, index) => (

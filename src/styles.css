@@ -189,6 +189,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .case__decor { position: absolute; top: 0; right: 0; pointer-events: none; z-index: 0; }
 .case__layout { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 64px; padding: 32px 64px 112px 24px; }
 .toc { position: sticky; top: calc(var(--site-bar-height) + 32px); flex: none; width: 180px; display: flex; flex-direction: column; gap: 20px; }
+.toc-mobile { display: none; }
 .toc__letter { visibility: hidden; }
 .toc__items { display: flex; flex-direction: column; gap: 12px; padding-left: 14px; }
 .toc__items a { position: relative; font-size: 16px; line-height: 1.55; color: var(--muted); transition: color 0.2s var(--ease); }
@@ -448,6 +449,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 1199.98px) {
   .case__layout { padding: 24px 80px 96px; }
   .toc { display: none; }
+  .case__layout { flex-direction: column; gap: 24px; }
+  .case__content { width: 100%; }
+  .toc-mobile { display: block; width: 100%; border-block: 1px solid var(--line); }
+  .toc-mobile summary { padding-block: 12px; font-weight: 600; cursor: pointer; }
+  .toc-mobile .toc__items { gap: 0; padding-bottom: 8px; }
+  .toc-mobile .toc__items a { padding-block: 10px; }
   .phones { gap: 32px; }
 }
 @media (max-width: 809.98px) {
