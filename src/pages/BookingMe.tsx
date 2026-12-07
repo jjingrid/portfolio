@@ -155,7 +155,7 @@ export default function BookingMe() {
                 <Caption id="problem" label="01 - Problem" heading="Nothing connects your calendar to a clinic’s" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
                 <div className="bm-gap">
                     <div><p className="t-meta">Calendars</p><p className="t-title">Know when you’re free</p><p className="t-muted">Apple Calendar, Outlook, Cozi, paper planners</p></div>
-                    <p className="bm-gap__none" aria-label="No link between them">No link</p>
+                    <p className="bm-gap__none" aria-label="No link between them"><span aria-hidden="true">←</span>No link<span aria-hidden="true">→</span></p>
                     <div><p className="t-meta">Booking tools</p><p className="t-title">Know when the provider is open</p><p className="t-muted">Fresha, Vagaro, Jane App, ServiceOntario, phone calls</p></div>
                 </div>
                 <div className="bm-big">
