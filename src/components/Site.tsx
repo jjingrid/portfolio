@@ -147,6 +147,13 @@ export function SiteFooter() {
     return (
         <footer className="site-footer">
             <span>© 2026 Yuezhou Ingrid Jiang</span>
+            <nav className="site-footer__links" aria-label="Contact">
+                <a href={LINKS.email}>Email</a>
+                <span aria-hidden="true">·</span>
+                <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+                <span aria-hidden="true">·</span>
+                <a href={LINKS.resume} target="_blank" rel="noopener">Resume</a>
+            </nav>
             <span>Toronto, Canada</span>
         </footer>
     )
