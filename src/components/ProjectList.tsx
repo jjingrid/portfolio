@@ -17,8 +17,7 @@ const covers = {
     ),
     "/work/onebook": <OneBookCover />,
     "/work/twin-paths-of-fate": (
-        <div className="work-row__cover work-row__cover--pending">
-        </div>
+        <div className="work-row__cover work-row__cover--twin" role="img" aria-label="Twin Paths of Fate box and game board" style={{ backgroundImage: `url(${img("8mGLnw5ciliqR5nMeeomAsdY8jM.png")})` }} />
     ),
     "/sock-goblin": (
         <div className="work-row__cover work-row__cover--sock-goblin">

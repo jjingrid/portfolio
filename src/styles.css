@@ -1032,3 +1032,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .work-row__more:hover span::before { content: ""; position: absolute; inset: -3px -8px; border: 1px solid #e9a5ba; border-radius: 999px; pointer-events: none; }
 }
 .obc__p.obc__dev { aspect-ratio: auto; height: auto; }
+/* Twin Paths card: the box and board, same image as the case study opening */
+.work-row__cover--twin { background-color: #120f0a; background-size: cover; background-position: 52% 55%; }
