@@ -8,7 +8,7 @@ const before = (n: number) => "/assets/booking/step-" + n + "-before.jpg"
 const TOC = [
     { id: "overview", label: "Overview" },
     { id: "problem", label: "Problem" },
-    { id: "idea", label: "The idea" },
+    { id: "idea", label: "The solution" },
     { id: "testing", label: "Testing & redesign" },
     { id: "visual", label: "Visual design" },
     { id: "design", label: "Booking walkthrough" },
