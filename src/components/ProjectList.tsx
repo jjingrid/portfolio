@@ -36,7 +36,7 @@ export default function ProjectList({ heading: Heading, selectedOnly = false }: 
                 <article className={index % 2 ? "work-row work-row--reverse" : "work-row"} key={project.path}>
                     {covers[project.path]}
                     <div className="work-row__body">
-                        <Heading className="work-row__title">{project.title}</Heading>
+                        <Heading className="work-row__title">{project.title}{"inProgress" in project && <span className="work-row__wip"><span aria-hidden="true" />In progress</span>}</Heading>
                         <p className="work-row__desc">{project.description}</p>
                         <div className="tags">
                             {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}

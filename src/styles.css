@@ -996,3 +996,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bm-persona { grid-template-columns: 1fr; gap: 18px; }
 }
 .bm-persona__img { display: block; width: 96px; height: auto; margin-bottom: 16px; }
+/* small "In progress" marker next to a project title */
+.work-row__wip { display: inline-flex; align-items: center; gap: 7px; margin-left: 14px; vertical-align: middle; font-family: var(--body, inherit); font-size: 14px; font-weight: 400; letter-spacing: 0; color: #6f6b64; }
+.work-row__wip span { width: 8px; height: 8px; border-radius: 50%; background: #5b4cc4; box-shadow: 0 0 0 3px rgba(91, 76, 196, .18); }
