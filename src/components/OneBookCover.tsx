@@ -25,10 +25,10 @@ export default function OneBookCover({ poster = false }: { poster?: boolean }) {
     return (
         <div ref={ref} className={"work-row__cover work-row__cover--onebook" + (poster ? " obc--poster" : "")} role="img" aria-label="OneBook: picking the hours you’re free">
             {poster && <p className="obc__line">Start with<br />when.</p>}
-            <div className="obc__row">
-                {[1, 2].map((n) => <img key={n} className="obc__flat" src={side(n)} alt="" width={402} height={874} loading="lazy" />)}
-                <div className="obc__phone"><Phone item={FREE_TIME} on={on} alt="" /></div>
-                {[4, 7].map((n) => <img key={n} className="obc__flat" src={side(n)} alt="" width={402} height={874} loading="lazy" />)}
+            <div className="obc__trio">
+                <img className="obc__p obc__p--1" src={side(1)} alt="" width={402} height={874} loading="lazy" />
+                <div className="obc__p obc__p--2 obc__phone"><Phone item={FREE_TIME} on={on} alt="" /></div>
+                <img className="obc__p obc__p--3" src={side(9)} alt="" width={402} height={874} loading="lazy" />
             </div>
         </div>
     )

@@ -45,6 +45,13 @@ const HEARD: [string, string][] = [
     ["Time is the scarce part", "People have very little free time, so picking their own available slot matters more than picking a provider."],
 ]
 
+// each finding, and the design decision that answers it: [finding no., decision, screen]
+const ANSWERS: [number, string, string, number][] = [
+    [1, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
+    [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
+    [3, "Start with your free time", "You say when you’re free first; clinics and times are filtered to fit.", 3],
+]
+
 // the screens that carry the idea, with the part each one is about
 const anim = (name: string) => "/assets/booking/anim-" + name + ".webp"
 const KEY: KeyScreen[] = [
@@ -142,10 +149,23 @@ export default function BookingMe() {
                 </div>
                 <div className="at-sub"><h3 className="t-section">Three things kept coming up</h3></div>
                 <div className="grid-3">
-                    {HEARD.map(([title, text]) => (
+                    {HEARD.map(([title, text], i) => (
                         <div className="card" key={title}>
+                            <p className="bm-num">{String(i + 1).padStart(2, "0")}</p>
                             <p className="t-title">{title}</p>
                             <p className="t-muted">{text}</p>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="at-sub"><h3 className="t-section">From findings to design</h3></div>
+                <div className="bm-answers">
+                    {ANSWERS.map(([f, title, text, n]) => (
+                        <div className="bm-answers__row" key={title}>
+                            <p className="bm-answers__from"><span className="bm-num">{String(f).padStart(2, "0")}</span>{HEARD[f - 1][0]}</p>
+                            <span className="bm-answers__arrow" aria-hidden="true">→</span>
+                            <div className="bm-answers__to"><p className="t-title">{title}</p><p className="t-muted">{text}</p></div>
+                            <img className="bm-answers__shot" src={screen(n)} alt={title + " screen"} width={402} height={874} loading="lazy" />
                         </div>
                     ))}
                 </div>
