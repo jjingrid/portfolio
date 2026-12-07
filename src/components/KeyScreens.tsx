@@ -10,6 +10,13 @@ export type KeyScreen = { label: string; title: string; text: string; frames: Ke
 
 const HOLD = 900, TAP_GAP = 650, AFTER_TAP = 380, END_HOLD = 2600
 
+/** how long one play-through of a screen takes, in ms */
+function runLength(item: KeyScreen) {
+    let t = HOLD
+    item.frames.slice(0, -1).forEach((f) => { t += Math.max(0, (f.taps?.length ?? 0) - 1) * TAP_GAP + AFTER_TAP + HOLD })
+    return t + END_HOLD - HOLD
+}
+
 /** frame index and current tap, looping while `on` */
 function usePlayback(item: KeyScreen, on: boolean) {
     const [frame, setFrame] = React.useState(on ? 0 : item.frames.length - 1)
@@ -70,6 +77,15 @@ export default function KeyScreens({ items }: { items: KeyScreen[] }) {
         refs.current.forEach((el) => el && io.observe(el))
         return () => io.disconnect()
     }, [])
+    // when several phones are on screen, they take turns instead of playing at once
+    const visible = [...active].sort((a, b) => a - b)
+    const [turn, setTurn] = React.useState(0)
+    const playing = visible.length ? visible[turn % visible.length] : -1
+    React.useEffect(() => {
+        if (playing < 0 || visible.length < 2) return
+        const timer = window.setTimeout(() => setTurn((x) => x + 1), runLength(items[playing]) - 60)
+        return () => clearTimeout(timer)
+    }, [playing, turn, visible.join()])
     return (
         <div className="ks">
             {items.map((item, i) => (
@@ -79,7 +95,7 @@ export default function KeyScreens({ items }: { items: KeyScreen[] }) {
                         <h3 className="t-section">{item.title}</h3>
                         <p className="t-body">{item.text}</p>
                     </div>
-                    <div className="ks__phone"><Phone item={item} on={active.includes(i)} alt={item.label + " screen"} /></div>
+                    <div className="ks__phone"><Phone item={item} on={i === playing} alt={item.label + " screen"} /></div>
                 </section>
             ))}
         </div>
