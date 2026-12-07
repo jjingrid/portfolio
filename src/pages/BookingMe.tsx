@@ -122,7 +122,7 @@ export default function BookingMe() {
             <section className="case-head" id="overview">
                 <div className="at-intro">
                     <div className="at-intro__text">
-                        <p className="t-meta">UX Research &amp; Design · INF 1611 · Fall 2026</p>
+                        <p className="t-meta">UX Research &amp; Design · School Project · Fall 2026</p>
                         <h1 className="case-title">OneBook</h1>
                         <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
