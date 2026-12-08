@@ -252,7 +252,7 @@ export default function BookingMe() {
                         <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={480} height={313} loading="lazy" />
                     </div>
                 </div>
-                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Components library: buttons, fields and controls, selection states, time slots, range picker, cards, info and contact rows, progress and bottom bar, icons" width={1308} height={1322} loading="lazy" /></figure>
+                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Components library: buttons, fields and controls, selection states, time slots, range picker, cards, info and contact rows, progress and bottom bar, icons" width={1264} height={1278} loading="lazy" /></figure>
                 <div className="bm-rules">
                     {RULES.map(([title, items]) => (
                         <div className="bm-rules__card" key={title}>
