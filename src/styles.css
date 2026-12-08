@@ -1048,3 +1048,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .about__shortcuts { grid-template-areas: "resume linkedin" "work email"; gap: 28px 12px; justify-self: start; }
   .about__shortcut:nth-of-type(2), .about__shortcut:nth-of-type(4) { margin-top: 24px; }
 }
+/* OneBook visual design: swatch roles, layout + accessibility rules */
+.bm-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bm-swatches--types { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 10px; }
+.bm-system__sub { margin: 24px 0 0 !important; }
+.bm-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bm-rules__card { padding: 22px; border-radius: 10px; background: #f2f4f7; }
+.bm-rules__card .t-meta { margin: 0 0 12px; }
+.bm-rules__card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.bm-rules__card li { position: relative; padding-left: 14px; }
+.bm-rules__card li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #7f73dd; }
+@media (max-width: 719.98px) { .bm-rules { grid-template-columns: 1fr; } .bm-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bm-swatches span { aspect-ratio: 2.6; }
+.bm-swatches--types span { aspect-ratio: 1.8; }
