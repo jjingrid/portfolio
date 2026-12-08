@@ -67,8 +67,8 @@ const anim = (name: string) => "/assets/booking/anim-" + name + ".webp"
 const KEY: KeyScreen[] = [
     {
         label: "Choose a clinic", title: "Only clinics that fit",
-        text: "Restore has three openings between 5 and 8 pm. Showing the count lets Owen compare clinics before opening another calendar. The map pins use the same names as the list.",
-        frames: [{ src: anim("clinic-0"), taps: [[50, 65.5]] }, { src: screen(4) }],
+        text: "Restore has three openings between 5 and 8 pm. Showing the count lets Owen compare clinics before opening another calendar. The map pins carry the same names and counts as the list.",
+        frames: [{ src: anim("clinic-0"), taps: [[50, 69.2]] }, { src: screen(4) }],
     },
     {
         label: "Choose a time", title: "Times inside your window",
@@ -80,14 +80,14 @@ const KEY: KeyScreen[] = [
 // the 9 screens we changed after testing: [name, what testers ran into, what changed]
 const STEPS: [string, string, string][] = [
     ["Home", "Testers couldn’t tell if the calendar showed open slots or their own bookings.", "A labelled week of your bookings, with the next appointment big at the top."],
-    ["Appointment type", "Five identical grey cards tired people out early.", "Short rows with examples you can scan, and “Step 1 of 7” from the start."],
+    ["Appointment type", "Five identical grey cards tired people out early.", "Short rows with examples you can scan, and “Step 1 of 6” from the start."],
     ["Your free time", "“Why pick a time twice?” and no clear selected day.", "Choose a day and mark the hours you’re free. The button repeats that range. The specific appointment time comes later."],
-    ["Choose a clinic", "People tapped a pin, then the list, to check they matched.", "Pins named like the list, and how many times fit your hours."],
-    ["Clinic details", "Continue got lost next to Call, Text and Email.", "One “Book” button; contact options became small links."],
-    ["Select a service", "Long, dense cards when people were already tired.", "One short card per service: price, length and one plain line."],
+    ["Choose a clinic", "People tapped a pin, then the list, to check they matched.", "A real map whose pins carry the same names as the list, plus how many times fit your hours."],
+    ["Clinic details", "Continue got lost next to Call, Text and Email.", "One “Book” button with your window and open times beside it; Call, Text and Email moved into a Contact sheet."],
+    ["Select a service", "Long, dense cards when people were already tired.", "One short card per service: price, length and one plain line, with a “Not sure which one?” link."],
     ["Choose a time", "Taken times looked disabled and nothing looked selected.", "One list: fully booked times crossed out, your free time shown on top."],
-    ["Review booking", "Everything had the same weight.", "One card, every Edit jumps straight back, a clear cancellation deadline."],
-    ["Booking confirmed", "Two big buttons competed for attention.", "The time is the biggest thing on screen, with one main button."],
+    ["Review booking", "Everything had the same weight.", "One card with the clinic photo, an Edit beside every detail, and a clear cancellation deadline."],
+    ["Booking confirmed", "Two big buttons competed for attention.", "The time is the biggest thing on screen, with the free-cancellation date and one main button."],
 ]
 
 // Owen books a physio visit, every screen: [title, what happens] — screen n = index + 1
@@ -96,7 +96,7 @@ const STORY: [string, string][] = [
     ["Pick a type", "Physiotherapy."],
     ["Say when he’s free", "Thursday, 5 to 8 pm."],
     ["Pick a clinic", "Each clinic shows how many times fit."],
-    ["Check the clinic", "Details, then one Book button."],
+    ["Check the clinic", "Details, contact in a sheet, then Book."],
     ["Pick a service", "Initial assessment, $90."],
     ["Choose a time", "Only times in his window. He takes 6:15."],
     ["Review", "One card, then Confirm booking."],
