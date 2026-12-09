@@ -295,7 +295,7 @@ export default function BookingMe() {
                     <p className="t-body">Plus Jakarta Sans: rounded, friendly and very readable at small sizes. One family for everything.</p>
                 </div>
                 <div className="bm-type">
-                    <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><p className="bm-type__aa" aria-hidden="true">Aa</p></div>
+                    <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><p className="bm-type__aa" aria-hidden="true">Aa</p><p className="bm-type__dot" aria-hidden="true">Aa</p></div>
                     <div className="bm-type__specs">
                         <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}</p><p className="bm-type__sample bm-type__abc" style={{ fontWeight: w }}>{ALPHABET}</p></div>)}</div>
                         <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
