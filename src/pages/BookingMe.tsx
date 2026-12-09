@@ -37,8 +37,19 @@ const PROCESS: { stage: string; who: "team" | "me"; items: string[] }[] = [
 
 // the visual system (Style Tile A)
 // from Style Tile A: [name, hex, where it's used]
-const COLOURS: [string, string][] = [["Deep lavender", "#473DAA"], ["Lavender", "#7F73DD"], ["Lavender tint", "#ECE9FB"], ["Ink", "#1C1C1E"], ["Slate", "#505359"], ["Line", "#E4E6EA"], ["Paper", "#F2F4F7"], ["White", "#FFFFFF"]]
-const TYPES: [string, string][] = [["Dental", "#789BE9"], ["Beauty", "#F49A7C"], ["Physio", "#5EC49B"], ["Health", "#EE8BAE"], ["Vision", "#EDB45C"]]
+// colour palette: [use, name, hex, dark text on a light tile]
+const COLOURS: [string, string, string, boolean][] = [
+    ["Buttons · selected · links", "Primary", "#473DAA", false],
+    ["Progress · toggle", "Lavender", "#7F73DD", false],
+    ["Main text", "Ink", "#1C1C1E", false],
+    ["Secondary text", "Slate", "#505359", false],
+    ["Selected background", "Lavender tint", "#ECE9FB", true],
+    ["Dividers · borders", "Line", "#E4E6EA", true],
+    ["App background", "Paper", "#F2F4F7", true],
+    ["Cards · sheets", "White", "#FFFFFF", true],
+    ["Ratings only", "Star", "#C18630", false],
+]
+const TYPES: [string, string][] = [["Dental", "#6A90E5"], ["Beauty", "#DE7552"], ["Physio", "#3BA378"], ["Health", "#DE6D99"], ["Vision", "#C1862A"]]
 
 // three findings from our research report
 const HEARD: [string, string][] = [
@@ -236,16 +247,25 @@ export default function BookingMe() {
                     <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
                         <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
-                        <p>The style tile below shows the appointment colours, deep lavender for primary actions and the Plus Jakarta Sans type scale.</p>
+                        <p>The palette below shows where each colour is used, the category colours and the Plus Jakarta Sans type scale.</p>
                     </figcaption>
                     <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
-                <div className="bm-system">
-                    <div className="bm-system__card">
-                        <p className="t-meta">Colour</p>
-                        <div className="bm-swatches">{COLOURS.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
-                        <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
-                    </div>
+                <div className="at-sub">
+                    <h3 className="t-section">Colour palette</h3>
+                    <p className="t-body">Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
+                </div>
+                <div className="bm-palette">
+                    {COLOURS.map(([use, name, hex, light], i) => (
+                        <div key={name} className={"bm-palette__tile" + (i === 0 ? " bm-palette__tile--main" : "") + (light ? " is-light" : "")} style={{ background: hex }}>
+                            <p className="bm-palette__use">{use}</p>
+                            <p className="bm-palette__name">{name}<small>{hex}</small></p>
+                        </div>
+                    ))}
+                </div>
+                <p className="t-muted bm-palette__note">Category icons (only the small icon is coloured, cards stay white)</p>
+                <div className="bm-palette__cats">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<small>{c}</small></p></div>)}</div>
+                <div className="bm-system bm-system--type">
                     <div className="bm-system__card">
                         <p className="t-meta">Type · Plus Jakarta Sans</p>
                         <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={425} height={330} loading="lazy" />
