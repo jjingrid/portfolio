@@ -61,6 +61,7 @@ const OWEN = {
 const ANSWERS: [number, string, string, number][] = [
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
+    [2, "Bookings land in your calendar", "Every booking is added to your own calendar and updates if you reschedule or cancel.", 9],
 ]
 
 // the screens that carry the idea, with the part each one is about
@@ -88,7 +89,7 @@ const STEPS: [string, string, string][] = [
     ["Select a service", "Long, dense cards when people were already tired.", "One short card per service: price, length and one plain line, with a “Not sure which one?” link."],
     ["Choose a time", "Taken times looked disabled and nothing looked selected.", "One list: fully booked times crossed out, your free time shown on top."],
     ["Review booking", "Everything had the same weight.", "One card with the clinic photo, an Edit beside every detail, and a clear cancellation deadline."],
-    ["Booking confirmed", "Two big buttons competed for attention.", "The time is the biggest thing on screen, with the free-cancellation date and one main button."],
+    ["Booking confirmed", "Two big buttons competed for attention.", "The time is the biggest thing on screen. The visit goes into your own calendar automatically and updates if you reschedule or cancel."],
 ]
 
 // Owen books a physio visit, every screen: [title, what happens] — screen n = index + 1
@@ -101,7 +102,7 @@ const STORY: [string, string][] = [
     ["Pick a service", "Initial assessment, $90."],
     ["Choose a time", "Only times in his window. He takes 6:15."],
     ["Review", "One card, then Confirm booking."],
-    ["Booked", "The time is the first thing he sees."],
+    ["Booked", "The visit is added to his calendar automatically."],
     ["Back home", "The physio visit is in his week, marked New."],
 ]
 
@@ -177,7 +178,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars." />
+                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars. After booking, the visit is [[added to his own calendar]] and updates if he reschedules, so booking and calendar stay linked." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
@@ -262,7 +263,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit." />
+                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit. Next, the app could read your calendar to fill in your free time, so you don’t pick hours by hand." />
             </div>
 
             <ProjectNavigation />
