@@ -219,7 +219,21 @@ function Toc({ letter, items }: { letter: string; items: TocItem[] }) {
         return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update) }
     }, [items])
     const links = items.map((item) => (
-        <a key={item.id} href={"#" + item.id} aria-current={item.id === active ? "location" : undefined}>{item.label}</a>
+        <a
+            key={item.id}
+            href={"#" + item.id}
+            aria-current={item.id === active ? "location" : undefined}
+            onClick={(event) => {
+                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                const section = document.getElementById(item.id)
+                if (!section) return
+                const destination = section.querySelector<HTMLElement>("h1, h2, h3") ?? section
+                if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1
+                destination.focus({ preventScroll: true })
+            }}
+        >
+            {item.label}
+        </a>
     ))
 
     return (
