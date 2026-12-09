@@ -136,14 +136,14 @@ function baRow(i: number) {
 // the app's typeface, loaded only on this page for the typography specimen
 const JAKARTA = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
 
-// type scale: [style name, spec, sample, size, weight, caps]
-const SCALE: [string, string, string, number, number, boolean][] = [
-    ["Display", "34 · ExtraBold", "10:00 – 10:45 am", 34, 800, false],
-    ["Title", "26 · ExtraBold", "Choose a time", 26, 800, false],
-    ["Heading", "17 · Bold", "About this clinic", 17, 700, false],
-    ["Body", "15 · Medium", "Sports injuries, back pain, mobility", 15, 500, false],
-    ["Small", "13 · Medium", "Bloor Dental · 45 min", 13, 500, false],
-    ["Label", "12 · Bold, caps", "Step 3 of 6 · Clinic", 12, 700, true],
+// type scale: [style name, spec, sample, size, weight, caps, where it is used]
+const SCALE: [string, string, string, number, number, boolean, string][] = [
+    ["Display", "34 · ExtraBold", "10:00 – 10:45 am", 34, 800, false, "Big times on Home and the booked screen"],
+    ["Title", "26 · ExtraBold", "Choose a time", 26, 800, false, "One title per screen"],
+    ["Heading", "17 · Bold", "About this clinic", 17, 700, false, "Section headings and card names"],
+    ["Body", "15 · Medium", "Sports injuries, back pain, mobility", 15, 500, false, "Main text and buttons"],
+    ["Small", "13 · Medium", "Bloor Dental · 45 min", 13, 500, false, "Details under a name or time"],
+    ["Label", "12 · Bold, caps", "Step 3 of 6 · Clinic", 12, 700, true, "Step labels above the progress bar"],
 ]
 const WEIGHTS: [string, number][] = [["Regular", 400], ["Medium", 500], ["Bold", 700], ["ExtraBold", 800]]
 const PHOTOS: [string, string][] = [["photo-treatment", "Treatment room"], ["photo-dental", "Dental room"], ["photo-map", "Map"]]
@@ -298,7 +298,7 @@ export default function BookingMe() {
                     <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><p className="bm-type__aa" aria-hidden="true">Aa</p></div>
                     <div className="bm-type__specs">
                         <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}</p><p className="bm-type__sample bm-type__abc" style={{ fontWeight: w }}>{ALPHABET}</p></div>)}</div>
-                        <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
+                        <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps, use]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p><p className="bm-type__use">{use}</p></div>)}</div>
                     </div>
                 </div>
                 <details className="cmp-more bm-more">
