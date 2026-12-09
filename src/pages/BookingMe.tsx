@@ -276,7 +276,7 @@ export default function BookingMe() {
                     </figcaption>
                     <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
-                <div className="at-sub">
+                <div className="at-sub bm-sub">
                     <h3 className="t-section">Colour palette</h3>
                     <p className="t-body">Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
                 </div>
@@ -290,7 +290,7 @@ export default function BookingMe() {
                 </div>
                 <p className="t-muted bm-palette__note">Category icons (only the small icon is coloured, cards stay white)</p>
                 <div className="bm-palette__cats">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<small>{c}</small></p></div>)}</div>
-                <div className="at-sub">
+                <div className="at-sub bm-sub">
                     <h3 className="t-section">Typography</h3>
                     <p className="t-body">Plus Jakarta Sans: rounded, friendly and very readable at small sizes. One family for everything.</p>
                 </div>
@@ -303,19 +303,19 @@ export default function BookingMe() {
                 </div>
                 <details className="cmp-more bm-more">
                     <summary>See the components, photography and layout rules</summary>
-                    <div className="at-sub">
+                    <div className="at-sub bm-sub">
                         <h3 className="t-section">Components library</h3>
                         <p className="t-body">Every piece below is taken from the final prototype, with its states. One main button per screen; everything else is lighter.</p>
                     </div>
                     <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Buttons, fields and controls, selection states, time slots, range picker, cards, info rows, progress bar and icons" width={1260} height={1274} loading="lazy" /></figure>
-                    <div className="at-sub">
+                    <div className="at-sub bm-sub">
                         <h3 className="t-section">Photography</h3>
                         <p className="t-body">Real, bright clinic rooms in natural light. Text on a photo always sits on a dark fade so it stays readable.</p>
                     </div>
                     <div className="bm-photos">
                         {PHOTOS.map(([src, cap]) => <figure key={src}><img src={"/assets/booking/system/" + src + ".webp"} alt={cap} width={392} height={260} loading="lazy" /><figcaption>{cap}</figcaption></figure>)}
                     </div>
-                    <div className="at-sub"><h3 className="t-section">Layout &amp; accessibility</h3></div>
+                    <div className="at-sub bm-sub"><h3 className="t-section">Layout &amp; accessibility</h3></div>
                     <div className="bm-rules2">
                         {RULES.map(([h, items]) => <div key={h}><p className="t-meta">{h}</p><ul>{items.map((r) => <li key={r}>{r}</li>)}</ul></div>)}
                     </div>

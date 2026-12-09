@@ -1122,3 +1122,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bm-photos, .bm-rules2 { grid-template-columns: 1fr; }
 }
 .bm-more > summary + .at-sub { margin-top: 0; }
+.bm-sub .t-section { font-size: 22px; letter-spacing: -0.02em; }
+.bm-sub .t-body { font-size: 15px; }
