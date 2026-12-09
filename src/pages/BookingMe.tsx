@@ -221,13 +221,17 @@ export default function BookingMe() {
                         </div>
                     ))}
                 </div>
-                <figure className="bm-cal">
-                    <img src="/assets/booking/step-3-calendar.webp" alt="Set your free time with a connected calendar: busy hours from 9 am to 5 pm are crossed out" width={402} height={874} loading="lazy" />
-                    <figcaption>
-                        <p className="t-title">Your calendar fills in your free time</p>
-                        <p className="t-muted">With a calendar connected, the hours you’re busy are crossed out, so Owen only picks from the evening he actually has free.</p>
-                    </figcaption>
-                </figure>
+                <div className="bm-link" aria-label="How OneBook links your calendar and your bookings">
+                    <figure>
+                        <img src="/assets/booking/step-3-calendar.webp" alt="Set your free time with a connected calendar: busy hours from 9 am to 5 pm are crossed out" width={402} height={874} loading="lazy" />
+                        <figcaption><p className="t-meta">Before booking</p><p className="t-title">Reads when you’re busy</p><p className="t-muted">Busy hours are crossed out, so Owen picks from the evening he has free.</p></figcaption>
+                    </figure>
+                    <p className="bm-gap__none bm-link__mid"><span aria-hidden="true">←</span>Linked<span aria-hidden="true">→</span></p>
+                    <figure>
+                        <img src={screen(9)} alt="Booking confirmed: added to your Apple Calendar" width={402} height={874} loading="lazy" />
+                        <figcaption><p className="t-meta">After booking</p><p className="t-title">Adds the visit</p><p className="t-muted">The appointment goes into his calendar and updates if he reschedules.</p></figcaption>
+                    </figure>
+                </div>
 
                 <div className="bm-persona">
                     <div className="bm-persona__head">
