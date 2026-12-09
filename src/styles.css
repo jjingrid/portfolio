@@ -1094,8 +1094,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-type__weights, .bm-type__scale { display: flex; flex-direction: column; }
 .bm-type__weights { gap: 26px; margin-bottom: 52px; }
 .bm-type__scale { gap: 18px; }
-.bm-type__scale .bm-type__row { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 200px); }
-.bm-type__use { font-size: 13px; color: #6f6b64; line-height: 1.4; }
 .bm-type__row { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; gap: 12px; }
 .bm-type__name { font-size: 14px; font-weight: 500; display: flex; flex-direction: column; }
 .bm-type__name small { font-size: 11px; color: #6f6b64; margin-top: 2px; }
@@ -1108,7 +1106,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bm-type__weights { margin-bottom: 36px; }
   .bm-type__scale .bm-type__sample { font-size: calc(var(--s) * .82); }
   .bm-type__scale .bm-type__row { grid-template-columns: 96px minmax(0, 1fr); }
-  .bm-type__use { display: none; }
 }
 
 /* OneBook: style tile extras inside the fold */
