@@ -1090,7 +1090,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-type { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2fr); gap: 40px; font-family: "Plus Jakarta Sans", var(--sans, sans-serif); color: #1c1c1e; }
 .bm-type p { margin: 0; }
 .bm-type__family { font-size: 22px; font-weight: 500; }
-.bm-type__aa { font-size: clamp(110px, 13vw, 170px); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: #2a2a2c; margin-top: 30px !important; }
+.bm-type__aa { width: clamp(180px, 19vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #473daa; color: #fff; display: grid; place-items: center; font-size: clamp(80px, 8.4vw, 112px); font-weight: 800; line-height: 1; letter-spacing: -.03em; margin-top: 30px !important; padding-bottom: .06em; }
 .bm-type__weights, .bm-type__scale { display: flex; flex-direction: column; }
 .bm-type__weights { gap: 26px; margin-bottom: 52px; }
 .bm-type__scale { gap: 18px; }
