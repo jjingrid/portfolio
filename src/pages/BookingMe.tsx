@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import PhoneTrio from "../components/PhoneTrio"
 import KeyScreens, { type KeyScreen } from "../components/KeyScreens"
 import { ProjectNavigation, CaseLayout, Caption, Info } from "../components/Site"
@@ -132,7 +133,31 @@ function baRow(i: number) {
     )
 }
 
+// the app's typeface, loaded only on this page for the typography specimen
+const JAKARTA = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+
+// type scale: [style name, spec, sample, size, weight, caps]
+const SCALE: [string, string, string, number, number, boolean][] = [
+    ["Display", "34 · ExtraBold", "10:00 – 10:45 am", 34, 800, false],
+    ["Title", "26 · ExtraBold", "Choose a time", 26, 800, false],
+    ["Heading", "17 · Bold", "About this clinic", 17, 700, false],
+    ["Body", "15 · Medium", "Sports injuries, back pain, mobility", 15, 500, false],
+    ["Small", "13 · Medium", "Bloor Dental · 45 min", 13, 500, false],
+    ["Label", "12 · Bold, caps", "Step 3 of 6 · Clinic", 12, 700, true],
+]
+const WEIGHTS: [string, number][] = [["Regular", 400], ["Medium", 500], ["Bold", 700], ["ExtraBold", 800]]
+const PHOTOS: [string, string][] = [["photo-treatment", "Treatment room"], ["photo-dental", "Dental room"], ["photo-map", "Map"]]
+const RULES: [string, string[]][] = [
+    ["Layout, alignment and spacing", ["24 px side margins on every screen", "8-pt spacing: 4, 8, 12, 16, 24, 32", "Everything left-aligned to one edge", "Grey page, white cards, 20 px corners", "One main button, pinned to the bottom", "Step label and progress at the top of each booking step"]],
+    ["Accessibility rules", ["Tap targets at least 44 × 44 pt, 12 px apart", "Body text 14–17, small text 13, never under 12", "Text contrast at least 4.5:1, icons at least 3:1", "Purple only for actions, selection and progress", "Selected = colour + filled circle, never colour alone", "Text on photos always sits on a dark fade"]],
+]
+const ALPHABET = "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz"
+
 export default function BookingMe() {
+    useEffect(() => {
+        if (document.querySelector(`link[href="${JAKARTA}"]`)) return
+        const l = document.createElement("link"); l.rel = "stylesheet"; l.href = JAKARTA; document.head.appendChild(l)
+    }, [])
     return (
         <CaseLayout letter="O" toc={TOC}>
             <section className="case-head" id="overview">
@@ -265,13 +290,36 @@ export default function BookingMe() {
                 </div>
                 <p className="t-muted bm-palette__note">Category icons (only the small icon is coloured, cards stay white)</p>
                 <div className="bm-palette__cats">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<small>{c}</small></p></div>)}</div>
-                <div className="bm-system bm-system--type">
-                    <div className="bm-system__card">
-                        <p className="t-meta">Type · Plus Jakarta Sans</p>
-                        <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={425} height={330} loading="lazy" />
+                <div className="at-sub">
+                    <h3 className="t-section">Typography</h3>
+                    <p className="t-body">Plus Jakarta Sans: rounded, friendly and very readable at small sizes. One family for everything.</p>
+                </div>
+                <div className="bm-type">
+                    <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><p className="bm-type__aa" aria-hidden="true">Aa</p></div>
+                    <div className="bm-type__specs">
+                        <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}</p><p className="bm-type__sample bm-type__abc" style={{ fontWeight: w }}>{ALPHABET}</p></div>)}</div>
+                        <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
                     </div>
                 </div>
-                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Buttons, fields, cards, time slots and icons" width={1140} height={600} loading="lazy" /></figure>
+                <details className="cmp-more bm-more">
+                    <summary>See the components, photography and layout rules</summary>
+                    <div className="at-sub">
+                        <h3 className="t-section">Components library</h3>
+                        <p className="t-body">Every piece below is taken from the final prototype, with its states. One main button per screen; everything else is lighter.</p>
+                    </div>
+                    <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Buttons, fields and controls, selection states, time slots, range picker, cards, info rows, progress bar and icons" width={1260} height={1274} loading="lazy" /></figure>
+                    <div className="at-sub">
+                        <h3 className="t-section">Photography</h3>
+                        <p className="t-body">Real, bright clinic rooms in natural light. Text on a photo always sits on a dark fade so it stays readable.</p>
+                    </div>
+                    <div className="bm-photos">
+                        {PHOTOS.map(([src, cap]) => <figure key={src}><img src={"/assets/booking/system/" + src + ".webp"} alt={cap} width={392} height={260} loading="lazy" /><figcaption>{cap}</figcaption></figure>)}
+                    </div>
+                    <div className="at-sub"><h3 className="t-section">Layout &amp; accessibility</h3></div>
+                    <div className="bm-rules2">
+                        {RULES.map(([h, items]) => <div key={h}><p className="t-meta">{h}</p><ul>{items.map((r) => <li key={r}>{r}</li>)}</ul></div>)}
+                    </div>
+                </details>
 
                 <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
                 <div className="bm-flow">
