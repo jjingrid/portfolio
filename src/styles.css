@@ -1132,3 +1132,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-sub .t-section { font-size: 22px; letter-spacing: -0.02em; }
 .bm-sub .t-body { font-size: 15px; }
 @media (max-width: 760px) { .bm-type__weights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* OneBook: connected calendar example */
+.bm-cal { margin: 8px 0 24px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 36px; align-items: center; }
+.bm-cal img { width: 100%; height: auto; filter: drop-shadow(0 12px 22px rgba(60, 45, 150, .14)); }
+.bm-cal .t-title { margin: 0 0 8px; }
+.bm-cal .t-muted { margin: 0; max-width: 42ch; }
+@media (max-width: 760px) { .bm-cal { grid-template-columns: 1fr; } .bm-cal img { width: min(240px, 70%); justify-self: center; } }

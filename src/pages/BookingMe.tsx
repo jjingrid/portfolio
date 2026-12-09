@@ -164,7 +164,6 @@ export default function BookingMe() {
                     <div className="at-intro__text">
                         <p className="t-meta">UX Research &amp; Design · School Project · Fall 2026</p>
                         <h1 className="case-title">OneBook</h1>
-                        <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
                             <p>Owen works full time and is only free after 5 pm. To book physiotherapy, he has to check individual clinic calendars for an evening slot.</p>
                             <p>OneBook is designed to use your calendar to find appointment times that fit, then add the visit back to your calendar once you book.</p>
@@ -190,7 +189,7 @@ export default function BookingMe() {
             </section>
 
             <div className="case-stack at-stack bm-stack">
-                <Caption id="problem" label="01 - Problem" heading="Finding an appointment that fits" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
+                <Caption id="problem" label="01 - Problem" heading="Finding an appointment that fits your calendar" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
                 <div className="bm-gap">
                     <div><p className="t-meta">Calendars</p><p className="t-title">Know when you’re free</p><p className="t-muted">Apple Calendar, Outlook, Cozi, paper planners</p></div>
                     <p className="bm-gap__none" aria-label="No link between them"><span aria-hidden="true">←</span>No link<span aria-hidden="true">→</span></p>
@@ -222,6 +221,13 @@ export default function BookingMe() {
                         </div>
                     ))}
                 </div>
+                <figure className="bm-cal">
+                    <img src="/assets/booking/step-3-calendar.webp" alt="Set your free time with a connected calendar: busy hours from 9 am to 5 pm are crossed out" width={402} height={874} loading="lazy" />
+                    <figcaption>
+                        <p className="t-title">Your calendar fills in your free time</p>
+                        <p className="t-muted">With a calendar connected, the hours you’re busy are crossed out, so Owen only picks from the evening he actually has free.</p>
+                    </figcaption>
+                </figure>
 
                 <div className="bm-persona">
                     <div className="bm-persona__head">
@@ -258,11 +264,8 @@ export default function BookingMe() {
                 <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
                 <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Once they choose a clinic, they can pick a time for the actual appointment.</p>
 
-                <details className="cmp-more">
-                    <summary>See the clinic and time selection demos</summary>
-                    <div className="at-sub"><h3 className="t-section">From a free evening to a 6:15 appointment</h3></div>
-                    <KeyScreens items={KEY} />
-                </details>
+                <div className="at-sub"><h3 className="t-section">From a free evening to a 6:15 appointment</h3></div>
+                <KeyScreens items={KEY} />
 
                 <details className="cmp-more">
                     <summary>See the other eight before-and-after screens</summary>
