@@ -271,18 +271,16 @@ export default function BookingMe() {
                 </div>
 
                 <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
-                <div className="bm-time-choices">
-                    {TIME_CHOICES.map(({ title, body, screen: n, action }) => (
-                        <figure className="bm-time-choice" key={n}>
-                            <figcaption>
-                                <h3 className="t-title">{title}</h3>
-                                <p className="t-muted">{body}</p>
-                            </figcaption>
-                            <div className="bm-time-choice__crop">
-                                <img src={screen(n)} alt={action} width={402} height={874} loading="lazy" />
-                            </div>
-                        </figure>
-                    ))}
+                <div className="bm-link bm-twice">
+                    <figure>
+                        <img src={screen(TIME_CHOICES[0].screen)} alt={TIME_CHOICES[0].action} width={402} height={874} loading="lazy" />
+                        <figcaption><p className="t-meta">First</p><p className="t-title">{TIME_CHOICES[0].title}</p><p className="t-muted">{TIME_CHOICES[0].body}</p></figcaption>
+                    </figure>
+                    <p className="bm-gap__none bm-link__mid">Pick a clinic<span aria-hidden="true">→</span></p>
+                    <figure>
+                        <img src={screen(TIME_CHOICES[1].screen)} alt={TIME_CHOICES[1].action} width={402} height={874} loading="lazy" />
+                        <figcaption><p className="t-meta">Then</p><p className="t-title">{TIME_CHOICES[1].title}</p><p className="t-muted">{TIME_CHOICES[1].body}</p></figcaption>
+                    </figure>
                 </div>
                 <p className="t-body">If you’re flexible, “Any time” skips the time filter. It includes openings that overlap with existing plans, even with a calendar connected.</p>
 
