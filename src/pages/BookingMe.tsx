@@ -347,7 +347,7 @@ export default function BookingMe() {
                     </div>
                 </details>
 
-                <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether calendar suggestions match when people actually want to book, and whether they can adjust those hours when no appointments fit." />
+                <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether greying out busy hours helps people choose a window that works for them, and whether they can adjust those hours when no appointments fit." />
             </div>
 
             <ProjectNavigation />
