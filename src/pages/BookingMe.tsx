@@ -73,7 +73,7 @@ const OWEN = {
 const ANSWERS: [number, string, string, number][] = [
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
-    [0, "Your bookings and your calendar, linked", "OneBook uses free time from a connected calendar to narrow the search. Once you book, it adds the visit and updates the entry if you reschedule or cancel.", 9],
+    [0, "Your bookings and your calendar, linked", "Busy hours from your connected calendar are greyed out before you pick a window. Once you book, the visit is added and updates if you reschedule or cancel.", 9],
 ]
 
 // the screens that carry the idea, with the part each one is about
@@ -166,8 +166,8 @@ export default function BookingMe() {
                         <h1 className="case-title">OneBook</h1>
                         <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
-                            <p>Owen works full time and is only free after 5 pm. To book physiotherapy, he has to check individual clinic calendars for an evening slot.</p>
-                            <p>OneBook is designed to use your calendar to find appointment times that fit, then add the visit back to your calendar once you book.</p>
+                            <p>Owen works full time. For this physio visit, he is free Thursday from 5 to 8 pm, and he has to check individual clinic calendars for an evening slot.</p>
+                            <p>OneBook greys out busy hours from your connected calendar. Pick a window, then see which clinics have openings that fit. Once you book, it adds the visit to your calendar.</p>
                             <p>On the team prototype, I refined the booking flow, revised the wireframes and built the interactions. I then designed and built the next iteration independently.</p>
                         </div>
                     </div>
@@ -230,7 +230,7 @@ export default function BookingMe() {
                 </div>
                 <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
 
-                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We designed OneBook to [[read your availability from a connected calendar]] and show clinics with openings that fit. You can also enter your hours by hand, as shown in the walkthrough. Once you book, OneBook [[adds the visit to your calendar]] and updates it if you reschedule." />
+                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. OneBook [[greys out busy hours from your connected calendar]]. Pick a window, then see which clinics have openings that fit. Once you book, OneBook [[adds the visit to your calendar]] and updates it if you reschedule." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
