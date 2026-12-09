@@ -241,21 +241,18 @@ export default function BookingMe() {
                 <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
 
                 <div className="at-sub"><h3 className="t-section">From findings to design</h3></div>
-                <details className="cmp-more">
-                    <summary>See how the findings shaped the design</summary>
-                    <div className="bm-answers">
-                        {ANSWERS.map(([f, title, text, n]) => (
-                            <div className="bm-answers__row" key={title}>
-                                {f === 0
-                                    ? <p className="bm-answers__from"><span className="bm-num">The gap</span>Nothing links calendars and booking tools</p>
-                                    : <p className="bm-answers__from"><span className="bm-num">{String(f).padStart(2, "0")}</span>{HEARD[f - 1][0]}</p>}
-                                <span className="bm-answers__arrow" aria-hidden="true">→</span>
-                                <div className="bm-answers__to"><p className="t-title">{title}</p><p className="t-muted">{text}</p></div>
-                                <img className="bm-answers__shot" src={screen(n)} alt={title + " screen"} width={402} height={874} loading="lazy" />
-                            </div>
-                        ))}
-                    </div>
-                </details>
+                <div className="bm-answers">
+                    {ANSWERS.map(([f, title, text, n]) => (
+                        <div className="bm-answers__row" key={title}>
+                            {f === 0
+                                ? <p className="bm-answers__from"><span className="bm-num">The gap</span>Nothing links calendars and booking tools</p>
+                                : <p className="bm-answers__from"><span className="bm-num">{String(f).padStart(2, "0")}</span>{HEARD[f - 1][0]}</p>}
+                            <span className="bm-answers__arrow" aria-hidden="true">→</span>
+                            <div className="bm-answers__to"><p className="t-title">{title}</p><p className="t-muted">{text}</p></div>
+                            <img className="bm-answers__shot" src={screen(n)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                        </div>
+                    ))}
+                </div>
 
                 <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
                 <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
