@@ -75,7 +75,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
     React.useEffect(() => {
         if (state === "off") return
         document.documentElement.style.overflow = "hidden"
-        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 1800 : 3000
+        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 1800 : 2500
         const t1 = window.setTimeout(() => setState("close"), duration)
         return () => { clearTimeout(t1) }
     }, [state === "off"])
