@@ -151,7 +151,6 @@ const RULES: [string, string[]][] = [
     ["Layout, alignment and spacing", ["24 px side margins on every screen", "8-pt spacing: 4, 8, 12, 16, 24, 32", "Everything left-aligned to one edge", "Grey page, white cards, 20 px corners", "One main button, pinned to the bottom", "Step label and progress at the top of each booking step"]],
     ["Accessibility rules", ["Tap targets at least 44 × 44 pt, 12 px apart", "Body text 14–17, small text 13, never under 12", "Text contrast at least 4.5:1, icons at least 3:1", "Purple only for actions, selection and progress", "Selected = colour + filled circle, never colour alone", "Text on photos always sits on a dark fade"]],
 ]
-const ALPHABET = "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz"
 
 export default function BookingMe() {
     useEffect(() => {
@@ -297,7 +296,7 @@ export default function BookingMe() {
                 <div className="bm-type">
                     <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><p className="bm-type__aa" aria-hidden="true">Aa</p><p className="bm-type__dot" aria-hidden="true">Aa</p></div>
                     <div className="bm-type__specs">
-                        <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}</p><p className="bm-type__sample bm-type__abc" style={{ fontWeight: w }}>{ALPHABET}</p></div>)}</div>
+                        <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__weight"><p className="bm-type__wa" style={{ fontWeight: w }}>Aa</p><p className="bm-type__name">{n}<small>{w}</small></p></div>)}</div>
                         <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
                     </div>
                 </div>
