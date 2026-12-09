@@ -1133,12 +1133,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-sub .t-body { font-size: 15px; }
 @media (max-width: 760px) { .bm-type__weights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* OneBook: calendar <-> booking link */
-.bm-link { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 28px; align-items: center; margin: 16px 0 40px; }
-.bm-link figure { margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 24px; align-items: center; }
-.bm-link img { width: 100%; height: auto; filter: drop-shadow(0 12px 22px rgba(60, 45, 150, .14)); }
+/* OneBook: calendar <-> booking link: two phones joined by "Linked", captions underneath */
+.bm-link { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: start; margin: 24px 0 48px; }
+.bm-link figure { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bm-link img { width: min(230px, 100%); height: auto; filter: drop-shadow(0 12px 22px rgba(60, 45, 150, .14)); }
+.bm-link figcaption { margin-top: 22px; max-width: 320px; }
 .bm-link .t-meta { margin: 0 0 6px; }
 .bm-link .t-title { margin: 0 0 8px; }
 .bm-link .t-muted { margin: 0; font-size: 15px; }
-@media (max-width: 1100px) { .bm-link figure { grid-template-columns: 1fr; } .bm-link img { width: min(200px, 80%); justify-self: center; } }
-@media (max-width: 760px) { .bm-link { grid-template-columns: 1fr; gap: 14px; } .bm-link__mid { justify-self: center; } .bm-link__mid span { transform: rotate(90deg); } }
+.bm-link__mid { align-self: start !important; margin-top: 238px !important; }
+@media (max-width: 760px) { .bm-link { grid-template-columns: 1fr; gap: 18px; } .bm-link__mid { margin-top: 0 !important; justify-self: center; } .bm-link__mid span { transform: rotate(90deg); } }
