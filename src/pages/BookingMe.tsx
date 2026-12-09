@@ -213,6 +213,23 @@ export default function BookingMe() {
                     ))}
                 </div>
 
+                <div className="bm-persona">
+                    <div className="bm-persona__head">
+                        <img className="bm-persona__img" src="/assets/booking/owen.webp" alt="Illustration of Owen, our first persona" width={219} height={251} loading="lazy" />
+                        <p className="t-meta">Persona 1 of 2</p>
+                        <p className="t-section">Owen, the online booker</p>
+                        <p className="t-muted">{OWEN.about}</p>
+                        <blockquote>“{OWEN.quote}”</blockquote>
+                    </div>
+                    <div className="bm-persona__lists">
+                    <div><p className="t-meta">Core needs</p><ul>{OWEN.needs.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Frustrations</p><ul>{OWEN.frustrations.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Habits</p><ul>{OWEN.habits.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    <div><p className="t-meta">Tracking &amp; changes</p><ul>{OWEN.tracking.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                    </div>
+                </div>
+                <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
+
                 <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We designed OneBook to [[read your availability from a connected calendar]] and show clinics with openings that fit. You can also enter your hours by hand, as shown in the walkthrough. Once you book, OneBook [[adds the visit to your calendar]] and updates it if you reschedule." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
@@ -234,22 +251,6 @@ export default function BookingMe() {
                     </figure>
                 </div>
 
-                <div className="bm-persona">
-                    <div className="bm-persona__head">
-                        <img className="bm-persona__img" src="/assets/booking/owen.webp" alt="Illustration of Owen, our first persona" width={219} height={251} loading="lazy" />
-                        <p className="t-meta">Persona 1 of 2</p>
-                        <p className="t-section">Owen, the online booker</p>
-                        <p className="t-muted">{OWEN.about}</p>
-                        <blockquote>“{OWEN.quote}”</blockquote>
-                    </div>
-                    <div className="bm-persona__lists">
-                    <div><p className="t-meta">Core needs</p><ul>{OWEN.needs.map((n) => <li key={n}>{n}</li>)}</ul></div>
-                    <div><p className="t-meta">Frustrations</p><ul>{OWEN.frustrations.map((n) => <li key={n}>{n}</li>)}</ul></div>
-                    <div><p className="t-meta">Habits</p><ul>{OWEN.habits.map((n) => <li key={n}>{n}</li>)}</ul></div>
-                    <div><p className="t-meta">Tracking &amp; changes</p><ul>{OWEN.tracking.map((n) => <li key={n}>{n}</li>)}</ul></div>
-                    </div>
-                </div>
-                <p className="t-muted bm-persona__note">Our second persona, Heather, prefers to book with a real person. This version of OneBook is designed for Owen.</p>
 
                 <div className="at-sub"><h3 className="t-section">From findings to design</h3></div>
                 <div className="bm-answers">
