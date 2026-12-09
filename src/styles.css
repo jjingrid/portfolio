@@ -1147,3 +1147,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ks__step .t-section { font-size: 24px; }
 .bm-link__mid { font-size: 15px !important; gap: 14px !important; justify-self: center; transform: translateX(-40px); }
 .bm-link__mid span { font-size: 22px !important; }
+
+/* OneBook: soft backgrounds for the calendar pair and the findings cards */
+.bm-link { padding: 44px 48px 40px; border-radius: 10px; background: #f2f4f7; }
+.bm-answers { gap: 20px; }
+.bm-answers__row { padding: 28px 28px 32px; border-radius: 10px; background: #f2f4f7; }
+@media (max-width: 760px) { .bm-link { padding: 28px 22px; } .bm-answers__row { padding: 22px; } }
