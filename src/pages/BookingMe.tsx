@@ -74,7 +74,7 @@ const KEY: KeyScreen[] = [
     },
     {
         label: "Choose a time", title: "Times inside your window",
-        text: "Owen’s 5–8 pm window stays visible while he picks 6:15 pm. Fully booked slots have their own label, and the bar at the bottom repeats the time he picked.",
+        text: "Owen’s 5–8 pm window stays visible while he picks 6:15 pm. Fully booked slots have their own label, and the button repeats the selected start time.",
         frames: [{ src: anim("time-0"), taps: [[50, 54.7]] }, { src: screen(7) }],
     },
 ]
@@ -83,7 +83,7 @@ const KEY: KeyScreen[] = [
 const STEPS: [string, string, string][] = [
     ["Home", "Testers couldn’t tell if the calendar showed open slots or their own bookings.", "A labelled week of your bookings, with the next appointment big at the top."],
     ["Appointment type", "Five identical grey cards tired people out early.", "Short rows with examples you can scan, and “Step 1 of 6” from the start."],
-    ["Your free time", "“Why pick a time twice?” and no clear selected day.", "Choose a day and mark the hours you’re free. The bar at the bottom repeats that range. The specific appointment time comes later."],
+    ["Your free time", "“Why pick a time twice?” and no clear selected day.", "Choose a day and mark the hours you’re free. The button repeats that range. The specific appointment time comes later."],
     ["Choose a clinic", "People tapped a pin, then the list, to check they matched.", "A real map whose pins carry the same names as the list, plus how many times fit your hours."],
     ["Clinic details", "Continue got lost next to Call, Text and Email.", "One “Book” button with your window and open times beside it; Call, Text and Email moved into a Contact sheet."],
     ["Select a service", "Long, dense cards when people were already tired.", "One short card per service: price, length and one plain line, with a “Not sure which one?” link."],
