@@ -11,8 +11,8 @@ const TOC = [
     { id: "problem", label: "Problem" },
     { id: "idea", label: "The solution" },
     { id: "testing", label: "Testing & redesign" },
-    { id: "visual", label: "Visual design" },
     { id: "design", label: "Booking walkthrough" },
+    { id: "visual", label: "Visual design" },
     { id: "next", label: "What’s next" },
 ]
 
@@ -190,7 +190,7 @@ export default function BookingMe() {
             </section>
 
             <div className="case-stack at-stack bm-stack">
-                <Caption id="problem" label="01 - Problem" heading="Nothing connects your calendar to a clinic’s" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
+                <Caption id="problem" label="01 - Problem" heading="Finding an appointment that fits" body="Our team asked how adults book, track and manage their appointments. Reviewing 13 booking tools, we found a gap: [[calendars know when you’re free]], [[booking tools know when the provider is open]], and nothing links the two. People compare them by hand." />
                 <div className="bm-gap">
                     <div><p className="t-meta">Calendars</p><p className="t-title">Know when you’re free</p><p className="t-muted">Apple Calendar, Outlook, Cozi, paper planners</p></div>
                     <p className="bm-gap__none" aria-label="No link between them"><span aria-hidden="true">←</span>No link<span aria-hidden="true">→</span></p>
@@ -200,7 +200,7 @@ export default function BookingMe() {
                     {NUMBERS.map(([n, t]) => <div key={t}><p className="bm-big__n">{n}</p><p className="t-muted">{t}</p></div>)}
                 </div>
                 <div className="at-sub">
-                    <h3 className="t-section">Then we asked 8 adults</h3>
+                    <h3 className="t-section">What we learned from 8 interviews</h3>
                     <p className="t-body">I wrote the interview questions and conducted and coded two of our eight interviews.</p>
                 </div>
                 <div className="grid-3">
@@ -266,7 +266,19 @@ export default function BookingMe() {
                     <div className="ba">{STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP).map(baRow)}</div>
                 </details>
 
-                <Caption id="visual" label="04 - Visual design" heading="Making a week of appointments easier to scan" />
+                <Caption id="design" label="04 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
+                <div className="bm-flow">
+                    {STORY.map(([title, text], i) => (
+                        <div className="bm-flow__step" key={title}>
+                            <span className="flow__num">{i + 1}</span>
+                            <p className="flow__title">{title}</p>
+                            <p className="flow__text">{text}</p>
+                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                        </div>
+                    ))}
+                </div>
+
+                <Caption id="visual" label="05 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
                     <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
@@ -320,19 +332,7 @@ export default function BookingMe() {
                     </div>
                 </details>
 
-                <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
-                <div className="bm-flow">
-                    {STORY.map(([title, text], i) => (
-                        <div className="bm-flow__step" key={title}>
-                            <span className="flow__num">{i + 1}</span>
-                            <p className="flow__title">{title}</p>
-                            <p className="flow__text">{text}</p>
-                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
-                        </div>
-                    ))}
-                </div>
-
-                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether calendar suggestions match when people actually want to book, and whether they can adjust those hours when no appointments fit." />
+                <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether calendar suggestions match when people actually want to book, and whether they can adjust those hours when no appointments fit." />
             </div>
 
             <ProjectNavigation />
