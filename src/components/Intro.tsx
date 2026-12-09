@@ -10,6 +10,7 @@ const INK = "#17150f"
 // colored-pencil palette
 const COLORS = ["#e05aa8", "#4a7bd8", "#3fae7a", "#f0b81c", "#b98ae6", "#f08bb3"]
 const FACES = 7
+const MOBILE_SPLASH = "(max-width: 760px)"
 
 type Piece = { x: number; y: number; r: number; s: number; d: number; kind: string; c: string; v: number }
 
@@ -88,12 +89,14 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
     React.useEffect(() => {
         if (state === "off") return
         document.documentElement.style.overflow = "hidden"
-        const t1 = window.setTimeout(() => setState("close"), state === "play" ? 3000 : 0)
+        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 1800 : 3000
+        const t1 = window.setTimeout(() => setState("close"), duration)
         return () => { clearTimeout(t1) }
     }, [state === "off"])
     React.useEffect(() => {
         if (state !== "close") return
-        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, 720)
+        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 320 : 720
+        const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, duration)
         return () => clearTimeout(t)
     }, [state])
 
@@ -105,7 +108,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
             </svg>
             <div className="splash__confetti" aria-hidden="true">
                 {list.map((p, i) => (
-                    <span key={i} className="splash__piece" style={{ left: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", animationDelay: p.d + "s" }}>
+                    <span key={i} className="splash__piece" data-near-center={Math.abs(p.x - 50) < 28 && Math.abs(p.y - 50) < 18 ? "" : undefined} style={{ ["--x" as string]: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", ["--delay" as string]: p.d + "s" }}>
                         <Shape p={p} />
                     </span>
                 ))}
