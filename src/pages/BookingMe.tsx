@@ -77,6 +77,11 @@ const ANSWERS: [number, string, string, number][] = [
 ]
 
 // the screens that carry the idea, with the part each one is about
+const TIME_CHOICES = [
+    { title: "When I’m free", body: "Owen sets Thursday, 5–8 pm. OneBook looks for clinics with openings in that window.", screen: 3, action: "Continue with 5 pm – 8 pm" },
+    { title: "What time I’m booking", body: "After choosing a clinic, Owen selects the 6:15–7:15 pm appointment.", screen: 7, action: "Continue with 6:15 pm" },
+]
+
 const anim = (name: string) => "/assets/booking/anim-" + name + ".webp"
 const KEY: KeyScreen[] = [
     {
@@ -266,15 +271,27 @@ export default function BookingMe() {
                 </div>
 
                 <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
-                <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
-                <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Even with a calendar connected, “Any time” shows every opening, including ones that overlap with existing plans. Once they choose a clinic, they can pick a time for the actual appointment.</p>
+                <div className="bm-time-choices">
+                    {TIME_CHOICES.map(({ title, body, screen: n, action }) => (
+                        <figure className="bm-time-choice" key={n}>
+                            <figcaption>
+                                <h3 className="t-title">{title}</h3>
+                                <p className="t-muted">{body}</p>
+                            </figcaption>
+                            <div className="bm-time-choice__crop">
+                                <img src={screen(n)} alt={action} width={402} height={874} loading="lazy" />
+                            </div>
+                        </figure>
+                    ))}
+                </div>
+                <p className="t-body">If you’re flexible, “Any time” skips the time filter. It includes openings that overlap with existing plans, even with a calendar connected.</p>
 
                 <div className="at-sub"><h3 className="t-section">From a free evening to a 6:15 appointment</h3></div>
                 <KeyScreens items={KEY} />
 
                 <details className="cmp-more">
-                    <summary>See the other eight before-and-after screens</summary>
-                    <div className="ba">{STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP).map(baRow)}</div>
+                    <summary>See all nine before-and-after comparisons</summary>
+                    <div className="ba">{[AVAILABILITY_STEP, ...STEPS.map((_, i) => i).filter((i) => i !== AVAILABILITY_STEP)].map(baRow)}</div>
                 </details>
 
                 <Caption id="design" label="04 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />

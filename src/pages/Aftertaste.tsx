@@ -3,6 +3,7 @@ import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
 import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
 import aftertasteMark from "../assets/aftertaste-mark-tagline-2.png"
+import "./aftertaste-clues.css"
 
 const a = (f: string) => "/assets/aftertaste/" + f
 const phone = (n: number) => a("phone-" + n + ".webp")
@@ -83,6 +84,23 @@ const REPLY_NOTES: Note[] = [
     { side: "right", phone: 1, top: 40, dot: [92, 46], title: "Pinned by you", text: "The poster pins the reply that helped most, so it stays at the top." },
     { side: "right", phone: 1, top: 60, dot: [92, 64], title: "A recipe inside the reply", text: "Replies can carry a whole family recipe, one tap away." },
     { side: "right", phone: 1, top: 86, dot: [84, 71], title: "Mark as found", text: "Once the recipe is found, the post says so and the search is closed." },
+]
+
+const CLUE_STEPS = [
+    {
+        label: "Request",
+        title: "Sweet, sticky, crispy",
+        description: "Sophia tells the story in her own words. The clue chips pull out what someone might recognise, and the location tags tell them where she ate it.",
+        screen: 3,
+        alt: "The request shows Sweet, Sticky, Crispy and After school as clues, with Changsha among the location tags.",
+    },
+    {
+        label: "Community replies",
+        title: "Tang you ba ba",
+        description: "A reader recognises the snack and shares her grandma’s recipe. Sophia pins the reply right under her clues.",
+        screen: 6,
+        alt: "The pinned community reply names Tang you ba ba and includes a family recipe.",
+    },
 ]
 
 export default function Aftertaste() {
@@ -176,8 +194,31 @@ export default function Aftertaste() {
                     <JourneyBoard />
                 </details>
 
-                <Caption id="decisions" label="04 - Design decisions" heading="Designing the request with clues" body="Sophia had enough to describe the snack in a forum post, but someone reading the thread would have to pick out the useful details. I designed the request screen to give her room to tell the story, with tags that pull out what a reader could recognise at a glance: the texture, Changsha and roughly when she ate it. She can post with whatever clues she has, even without a photo." />
-                <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+                <Caption id="decisions" label="04 - Design decisions" heading="From a memory to a recipe" body="I designed the Request and Community replies screens to keep Sophia’s clues easy to spot. She can describe a snack without knowing its name, and someone who recognises it can reply with a recipe." />
+                <div className="at-clue-pair">
+                    {CLUE_STEPS.map(({ label, title, description, screen, alt }) => (
+                        <figure className="at-clue" key={screen}>
+                            <figcaption>
+                                <p className="t-muted">{label}</p>
+                                <h3 className="t-title">{title}</h3>
+                                <p className="t-body">{description}</p>
+                            </figcaption>
+                            <div className={`at-clue__crop at-clue__crop--${screen === 3 ? "request" : "reply"}`}>
+                                <img src={phone(screen)} alt={alt} width={560} height={1149} loading="lazy" />
+                                <span className="at-clue__mark" aria-hidden="true" />
+                            </div>
+                        </figure>
+                    ))}
+                </div>
+                <details className="cmp-more">
+                    <summary>See the full Request and Community replies screens</summary>
+                    <div className="at-clue-details">
+                        <h3 className="t-section">Request</h3>
+                        <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+                        <h3 className="t-section">Community replies</h3>
+                        <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
+                    </div>
+                </details>
 
                 <Caption id="design" label="05 - Final design" heading="Sophia finds her recipe" />
                 <div className="flow">
@@ -198,12 +239,6 @@ export default function Aftertaste() {
                         <img className="flow__screen" src={phone(STORY_END[1])} alt={STORY_END[2] + " screen"} width={560} height={1149} loading="lazy" />
                     </div>
                 </div>
-
-                <div className="at-sub">
-                    <h3 className="t-section">What happens when someone knows it</h3>
-                    <p className="t-body">I designed the community replies screen so a reader can post a recipe right under Sophia’s clues. Sophia can pin the reply that helped, mark the search as found and save the recipe with her story.</p>
-                </div>
-                <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
 
                 <div className="at-sub"><h3 className="t-section">A recipe book on screen</h3><p className="t-body">We used orange, olive and cream, Apple Garamond headings and hand-drawn doodles to give Aftertaste the feel of a family recipe book.</p></div>
                 <img className="fig" src={a("brand.jpg")} alt="Aftertaste typography, colours, doodles and logo" width={1600} height={824} loading="lazy" />

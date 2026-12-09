@@ -7,6 +7,7 @@ import DeviceScroll from "../components/DeviceScroll"
 import { BrandMark } from "../components/Marks"
 import { ProjectNavigation, CaseHead, CaseLayout, Caption, SlideDeck } from "../components/Site"
 import { img } from "../lib/site"
+import "./common-ground-details.css"
 
 const TOC = [
     { id: "overview", label: "Overview" },
@@ -20,7 +21,15 @@ const TOC = [
 
 const LOGO = img("BzKOiAfA06wBmQJIwXvk6nNDVE.png")
 const DIELINE = img("L7zL44CGYOpyClZAboZY8SY1cec.png")
-// the four visual-system slides, cropped to their content: box = [x, y, width, height] in % of the 1600×900 slide
+const HOMEPAGE = img("nm44hoFGfT4GsAp25XcFj7zon6U.png")
+
+const MARK_DETAILS = [
+    { label: "Wordmark", src: LOGO, sourceSize: [2288, 1292], rect: [60, 45, 440, 330], alt: "The stacked Common Ground wordmark with three linked figures in place of the two m’s.", text: "The orange, blue and purple dots are the figures’ heads." },
+    { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: null, alt: "The complete orange cup sleeve dieline, with the wordmark on the left and enlarged white figures on the right.", text: "On the sleeve, the figures get big enough to read on their own." },
+    { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 0, 1440, 960], alt: "The Common Ground homepage with its navigation, linked figures and Find Your Common Ground banner.", text: "I used a longer row of linked figures above the homepage headline." },
+] as const
+
+// The supporting visual-system slides, cropped to their content in % of the original.
 const SYSTEM: { label: string; slide: number; box: [number, number, number, number]; alt: string; text: string; narrow?: boolean }[] = [
     { label: "Type", slide: 7, box: [4, 25, 90, 60], alt: "Common Ground type system: Bricolage Grotesque and DM Sans", text: "The wordmark’s typeface carries into the website headlines." },
     { label: "Colour", slide: 8, box: [4, 25, 92, 60], alt: "Common Ground palette: navy #22213E, orange #F2A65A, blue #1C6A96, purple #BC4BBC", text: "On the website, orange, blue and purple appear as small dots on off-white." },
@@ -28,10 +37,13 @@ const SYSTEM: { label: string; slide: number; box: [number, number, number, numb
 ]
 
 /** Shows one part of a slide image: box = [x, y, width, height] in % of the image. */
-function Crop({ src, box, alt, narrow }: { src: string; box: [number, number, number, number]; alt: string; narrow?: boolean }) {
+function Crop({ src, box, alt, narrow, sourceSize = [16, 9] }: {
+    src: string; box: [number, number, number, number]; alt: string; narrow?: boolean; sourceSize?: readonly [number, number]
+}) {
     const [x, y, w, h] = box
+    const [width, height] = sourceSize
     return (
-        <div className="cg-crop" style={{ aspectRatio: `${16 * w} / ${9 * h}`, width: narrow ? "52%" : "100%" }}>
+        <div className="cg-crop" style={{ aspectRatio: `${width * w} / ${height * h}`, width: narrow ? "52%" : "100%" }}>
             <img src={src} alt={alt} loading="lazy" style={{ width: (100 / w) * 100 + "%", left: (-x / w) * 100 + "%", top: (-y / h) * 100 + "%" }} />
         </div>
     )
@@ -80,21 +92,44 @@ export default function CommonGround() {
             </div>
 
             <div className="case-stack">
-                <Caption id="identity" label="02 - Visual system" heading="From the wordmark to the details" body="The three figures carry the idea of meeting halfway. The rest of the system gives that idea a consistent look across the café’s website, packaging and launch materials." />
-                <div className="grid-2 cg-sys">
-                    {SYSTEM.map((c) => (
-                        <figure className="cg-sys__card" key={c.label}>
-                            <p className="t-meta">{c.label}</p>
-                            <div className="cg-sys__art">
-                                <Crop src={img(SLIDES[c.slide])} box={c.box} alt={c.alt} narrow={c.narrow} />
+                <Caption id="identity" label="02 - Visual system" heading="The same people in three places" body="The three figures from the wordmark became a motif we could use across the café’s identity." />
+                <div className="cg-mark-details">
+                    {MARK_DETAILS.map(({ label, src, sourceSize, rect, alt, text }) => (
+                        <figure key={label}>
+                            <div className="cg-mark-details__image">
+                                {rect
+                                    ? <Crop src={src} sourceSize={sourceSize} alt={alt} box={[
+                                        rect[0] / sourceSize[0] * 100,
+                                        rect[1] / sourceSize[1] * 100,
+                                        rect[2] / sourceSize[0] * 100,
+                                        rect[3] / sourceSize[1] * 100,
+                                    ]} />
+                                    : <img src={src} alt={alt} width={sourceSize[0]} height={sourceSize[1]} loading="lazy" />}
                             </div>
-                            <figcaption>{c.text}</figcaption>
+                            <figcaption>
+                                <h3 className="t-title">{label}</h3>
+                                <p className="t-muted">{text}</p>
+                            </figcaption>
                         </figure>
                     ))}
                 </div>
+                <details className="cmp-more">
+                    <summary>See the typography, colours and illustration references</summary>
+                    <div className="grid-2 cg-sys">
+                        {SYSTEM.map((c) => (
+                            <figure className="cg-sys__card" key={c.label}>
+                                <p className="t-meta">{c.label}</p>
+                                <div className="cg-sys__art">
+                                    <Crop src={img(SLIDES[c.slide])} box={c.box} alt={c.alt} narrow={c.narrow} />
+                                </div>
+                                <figcaption>{c.text}</figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </details>
 
                 <Caption id="website" label="03 - Website" heading="Three reasons to come in" body="I designed the website around three reasons to come in: coffee, a workshop or an event. I gave each its own place in the navigation. On the homepage, photos of people making things together show what a workshop visit might look like." />
-                <DeviceScroll desktop={img("nm44hoFGfT4GsAp25XcFj7zon6U.png")} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
+                <DeviceScroll desktop={HOMEPAGE} notes={NOTES} laptopWidth={62} openOnScroll hint="Scroll inside the screen to explore the site" alt="Common Ground website homepage" />
 
                 <Caption id="sleeve" label="04 - Cup sleeve" heading="The mark in your hand" body="The cup sleeve gives the mark a place in someone’s hand. We put the logo on one side and hand-drawn details on the other. Try wrapping the sleeve to see how the two sides come together." />
                 <div className="sleeves">
