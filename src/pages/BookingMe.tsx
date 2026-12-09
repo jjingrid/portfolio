@@ -279,16 +279,19 @@ export default function BookingMe() {
                 </details>
 
                 <Caption id="design" label="04 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
-                <div className="bm-flow">
-                    {STORY.map(([title, text], i) => (
-                        <div className="bm-flow__step" key={title}>
-                            <span className="flow__num">{i + 1}</span>
-                            <p className="flow__title">{title}</p>
-                            <p className="flow__text">{text}</p>
-                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
-                        </div>
-                    ))}
-                </div>
+                <details className="cmp-more">
+                    <summary>See the full ten-screen walkthrough</summary>
+                    <div className="bm-flow">
+                        {STORY.map(([title, text], i) => (
+                            <div className="bm-flow__step" key={title}>
+                                <span className="flow__num">{i + 1}</span>
+                                <p className="flow__title">{title}</p>
+                                <p className="flow__text">{text}</p>
+                                <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                            </div>
+                        ))}
+                    </div>
+                </details>
 
                 <Caption id="visual" label="05 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
