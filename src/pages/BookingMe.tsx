@@ -168,7 +168,6 @@ export default function BookingMe() {
                         <div className="t-body">
                             <p>Owen works full time. For this physio visit, he is free Thursday from 5 to 8 pm, and he has to check individual clinic calendars for an evening slot.</p>
                             <p>OneBook greys out busy hours from your connected calendar. Pick a window, then see which clinics have openings that fit. Once you book, it adds the visit to your calendar.</p>
-                            <p>On the team prototype, I refined the booking flow, revised the wireframes and built the interactions. I then designed and built the next iteration independently.</p>
                         </div>
                     </div>
                     <div className="at-hero">
