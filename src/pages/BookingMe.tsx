@@ -286,42 +286,38 @@ export default function BookingMe() {
 
                 <Caption id="visual" label="05 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
+                    <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
                         <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
-                        <p>The visual design details include a palette that shows where each colour is used, the category colours and the Plus Jakarta Sans type scale.</p>
+                        <p>The palette below shows where each colour is used, the category colours and the Plus Jakarta Sans type scale.</p>
                     </figcaption>
                     <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
-                <details className="cmp-more bm-more">
-                    <summary>See the full home screen, colour palette and typography</summary>
-                    <img className="bm-visual-home" src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
-                    <div className="at-sub bm-sub">
-                        <h3 className="t-section">Colour palette</h3>
-                        <p className="t-body">Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
-                    </div>
-                    <div className="bm-palette">
-                        {COLOURS.map(([use, name, hex, light], i) => (
-                            <div key={name} className={"bm-palette__tile" + (i === 0 ? " bm-palette__tile--main" : "") + (light ? " is-light" : "")} style={{ background: hex }}>
-                                <p className="bm-palette__use">{use}</p>
-                                <p className="bm-palette__name">{name}<small>{hex}</small></p>
-                            </div>
-                        ))}
-                    </div>
-                    <p className="t-muted bm-palette__note">Category icons (only the small icon is coloured, cards stay white)</p>
-                    <div className="bm-palette__cats">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<small>{c}</small></p></div>)}</div>
-                    <div className="at-sub bm-sub">
-                        <h3 className="t-section">Typography</h3>
-                        <p className="t-body">Plus Jakarta Sans: rounded, friendly and very readable at small sizes. One family for everything.</p>
-                    </div>
-                    <div className="bm-type">
-                        <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><div className="bm-type__aa" aria-hidden="true"><span>Aa</span><i /><span className="bm-type__aa-knock">Aa</span></div></div>
-                        <div className="bm-type__specs">
-                            <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__weight"><p className="bm-type__wa" style={{ fontWeight: w }}>Aa</p><p className="bm-type__name">{n}<small>{w}</small></p></div>)}</div>
-                            <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
+                <div className="at-sub bm-sub">
+                    <h3 className="t-section">Colour palette</h3>
+                    <p className="t-body">Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
+                </div>
+                <div className="bm-palette">
+                    {COLOURS.map(([use, name, hex, light], i) => (
+                        <div key={name} className={"bm-palette__tile" + (i === 0 ? " bm-palette__tile--main" : "") + (light ? " is-light" : "")} style={{ background: hex }}>
+                            <p className="bm-palette__use">{use}</p>
+                            <p className="bm-palette__name">{name}<small>{hex}</small></p>
                         </div>
+                    ))}
+                </div>
+                <p className="t-muted bm-palette__note">Category icons (only the small icon is coloured, cards stay white)</p>
+                <div className="bm-palette__cats">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<small>{c}</small></p></div>)}</div>
+                <div className="at-sub bm-sub">
+                    <h3 className="t-section">Typography</h3>
+                    <p className="t-body">Plus Jakarta Sans: rounded, friendly and very readable at small sizes. One family for everything.</p>
+                </div>
+                <div className="bm-type">
+                    <div className="bm-type__hero"><p className="bm-type__family">Plus Jakarta Sans</p><div className="bm-type__aa" aria-hidden="true"><span>Aa</span><i /><span className="bm-type__aa-knock">Aa</span></div></div>
+                    <div className="bm-type__specs">
+                        <div className="bm-type__weights">{WEIGHTS.map(([n, w]) => <div key={n} className="bm-type__weight"><p className="bm-type__wa" style={{ fontWeight: w }}>Aa</p><p className="bm-type__name">{n}<small>{w}</small></p></div>)}</div>
+                        <div className="bm-type__scale">{SCALE.map(([n, spec, sample, size, w, caps]) => <div key={n} className="bm-type__row"><p className="bm-type__name">{n}<small>{spec}</small></p><p className="bm-type__sample" style={{ ["--s" as string]: size + "px", fontWeight: w, textTransform: caps ? "uppercase" : undefined }}>{sample}</p></div>)}</div>
                     </div>
-                </details>
-
+                </div>
                 <details className="cmp-more bm-more">
                     <summary>See the components, photography and layout rules</summary>
                     <div className="at-sub bm-sub">
