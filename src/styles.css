@@ -226,6 +226,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .phones > * { flex: 0 1 300px; min-width: 0; width: min(300px, 100%); }
 
 .deck { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; user-select: none; }
+.deck__page { margin: 8px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
 .deck img { width: 460px; flex: none; height: auto; border-radius: 6px; border: 1px solid var(--line); -webkit-user-drag: none; }
 
 .rows > div { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -781,7 +782,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     animation-delay: calc(var(--delay) * .75);
     animation-duration: .42s;
   }
-  .splash__piece[data-near-center] { display: none; }
+  .splash__piece[data-near-center], .splash__piece[data-near-tag] { display: none; }
   .splash__piece svg { filter: none; }
 }
 

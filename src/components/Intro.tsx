@@ -70,6 +70,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
         return () => clearTimeout(t)
     }, [state])
     const list = React.useMemo(pieces, [])
+    const tags = list.filter((piece) => piece.kind === "tag")
 
     React.useEffect(() => {
         if (state === "off") return
@@ -93,7 +94,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
             </svg>
             <div className="splash__confetti" aria-hidden="true">
                 {list.map((p, i) => (
-                    <span key={i} className="splash__piece" data-near-center={Math.abs(p.x - 50) < 28 && Math.abs(p.y - 50) < 18 ? "" : undefined} style={{ ["--x" as string]: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", ["--delay" as string]: p.d + "s" }}>
+                    <span key={i} className="splash__piece" data-near-tag={p.kind !== "tag" && tags.some((tag) => Math.abs(tag.y - p.y) < 7 && Math.abs(tag.x - p.x) < 24) ? "" : undefined} data-near-center={Math.abs(p.x - 50) < 28 && Math.abs(p.y - 50) < 18 ? "" : undefined} style={{ ["--x" as string]: p.x + "%", top: p.y + "%", ["--r" as string]: p.r + "deg", ["--delay" as string]: p.d + "s" }}>
                         <Shape p={p} />
                     </span>
                 ))}

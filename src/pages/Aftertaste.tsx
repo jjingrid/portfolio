@@ -1,4 +1,4 @@
-import { ProjectNavigation, CaseLayout, Caption, Info, useRowScroll } from "../components/Site"
+import { ProjectNavigation, CaseLayout, Caption, Info, SlideDeck } from "../components/Site"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
 import AnnotatedScreens, { type Note } from "../components/AnnotatedScreens"
@@ -86,7 +86,6 @@ const REPLY_NOTES: Note[] = [
 ]
 
 export default function Aftertaste() {
-    const deck = useRowScroll<HTMLDivElement>()
     return (
         <CaseLayout
             letter="A"
@@ -216,12 +215,10 @@ export default function Aftertaste() {
                 <p className="t-muted at-note">We haven’t tested the design with users yet. I’d start by asking people who live away from home to post a food memory and seeing which clues they reach for.</p>
 
                 <Caption id="slides" label="07 - Slides" heading="Our pitch deck" body="The 19 slides we presented to the judges." />
-                <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
-                    {Array.from({ length: 19 }, (_, i) => {
-                        const f = "slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"
-                        return <img key={f} src={a(f)} alt={"Aftertaste presentation, slide " + (i + 1)} loading="lazy" draggable={false} />
-                    })}
-                </div>
+                <SlideDeck slides={Array.from({ length: 19 }, (_, i) => ({
+                    src: a("slides/slide-" + String(i + 1).padStart(2, "0") + ".jpg"),
+                    alt: "Aftertaste presentation, slide " + (i + 1),
+                }))} />
             </div>
 
             <ProjectNavigation />

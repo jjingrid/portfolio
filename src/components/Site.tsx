@@ -305,6 +305,30 @@ export function ProjectNavigation() {
 
 /* ---------------- horizontal rows: wheel scrolls sideways, drag with the mouse ---------------- */
 
+export function SlideDeck({ slides }: { slides: { src: string; alt: string }[] }) {
+    const deck = useRowScroll<HTMLDivElement>()
+    const [page, setPage] = React.useState(1)
+
+    return (
+        <div>
+            <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides" onScroll={({ currentTarget }) => {
+                const { children, scrollLeft, scrollWidth, clientWidth } = currentTarget
+                const first = children[0] as HTMLElement | undefined
+                const second = children[1] as HTMLElement | undefined
+                if (!first || !second) return
+                const step = second.offsetLeft - first.offsetLeft
+                const index = scrollLeft >= scrollWidth - clientWidth - 1
+                    ? slides.length
+                    : Math.min(slides.length, Math.round(scrollLeft / step) + 1)
+                setPage(index)
+            }}>
+                {slides.map(({ src, alt }) => <img key={src} src={src} alt={alt} loading="lazy" draggable={false} />)}
+            </div>
+            <p className="deck__page t-meta" aria-label={`Slide ${page} of ${slides.length}`}>{page} / {slides.length}</p>
+        </div>
+    )
+}
+
 export function useRowScroll<T extends HTMLElement>() {
     const ref = React.useRef<T>(null)
     React.useEffect(() => {

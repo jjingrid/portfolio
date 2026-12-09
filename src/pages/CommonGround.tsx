@@ -5,7 +5,7 @@ import IgProfile from "../components/IgProfile"
 import StoryPlayer from "../components/StoryPlayer"
 import DeviceScroll from "../components/DeviceScroll"
 import { BrandMark } from "../components/Marks"
-import { ProjectNavigation, CaseHead, CaseLayout, Caption, useRowScroll } from "../components/Site"
+import { ProjectNavigation, CaseHead, CaseLayout, Caption, SlideDeck } from "../components/Site"
 import { img } from "../lib/site"
 
 const TOC = [
@@ -61,7 +61,6 @@ const IG = ["7J0G4Y9SeT3CnjtkX0pJrfo7Zjg.jpg", "YPOtX7yZKSprOnMobmg5DIYboN4.jpeg
 const HIGHLIGHTS = ["BS7FSuHF6gzFDKvsIoYAVZrF6s.jpeg", "YPOtX7yZKSprOnMobmg5DIYboN4.jpeg", "ESYfVJRbqOmfpeYhe8ObDto3wU.jpeg", "nm44hoFGfT4GsAp25XcFj7zon6U.png"].map(img)
 
 export default function CommonGround() {
-    const deck = useRowScroll<HTMLDivElement>()
     return (
         <CaseLayout
             letter="C"
@@ -133,9 +132,10 @@ export default function CommonGround() {
                 <p className="t-muted cg-note">Concept mockup. Common Ground is a fictional café from the DesignJam brief; the followers, likes and dates are placeholders.</p>
 
                 <Caption id="guidelines" label="06 - Brand guidelines" heading="Everything in one pitch" body="We brought the identity, website and launch materials together in a 13-slide pitch. Common Ground placed first at UDesign’s DesignJam." />
-                <div className="deck" ref={deck} tabIndex={0} role="region" aria-label="Presentation slides">
-                    {SLIDES.map((s, i) => <img key={s} src={img(s)} alt={"Brand guidelines, slide " + (i + 1)} loading="lazy" draggable={false} />)}
-                </div>
+                <SlideDeck slides={SLIDES.map((slide, i) => ({
+                    src: img(slide),
+                    alt: "Brand guidelines, slide " + (i + 1),
+                }))} />
             </div>
 
             <ProjectNavigation />
