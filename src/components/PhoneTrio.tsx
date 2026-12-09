@@ -14,8 +14,11 @@ export default function PhoneTrio({ screens, seconds = 2.6, label, ratio = [560,
         let visible = true
         const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
         if (ref.current) io.observe(ref.current)
-        const timer = window.setInterval(() => { if (visible && !document.hidden) setStep((s) => s + 1) }, seconds * 1000)
-        return () => { clearInterval(timer); io.disconnect() }
+        // first move comes quickly so the page never looks frozen, then one step every few seconds
+        let timer = 0
+        const tick = () => { if (visible && !document.hidden) setStep((s) => s + 1); timer = window.setTimeout(tick, seconds * 1000) }
+        timer = window.setTimeout(tick, 900)
+        return () => { clearTimeout(timer); io.disconnect() }
     }, [seconds])
 
     // where each phone sits relative to the centre one
