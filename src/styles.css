@@ -984,7 +984,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
 .bm-answers__row { display: flex; flex-direction: column; gap: 10px; }
 .bm-answers__from { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 16px; color: #6f6b64; }
-.bm-answers__from .bm-num { margin: 0; font-size: 15px; }
+.bm-answers__from .bm-num { margin: 0; font-size: 15px; white-space: nowrap; }
 .bm-answers__arrow { display: none; }
 .bm-answers__to .t-title { margin: 0 0 6px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; }
 .bm-answers__to .t-muted { margin: 0; font-size: 16px; line-height: 1.55; }

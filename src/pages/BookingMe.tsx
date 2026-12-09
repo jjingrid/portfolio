@@ -57,11 +57,11 @@ const OWEN = {
     quote: "I just want to book my appointments online, rather than calling! And why aren’t there any appointments after work hours?!",
 }
 
-// each finding, and the design decision that answers it: [finding no., decision, screen]
+// each finding, and the design decision that answers it: [finding no. (0 = the calendar gap), decision, screen]
 const ANSWERS: [number, string, string, number][] = [
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
-    [2, "Bookings land in your calendar", "Every booking is added to your own calendar and updates if you reschedule or cancel.", 9],
+    [0, "Your bookings and your calendar, linked", "Every booking goes straight into your own calendar and updates if you reschedule or cancel. No copying it over by hand.", 9],
 ]
 
 // the screens that carry the idea, with the part each one is about
@@ -209,7 +209,9 @@ export default function BookingMe() {
                 <div className="bm-answers">
                     {ANSWERS.map(([f, title, text, n]) => (
                         <div className="bm-answers__row" key={title}>
-                            <p className="bm-answers__from"><span className="bm-num">{String(f).padStart(2, "0")}</span>{HEARD[f - 1][0]}</p>
+                            {f === 0
+                                ? <p className="bm-answers__from"><span className="bm-num">The gap</span>Nothing links calendars and booking tools</p>
+                                : <p className="bm-answers__from"><span className="bm-num">{String(f).padStart(2, "0")}</span>{HEARD[f - 1][0]}</p>}
                             <span className="bm-answers__arrow" aria-hidden="true">→</span>
                             <div className="bm-answers__to"><p className="t-title">{title}</p><p className="t-muted">{text}</p></div>
                             <img className="bm-answers__shot" src={screen(n)} alt={title + " screen"} width={402} height={874} loading="lazy" />
