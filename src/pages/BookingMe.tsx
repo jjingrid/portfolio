@@ -106,6 +106,7 @@ const STORY: [string, string][] = [
     ["Choose a time", "Only times in his window. He takes 6:15."],
     ["Review", "One card, then Confirm booking."],
     ["Booked", "The time is the first thing he sees."],
+    ["Back home", "The physio visit is in his week, marked New."],
 ]
 
 function baRow(i: number) {
@@ -264,7 +265,7 @@ export default function BookingMe() {
 
                 <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
                 <details className="cmp-more">
-                    <summary>See the full nine-screen walkthrough</summary>
+                    <summary>See the full ten-screen walkthrough</summary>
                     <div className="bm-flow">
                         {STORY.map(([title, text], i) => (
                             <div className="bm-flow__step" key={title}>
