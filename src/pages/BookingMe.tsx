@@ -37,12 +37,8 @@ const PROCESS: { stage: string; who: "team" | "me"; items: string[] }[] = [
 
 // the visual system (Style Tile A)
 // from Style Tile A: [name, hex, where it's used]
-const COLOURS: [string, string, string][] = [["Primary", "#473DAA", "Buttons · selected · links"], ["Lavender", "#7F73DD", "Progress · toggle"], ["Lavender tint", "#ECE9FB", "Selected background"], ["Ink", "#1C1C1E", "Main text"], ["Slate", "#505359", "Secondary text"], ["Line", "#E4E6EA", "Dividers · borders"], ["Paper", "#F2F4F7", "App background"], ["White", "#FFFFFF", "Cards · sheets"], ["Star", "#C18630", "Ratings only"]]
-const TYPES: [string, string][] = [["Dental", "#6A90E5"], ["Beauty", "#DE7552"], ["Physio", "#3BA378"], ["Health", "#DE6D99"], ["Vision", "#C1862A"]]
-const RULES: [string, string[]][] = [
-    ["Layout & spacing", ["24 px side margins on every screen", "8-pt spacing: 4 · 8 · 12 · 16 · 24 · 32", "Grey page, white cards, 20 px corners", "One main button, pinned to the bottom", "Step label and progress at the top of each booking step"]],
-    ["Accessibility", ["Tap targets at least 44 × 44 pt, 12 px apart", "Body text 14–17, small text 13, never under 12", "Text contrast at least 4.5:1, icons at least 3:1", "Selected = colour + filled circle, never colour alone", "Text on photos always sits on a dark fade"]],
-]
+const COLOURS: [string, string][] = [["Deep lavender", "#473DAA"], ["Lavender", "#7F73DD"], ["Lavender tint", "#ECE9FB"], ["Ink", "#1C1C1E"], ["Slate", "#505359"], ["Line", "#E4E6EA"], ["Paper", "#F2F4F7"], ["White", "#FFFFFF"]]
+const TYPES: [string, string][] = [["Dental", "#789BE9"], ["Beauty", "#F49A7C"], ["Physio", "#5EC49B"], ["Health", "#EE8BAE"], ["Vision", "#EDB45C"]]
 
 // three findings from our research report
 const HEARD: [string, string][] = [
@@ -234,36 +230,25 @@ export default function BookingMe() {
 
                 <Caption id="visual" label="04 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
+                    <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
-                        <p>Each appointment type gets its own small line icon in a soft colour, while the cards stay white. The label still names the appointment, and the icon helps you spot its type when scanning the week.</p>
-                        <p>Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
+                        <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
+                        <p>The style tile below shows the appointment colours, deep lavender for primary actions and the Plus Jakarta Sans type scale.</p>
                     </figcaption>
-                    <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: white appointment cards with a blue tooth icon for the dental check-up and orange scissors for the haircut" width={1140} height={635} loading="lazy" />
+                    <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
-                <div className="bm-system__card">
-                    <p className="t-meta">Colour</p>
-                    <div className="bm-swatches">{COLOURS.map(([n, c, use]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c} · {use}</small></p></div>)}</div>
-                    <p className="t-meta bm-system__sub">Category icons</p>
-                    <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
-                </div>
-                <details className="cmp-more">
-                    <summary>See typography, components and design rules</summary>
-                    <div className="bm-system-details">
-                        <div className="bm-system__card">
-                            <p className="t-meta">Type · Plus Jakarta Sans</p>
-                            <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={480} height={313} loading="lazy" />
-                        </div>
-                        <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Components library: buttons, fields and controls, selection states, time slots, range picker, cards, info and contact rows, progress and bottom bar, icons" width={1264} height={1278} loading="lazy" /></figure>
-                        <div className="bm-rules">
-                            {RULES.map(([title, items]) => (
-                                <div className="bm-rules__card" key={title}>
-                                    <p className="t-meta">{title}</p>
-                                    <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
-                                </div>
-                            ))}
-                        </div>
+                <div className="bm-system">
+                    <div className="bm-system__card">
+                        <p className="t-meta">Colour</p>
+                        <div className="bm-swatches">{COLOURS.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
+                        <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
                     </div>
-                </details>
+                    <div className="bm-system__card">
+                        <p className="t-meta">Type · Plus Jakarta Sans</p>
+                        <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={425} height={330} loading="lazy" />
+                    </div>
+                </div>
+                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Buttons, fields, cards, time slots and icons" width={1140} height={600} loading="lazy" /></figure>
 
                 <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
                 <div className="bm-flow">
