@@ -1143,3 +1143,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-link .t-muted { margin: 0; font-size: 15px; }
 .bm-link__mid { align-self: start !important; margin-top: 238px !important; }
 @media (max-width: 760px) { .bm-link { grid-template-columns: 1fr; gap: 18px; } .bm-link__mid { margin-top: 0 !important; justify-self: center; } .bm-link__mid span { transform: rotate(90deg); } }
+.ks__step .t-body { font-size: 16px; line-height: 1.55; }
+.ks__step .t-section { font-size: 24px; }
