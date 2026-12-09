@@ -268,7 +268,7 @@ export default function BookingMe() {
 
                 <Caption id="testing" label="03 - Testing &amp; redesign" heading="Why pick a time twice?" body="Eight people tested the team’s 15-screen prototype one-on-one, each booking an appointment from start to finish. We recorded 90% average task completion for that prototype. A tester’s question showed where the flow needed work: “Why pick a time twice?”" />
                 <div className="ba">{baRow(AVAILABILITY_STEP)}</div>
-                <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Once they choose a clinic, they can pick a time for the actual appointment.</p>
+                <p className="t-body">In my redesign, “Pick a range” gives people with a fixed window a way to narrow the search. “Any time” lets people with flexible schedules skip that filter. Even with a calendar connected, “Any time” shows every opening, including ones that overlap with existing plans. Once they choose a clinic, they can pick a time for the actual appointment.</p>
 
                 <div className="at-sub"><h3 className="t-section">From a free evening to a 6:15 appointment</h3></div>
                 <KeyScreens items={KEY} />
