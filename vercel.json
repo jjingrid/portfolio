@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/sock-goblin", "destination": "/sock-goblin/index.html" },
+    { "source": "/sock-goblin/workshop", "destination": "/sock-goblin/workshop/index.html" },
     { "source": "/((?!assets/|favicon|sock-goblin(?:/|$)).*)", "destination": "/index.html" }
   ]
 }

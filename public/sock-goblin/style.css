@@ -698,3 +698,6 @@ body {
   .sock-page .holiday-lights { top: 64px; }
   .sock-page .game-shell { padding-top: 47px; }
 }
+
+.workshop-link { gap: 10px; background: #245845; box-shadow: 0 4px 0 #102f2a; text-decoration: none; }
+.workshop-link:hover { background: #2d6e56; box-shadow: 0 6px 0 #102f2a; }

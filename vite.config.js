@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         portfolio: fileURLToPath(new URL("./index.html", import.meta.url)),
         sockGoblin: fileURLToPath(new URL("./sock-goblin/index.html", import.meta.url)),
+        sockWorkshop: fileURLToPath(new URL("./sock-goblin/workshop/index.html", import.meta.url)),
       },
     },
   },
