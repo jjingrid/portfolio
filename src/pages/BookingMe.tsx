@@ -234,49 +234,48 @@ export default function BookingMe() {
 
                 <Caption id="visual" label="04 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
-                    <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
                         <p>Each appointment type gets its own small line icon in a soft colour, while the cards stay white. The label still names the appointment, and the icon helps you spot its type when scanning the week.</p>
                         <p>Purple is only used for actions, selection and progress. Everything else stays white and grey, so clinic photos and logos can bring their own colour.</p>
                     </figcaption>
                     <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: white appointment cards with a blue tooth icon for the dental check-up and orange scissors for the haircut" width={1140} height={635} loading="lazy" />
                 </figure>
-                <div className="bm-system">
-                    <div className="bm-system__card">
-                        <p className="t-meta">Colour</p>
-                        <div className="bm-swatches">{COLOURS.map(([n, c, use]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c} · {use}</small></p></div>)}</div>
-                        <p className="t-meta bm-system__sub">Category icons</p>
-                        <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
-                    </div>
-                    <div className="bm-system__card">
-                        <p className="t-meta">Type · Plus Jakarta Sans</p>
-                        <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={480} height={313} loading="lazy" />
-                    </div>
+                <div className="bm-system__card">
+                    <p className="t-meta">Colour</p>
+                    <div className="bm-swatches">{COLOURS.map(([n, c, use]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c} · {use}</small></p></div>)}</div>
+                    <p className="t-meta bm-system__sub">Category icons</p>
+                    <div className="bm-swatches bm-swatches--types">{TYPES.map(([n, c]) => <div key={n}><span style={{ background: c }} /><p>{n}<br /><small>{c}</small></p></div>)}</div>
                 </div>
-                <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Components library: buttons, fields and controls, selection states, time slots, range picker, cards, info and contact rows, progress and bottom bar, icons" width={1264} height={1278} loading="lazy" /></figure>
-                <div className="bm-rules">
-                    {RULES.map(([title, items]) => (
-                        <div className="bm-rules__card" key={title}>
-                            <p className="t-meta">{title}</p>
-                            <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
+                <details className="cmp-more">
+                    <summary>See typography, components and design rules</summary>
+                    <div className="bm-system-details">
+                        <div className="bm-system__card">
+                            <p className="t-meta">Type · Plus Jakarta Sans</p>
+                            <img src="/assets/booking/system/type.webp" alt="Type scale: display, title, heading, body, small, label" width={480} height={313} loading="lazy" />
+                        </div>
+                        <figure className="bm-system__components"><img src="/assets/booking/system/components.webp" alt="Components library: buttons, fields and controls, selection states, time slots, range picker, cards, info and contact rows, progress and bottom bar, icons" width={1264} height={1278} loading="lazy" /></figure>
+                        <div className="bm-rules">
+                            {RULES.map(([title, items]) => (
+                                <div className="bm-rules__card" key={title}>
+                                    <p className="t-meta">{title}</p>
+                                    <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </details>
+
+                <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
+                <div className="bm-flow">
+                    {STORY.map(([title, text], i) => (
+                        <div className="bm-flow__step" key={title}>
+                            <span className="flow__num">{i + 1}</span>
+                            <p className="flow__title">{title}</p>
+                            <p className="flow__text">{text}</p>
+                            <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
                         </div>
                     ))}
                 </div>
-
-                <Caption id="design" label="05 - Booking walkthrough" heading="Owen books a physio visit" body="In this scenario, Owen is free Thursday from 5 to 8 pm. He chooses Restore Physiotherapy and books the 6:15 pm slot." />
-                <details className="cmp-more">
-                    <summary>See the full ten-screen walkthrough</summary>
-                    <div className="bm-flow">
-                        {STORY.map(([title, text], i) => (
-                            <div className="bm-flow__step" key={title}>
-                                <span className="flow__num">{i + 1}</span>
-                                <p className="flow__title">{title}</p>
-                                <p className="flow__text">{text}</p>
-                                <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
-                            </div>
-                        ))}
-                    </div>
-                </details>
 
                 <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit." />
             </div>
