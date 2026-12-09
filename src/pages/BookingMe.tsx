@@ -164,6 +164,7 @@ export default function BookingMe() {
                     <div className="at-intro__text">
                         <p className="t-meta">UX Research &amp; Design · School Project · Fall 2026</p>
                         <h1 className="case-title">OneBook</h1>
+                        <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
                             <p>Owen works full time and is only free after 5 pm. To book physiotherapy, he has to check individual clinic calendars for an evening slot.</p>
                             <p>OneBook is designed to use your calendar to find appointment times that fit, then add the visit back to your calendar once you book.</p>
