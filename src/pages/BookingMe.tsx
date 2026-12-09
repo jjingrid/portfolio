@@ -73,7 +73,7 @@ const OWEN = {
 const ANSWERS: [number, string, string, number][] = [
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
-    [0, "Your bookings and your calendar, linked", "Every booking goes straight into your own calendar and updates if you reschedule or cancel. No copying it over by hand.", 9],
+    [0, "Your bookings and your calendar, linked", "OneBook uses free time from a connected calendar to narrow the search. Once you book, it adds the visit and updates the entry if you reschedule or cancel.", 9],
 ]
 
 // the screens that carry the idea, with the part each one is about
@@ -167,7 +167,7 @@ export default function BookingMe() {
                         <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
                             <p>Owen works full time and is only free after 5 pm. To book physiotherapy, he has to check individual clinic calendars for an evening slot.</p>
-                            <p>OneBook starts with when you’re free, then shows only the clinics and times that fit.</p>
+                            <p>OneBook is designed to use your calendar to find appointment times that fit, then add the visit back to your calendar once you book.</p>
                             <p>On the team prototype, I refined the booking flow, revised the wireframes and built the interactions. I then designed and built the next iteration independently.</p>
                         </div>
                     </div>
@@ -213,7 +213,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We [[moved availability to the start]] so Owen could find clinics with a slot after work before opening any individual calendars. After booking, the visit is [[added to his own calendar]] and updates if he reschedules, so booking and calendar stay linked." />
+                <Caption id="idea" label="02 - The solution" heading="Start with your free time" body="The interviews showed how work schedules can limit where people book. We designed OneBook to [[read your availability from a connected calendar]] and show clinics with openings that fit. You can also enter your hours by hand, as shown in the walkthrough. Once you book, OneBook [[adds the visit to your calendar]] and updates it if you reschedule." />
                 <div className="bm-order">
                     {ORDER.map(([name, steps]) => (
                         <div className="bm-order__row" key={name}>
@@ -332,7 +332,7 @@ export default function BookingMe() {
                     ))}
                 </div>
 
-                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test my redesigned prototype to see whether people understand why they choose a time twice, and whether they can adjust their availability when no appointments fit. Next, the app could read your calendar to fill in your free time, so you don’t pick hours by hand." />
+                <Caption id="next" label="06 - What’s next" heading="Test the two time decisions" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether calendar suggestions match when people actually want to book, and whether they can adjust those hours when no appointments fit." />
             </div>
 
             <ProjectNavigation />
