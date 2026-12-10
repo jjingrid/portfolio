@@ -25,7 +25,7 @@ const HOMEPAGE = img("nm44hoFGfT4GsAp25XcFj7zon6U.png")
 
 const MARK_DETAILS = [
     { label: "Wordmark", src: LOGO, sourceSize: [2288, 1292], rect: [60, 45, 440, 330], alt: "The stacked Common Ground wordmark with three linked figures in place of the two m’s.", text: "The orange, blue and purple dots are the figures’ heads." },
-    { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: [1900, 60, 1140, 855], alt: "The orange cup sleeve, where the three white figures are drawn large across one side.", text: "On the sleeve, the figures get big enough to read on their own." },
+    { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: [1900, 60, 1140, 855], alt: "A coffee cup wearing the orange Common Ground sleeve, with the large white figures facing out.", text: "On the sleeve, the figures get big enough to read on their own." },
     { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 90, 1150, 862], alt: "The Common Ground homepage banner, with a row of linked figures above the Find Your Common Ground headline.", text: "I used a longer row of linked figures above the homepage headline." },
 ] as const
 
@@ -97,7 +97,9 @@ export default function CommonGround() {
                     {MARK_DETAILS.map(({ label, src, sourceSize, rect, alt, text }) => (
                         <figure key={label}>
                             <div className="cg-mark-details__image">
-                                {rect
+                                {label === "Cup sleeve"
+                                    ? <SleeveWrap mode="showcase" spinSpeed={0} startAngle={0} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} alt={alt} />
+                                    : rect
                                     ? <Crop src={src} sourceSize={sourceSize} alt={alt} box={[
                                         rect[0] / sourceSize[0] * 100,
                                         rect[1] / sourceSize[1] * 100,

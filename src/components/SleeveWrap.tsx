@@ -99,7 +99,7 @@ export default function SleeveWrap(props) {
     React.useEffect(() => {
         const el = box.current
         const deg = 180 / Math.PI
-        let raf = 0, p = 0, target = null, from = 0, t0 = 0, rot = 0, vel = 0, drag = false, lastX = 0, startX = 0, moved = 0
+        let raf = 0, p = 0, target = null, from = 0, t0 = 0, rot = props.startAngle || 0, vel = 0, drag = false, lastX = 0, startX = 0, moved = 0
         const draw = () => {
             const R = rot * p * p * (3 - 2 * p) // turn the whole cup + sleeve about the cup's own axis
             strips.current.forEach((sEl, i) => {
