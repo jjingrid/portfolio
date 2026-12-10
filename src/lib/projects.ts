@@ -18,7 +18,7 @@ export const PROJECTS = [
         path: "/work/common-ground",
         title: "Common Ground",
         selected: false,
-        description: "A full café brand identity, built in 7.5 hours. 1st place at DesignJam 2026.",
+        description: "A café brand identity and website, built by a team of three in 7.5 hours. 1st place at DesignJam 2026.",
         tags: ["Branding", "Visual identity", "Web"],
     },
     {

@@ -14,7 +14,7 @@ const ROUTES = [
     { path: "/about", title: "About · Ingrid Jiang", description: "About Yuezhou (Ingrid) Jiang, UX designer." },
     { path: "/work/onebook", title: "OneBook · Ingrid Jiang", description: "Every appointment in one app, booked around your free time. From interviews to a prototype tested over 8 rounds." },
     { path: "/work/aftertaste", title: "Aftertaste · Ingrid Jiang", description: "A taste of home, found through other people’s memories. 2nd place at Rekindle Designathon 2026." },
-    { path: "/work/common-ground", title: "Common Ground · Ingrid Jiang", description: "A café brand identity built in 7.5 hours. 1st place at DesignJam 2026." },
+    { path: "/work/common-ground", title: "Common Ground · Ingrid Jiang", description: "A café brand identity and website, built by a team of three in 7.5 hours. 1st place at DesignJam 2026." },
 ]
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
