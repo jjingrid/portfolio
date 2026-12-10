@@ -1167,3 +1167,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bm-answers { gap: 20px; }
 .bm-answers__row { padding: 28px 28px 32px; border-radius: 10px; background: #f2f4f7; }
 @media (max-width: 760px) { .bm-link { padding: 28px 22px; } .bm-answers__row { padding: 22px; } }
+
+/* Aftertaste: Request -> Community replies, two full phones on one panel */
+.at-pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: start; margin: 24px 0 32px; padding: 44px 48px 40px; border-radius: 10px; background: #f5f2ee; }
+.at-pair__item { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.at-pair__item img { width: 240px; max-width: 100%; height: auto; filter: drop-shadow(0 12px 22px rgba(80, 50, 20, .14)); }
+.at-pair__item figcaption { margin-top: 22px; }
+.at-pair__item .t-meta { margin: 0 0 6px; }
+.at-pair__item .t-title { margin: 0 0 8px; }
+.at-pair__item .t-muted { margin: 0; font-size: 15px; }
+.at-pair__mid { margin: 240px 0 0; justify-self: center; transform: translateX(-40px); display: flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8a5a2b; white-space: nowrap; }
+.at-pair__mid span { font-size: 22px; letter-spacing: 0; }
+@media (max-width: 760px) { .at-pair { grid-template-columns: 1fr; gap: 18px; padding: 28px 22px; } .at-pair__mid { margin: 0; transform: none; } .at-pair__mid span { transform: rotate(90deg); } }

@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { ProjectNavigation, CaseLayout, Caption, Info, SlideDeck } from "../components/Site"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
@@ -195,19 +196,19 @@ export default function Aftertaste() {
                 </details>
 
                 <Caption id="decisions" label="04 - Design decisions" heading="From a memory to a recipe" body="I designed the Request and Community replies screens to keep Sophia’s clues easy to spot. She can describe a snack without knowing its name, and someone who recognises it can reply with a recipe." />
-                <div className="at-clue-pair">
-                    {CLUE_STEPS.map(({ label, title, description, screen, alt }) => (
-                        <figure className="at-clue" key={screen}>
-                            <figcaption>
-                                <p className="t-muted">{label}</p>
-                                <h3 className="t-title">{title}</h3>
-                                <p className="t-body">{description}</p>
-                            </figcaption>
-                            <div className={`at-clue__crop at-clue__crop--${screen === 3 ? "request" : "reply"}`}>
+                <div className="at-pair">
+                    {CLUE_STEPS.map(({ label, title, description, screen, alt }, i) => (
+                        <Fragment key={screen}>
+                            {i === 1 && <p className="at-pair__mid">A reader replies<span aria-hidden="true">→</span></p>}
+                            <figure className="at-pair__item">
                                 <img src={phone(screen)} alt={alt} width={560} height={1149} loading="lazy" />
-                                <span className="at-clue__mark" aria-hidden="true" />
-                            </div>
-                        </figure>
+                                <figcaption>
+                                    <p className="t-meta">{label}</p>
+                                    <h3 className="t-title">{title}</h3>
+                                    <p className="t-muted">{description}</p>
+                                </figcaption>
+                            </figure>
+                        </Fragment>
                     ))}
                 </div>
                 <details className="cmp-more">
