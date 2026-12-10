@@ -98,7 +98,7 @@ export default function CommonGround() {
                         <figure key={label}>
                             <div className="cg-mark-details__image">
                                 {label === "Cup sleeve"
-                                    ? <SleeveWrap mode="showcase" spinSpeed={0} startAngle={0} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} alt={alt} />
+                                    ? <div className="cg-mark-details__cup"><SleeveWrap mode="showcase" spinSpeed={0} startAngle={-95} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} alt={alt} /></div>
                                     : rect
                                     ? <Crop src={src} sourceSize={sourceSize} alt={alt} box={[
                                         rect[0] / sourceSize[0] * 100,
