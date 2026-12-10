@@ -25,8 +25,8 @@ const HOMEPAGE = img("nm44hoFGfT4GsAp25XcFj7zon6U.png")
 
 const MARK_DETAILS = [
     { label: "Wordmark", src: LOGO, sourceSize: [2288, 1292], rect: [60, 45, 440, 330], alt: "The stacked Common Ground wordmark with three linked figures in place of the two m’s.", text: "The orange, blue and purple dots are the figures’ heads." },
-    { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: null, alt: "The complete orange cup sleeve dieline, with the wordmark on the left and enlarged white figures on the right.", text: "On the sleeve, the figures get big enough to read on their own." },
-    { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 0, 1440, 960], alt: "The Common Ground homepage with its navigation, linked figures and Find Your Common Ground banner.", text: "I used a longer row of linked figures above the homepage headline." },
+    { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: [1900, 60, 1140, 855], alt: "The orange cup sleeve, where the three white figures are drawn large across one side.", text: "On the sleeve, the figures get big enough to read on their own." },
+    { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 90, 1440, 1080], alt: "The Common Ground homepage banner, with a row of linked figures above the Find Your Common Ground headline.", text: "I used a longer row of linked figures above the homepage headline." },
 ] as const
 
 // The supporting visual-system slides, cropped to their content in % of the original.

@@ -13,8 +13,13 @@
     display: grid;
     align-items: center;
     aspect-ratio: 4 / 3;
-    outline: 1px solid #e9e5de;
-    outline-offset: -1px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f5f2ee;
+}
+
+.cg-mark-details__image img {
+    mix-blend-mode: multiply;
 }
 
 .cg-mark-details__image > img {
