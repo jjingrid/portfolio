@@ -20,15 +20,48 @@ export default function StoryPlayer(props) {
     const [open, setOpen] = React.useState(!props.startOnFeed && !props.postOnly)
     const [seen, setSeen] = React.useState(false)
     const [origin, setOrigin] = React.useState("12% 4%")
-    const openStory = (o) => { setOrigin(o || "12% 4%"); setI(0); setK(0); setLoop((v) => v + 1); setPop((v) => v + 1); setOpen(true) }
-    const closeStory = () => { setOpen(false); setSeen(true); setI(0); setK(0) }
+    const player = React.useRef<HTMLDivElement>(null)
+    const closeButton = React.useRef<HTMLButtonElement>(null)
+    const opener = React.useRef<(() => HTMLElement | null) | null>(null)
+    const restoreFocus = React.useRef(false)
+    const openStory = React.useCallback((position: string, returnTo: () => HTMLElement | null) => {
+        opener.current = returnTo
+        setOrigin(position)
+        setI(0)
+        setK(0)
+        setLoop((value) => value + 1)
+        setPop((value) => value + 1)
+        setOpen(true)
+    }, [])
+    const openFromFeed = (position: string, source: "row" | "post") => {
+        openStory(position, () => player.current?.querySelector<HTMLElement>(`[data-story-trigger="${source}"]`) ?? null)
+    }
+    const closeStory = (returnFocus = true) => {
+        restoreFocus.current = returnFocus
+        setOpen(false)
+        setSeen(true)
+        setI(0)
+        setK(0)
+    }
+    React.useLayoutEffect(() => {
+        if (open) {
+            if (opener.current) closeButton.current?.focus()
+        } else {
+            if (restoreFocus.current) opener.current?.()?.focus()
+            restoreFocus.current = false
+            opener.current = null
+        }
+    }, [open, pop])
     // opened from the profile page (IgProfile): restart from the first frame with an open animation
     React.useEffect(() => {
         if (props.postOnly) return
-        const on = () => { setOrigin("16% 9%"); setI(0); setK(0); setLoop((v) => v + 1); setPop((v) => v + 1); setOpen(true) }
+        const on = (event: Event) => {
+            const trigger = (event as CustomEvent<HTMLButtonElement>).detail
+            openStory("16% 9%", () => trigger instanceof HTMLElement ? trigger : null)
+        }
         window.addEventListener("cg-story-open", on)
         return () => window.removeEventListener("cg-story-open", on)
-    }, [props.postOnly])
+    }, [props.postOnly, openStory])
     React.useEffect(() => {
         if (isCanvas || !open) return
         const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -37,7 +70,7 @@ export default function StoryPlayer(props) {
         const tick = (t) => {
             const f = (t - t0) / (seconds * 1000)
             if (reduce) { setK(1); return }
-            if (f >= 1) { if (props.startOnFeed && i === n - 1) { closeStory(); return } setK(0); setI((v) => (v + 1) % n); setLoop((v) => v + 1); return }
+            if (f >= 1) { if (props.startOnFeed && i === n - 1) { closeStory(player.current?.contains(document.activeElement) ?? false); return } setK(0); setI((v) => (v + 1) % n); setLoop((v) => v + 1); return }
             setK(f)
             raf = requestAnimationFrame(tick)
         }
@@ -76,7 +109,7 @@ export default function StoryPlayer(props) {
                         </span>
                         <span style={{ display: "block", marginTop: "1.2cqw", fontSize: "3cqw", color: "#262626" }}>Your story</span>
                     </div>
-                    <button aria-label={"View " + handle + "'s story"} onClick={() => openStory("40% 9%")} style={{ flex: "none", width: "19cqw", padding: 0, border: 0, background: "none", cursor: "pointer", textAlign: "center", fontFamily: sys }}>
+                    <button data-story-trigger="row" aria-label={"View " + handle + "'s story"} onClick={() => openFromFeed("40% 9%", "row")} style={{ flex: "none", width: "19cqw", padding: 0, border: 0, background: "none", cursor: "pointer", textAlign: "center", fontFamily: sys }}>
                         <span style={{ display: "block", width: "19cqw", height: "19cqw", borderRadius: "50%", padding: "0.8cqw", boxSizing: "border-box", background: seen ? "#c7c7cc" : "conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)", animation: seen ? "none" : "spRing 1.8s ease-in-out infinite" }}>
                             <span style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", padding: "0.8cqw", boxSizing: "border-box", background: "#fff" }}>
                                 <span style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", background: avBg, boxShadow: "inset 0 0 0 0.5px rgba(0,0,0,.12)" }} />
@@ -95,7 +128,7 @@ export default function StoryPlayer(props) {
                 </div>}
                 {/* post */}
                 <div style={{ display: "flex", alignItems: "center", gap: "2.6cqw", padding: "2.4cqw 3.4cqw" }}>
-                    <PostAvatar aria-label={props.postOnly ? undefined : "View " + handle + "'s story"} onClick={props.postOnly ? undefined : () => openStory("10% 30%")} style={{ flex: "none", width: "10.5cqw", height: "10.5cqw", borderRadius: "50%", padding: "0.6cqw", border: 0, background: seen ? "#c7c7cc" : "conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)", cursor: "pointer", boxSizing: "border-box" }}>
+                    <PostAvatar data-story-trigger={props.postOnly ? undefined : "post"} aria-label={props.postOnly ? undefined : "View " + handle + "'s story"} onClick={props.postOnly ? undefined : () => openFromFeed("10% 30%", "post")} style={{ flex: "none", width: "10.5cqw", height: "10.5cqw", borderRadius: "50%", padding: "0.6cqw", border: 0, background: seen ? "#c7c7cc" : "conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75)", cursor: "pointer", boxSizing: "border-box" }}>
                         <span style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", border: "0.6cqw solid #fff", boxSizing: "border-box", background: avBg }} />
                     </PostAvatar>
                     <span style={{ lineHeight: 1.2 }}>
@@ -132,7 +165,12 @@ export default function StoryPlayer(props) {
     )
     const side = (top, h, left) => ({ position: "absolute", top, height: h, width: "1.2%", [left ? "left" : "right"]: "-0.9%", background: "#2a2a2c", borderRadius: 2 } as React.CSSProperties)
     return (
-        <div style={{ position: "relative", width: "100%", aspectRatio: "71.5 / 147.5" }}>
+        <div ref={player} onKeyDown={(event) => {
+            if (event.key !== "Escape" || !open || !props.startOnFeed) return
+            event.preventDefault()
+            event.stopPropagation()
+            closeStory()
+        }} style={{ position: "relative", width: "100%", aspectRatio: "71.5 / 147.5" }}>
             <div style={side("17%", "4%", true)} />
             <div style={side("24%", "8%", true)} />
             <div style={side("34%", "8%", true)} />
@@ -173,7 +211,10 @@ export default function StoryPlayer(props) {
                         <span style={{ opacity: 0.7 }}>{ago}</span>
                         <span style={{ marginLeft: "auto", display: "flex", gap: 12, alignItems: "center" }}>
                             <svg width="16" height="4" viewBox="0 0 16 4" fill="#fff" aria-hidden="true"><circle cx="2" cy="2" r="1.6" /><circle cx="8" cy="2" r="1.6" /><circle cx="14" cy="2" r="1.6" /></svg>
-                            <svg onClick={props.startOnFeed ? closeStory : undefined} role={props.startOnFeed ? "button" : undefined} aria-label={props.startOnFeed ? "Close story" : undefined} style={{ cursor: props.startOnFeed ? "pointer" : "default", position: "relative", zIndex: 4 }} width="13" height="13" viewBox="0 0 13 13" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10" /></svg>
+                            {props.startOnFeed && <button type="button" ref={closeButton} aria-label="Close story" onClick={() => closeStory()}
+                                style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: 4, position: "relative", zIndex: 4 }}>
+                                <svg width="13" height="13" viewBox="0 0 13 13" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10" /></svg>
+                            </button>}
                         </span>
                     </div>
                     {/* reply bar */}

@@ -17,9 +17,9 @@ export default function IgProfile(props) {
     const crops = String(props.crops || "").split(";").map((s) => s.trim())
     const [seen, setSeen] = React.useState(false)
     const [tapped, setTapped] = React.useState(false)
-    const open = () => {
+    const open = (event: React.MouseEvent<HTMLButtonElement>) => {
         setSeen(true); setTapped(true)
-        try { window.dispatchEvent(new CustomEvent("cg-story-open")) } catch (e) {}
+        window.dispatchEvent(new CustomEvent("cg-story-open", { detail: event.currentTarget }))
     }
     const sys = "-apple-system, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif"
     const side = (top, h, left) => ({ position: "absolute", top, height: h, width: "1.2%", [left ? "left" : "right"]: "-0.9%", background: "#2a2a2c", borderRadius: 2 } as React.CSSProperties)

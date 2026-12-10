@@ -79,9 +79,12 @@ export default function LogoCycle(rawProps) {
                     </div>
                 ))}
             </div>
-            <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 14 }}>
+            <div style={{ display: "flex", justifyContent: "center", marginTop: 4 }}>
                 {seq.map((_, k) => (
-                    <button key={k} aria-label={"Colorway " + (k + 1)} onClick={() => setC(k)} style={{ width: 7, height: 7, padding: 0, border: 0, borderRadius: "50%", background: k === c % seq.length ? "#1a1814" : "#d6d3cd", cursor: "pointer", transition: "background .3s ease" }} />
+                    <button key={k} type="button" aria-label={"Colorway " + (k + 1)} aria-pressed={k === c % seq.length} onClick={() => setC(k)}
+                        style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", cursor: "pointer" }}>
+                        <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: k === c % seq.length ? "#1a1814" : "#d6d3cd" }} />
+                    </button>
                 ))}
             </div>
         </div>

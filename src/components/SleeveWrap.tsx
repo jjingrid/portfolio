@@ -200,7 +200,7 @@ export default function SleeveWrap(props) {
     }
     const lidR = rCupTop + 5, domeR = rCupTop * 0.8
     return (
-        <div ref={box} role={props.mode === "showcase" ? "img" : "button"} tabIndex={props.mode === "showcase" ? -1 : 0} aria-label={props.mode === "showcase" ? props.alt : props.alt + ". Drag or press Enter to wrap and unwrap the sleeve."} style={{ position: "relative", width: "100%", height: "100%", perspective: 1100, display: "grid", placeItems: "center", cursor: props.mode === "showcase" ? "default" : "grab", touchAction: "pan-y", userSelect: "none", outline: "none" }}>
+        <div ref={box} role={props.mode === "showcase" ? "img" : "button"} tabIndex={props.mode === "showcase" ? -1 : 0} aria-label={props.mode === "showcase" ? props.alt : props.alt + ". Drag or press Enter to wrap and unwrap the sleeve."} style={{ position: "relative", width: "100%", height: "100%", perspective: 1100, display: "grid", placeItems: "center", cursor: props.mode === "showcase" ? "default" : "grab", touchAction: "pan-y", userSelect: "none" }}>
             <div style={{ position: "absolute", left: 0, right: 0, bottom: 4, display: "flex", justifyContent: "center", alignItems: "center", gap: 8, font: "500 12px/1.4 'DM Sans', system-ui, sans-serif", letterSpacing: ".06em", textTransform: "uppercase", color: "#6f6c66", pointerEvents: "none", transition: "opacity .4s ease", opacity: props.mode === "showcase" ? 0 : hintOn || state !== "busy" ? 1 : 0 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#C2456E", animation: hintOn ? "swPulse 1.6s ease-in-out infinite" : "none" }} />
                 {state === "wrapped" ? props.hintWrapped : props.hintFlat}
