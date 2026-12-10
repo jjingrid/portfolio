@@ -26,7 +26,7 @@ const HOMEPAGE = img("nm44hoFGfT4GsAp25XcFj7zon6U.png")
 const MARK_DETAILS = [
     { label: "Wordmark", src: LOGO, sourceSize: [2288, 1292], rect: [60, 45, 440, 330], alt: "The stacked Common Ground wordmark with three linked figures in place of the two m’s.", text: "The orange, blue and purple dots are the figures’ heads." },
     { label: "Cup sleeve", src: DIELINE, sourceSize: [3226, 1126], rect: [1900, 60, 1140, 855], alt: "A coffee cup wearing the orange Common Ground sleeve, with the large white figures facing out.", text: "On the sleeve, the figures get big enough to read on their own." },
-    { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 90, 1150, 862], alt: "The Common Ground homepage banner, with a row of linked figures above the Find Your Common Ground headline.", text: "I used a longer row of linked figures above the homepage headline." },
+    { label: "Website", src: HOMEPAGE, sourceSize: [1440, 3358], rect: [0, 0, 1440, 900], alt: "The Common Ground homepage banner, with a row of linked figures above the Find Your Common Ground headline.", text: "I used a longer row of linked figures above the homepage headline." },
 ] as const
 
 // The supporting visual-system slides, cropped to their content in % of the original.
@@ -99,6 +99,8 @@ export default function CommonGround() {
                             <div className="cg-mark-details__image">
                                 {label === "Cup sleeve"
                                     ? <div className="cg-mark-details__cup"><SleeveWrap mode="showcase" spinSpeed={0} startAngle={-95} dieline={DIELINE} cupColor="#F6F3EE" lidColor="#1d1d1f" slices={32} alt={alt} /></div>
+                                    : label === "Website"
+                                    ? <div className="cg-laptop"><div className="cg-laptop__screen"><Crop src={src} sourceSize={sourceSize} alt={alt} box={[0, 0, 100, 900 / 3358 * 100]} /></div><div className="cg-laptop__base" /></div>
                                     : rect
                                     ? <Crop src={src} sourceSize={sourceSize} alt={alt} box={[
                                         rect[0] / sourceSize[0] * 100,

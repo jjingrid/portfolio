@@ -48,3 +48,38 @@
     height: 100%;
     transform: scale(1.25);
 }
+
+.cg-laptop {
+    width: 86%;
+    justify-self: center;
+}
+
+.cg-laptop__screen {
+    padding: 6px 6px 8px;
+    border-radius: 8px 8px 0 0;
+    background: #1d1d1f;
+}
+
+.cg-laptop__screen > * {
+    display: block;
+}
+
+.cg-laptop__base {
+    position: relative;
+    height: 9px;
+    margin: 0 -7%;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(#d9d8d6, #b9b8b5);
+}
+
+.cg-laptop__base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16%;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    transform: translateX(-50%);
+    background: #a6a5a2;
+}
