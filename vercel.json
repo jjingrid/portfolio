@@ -1,7 +1,40 @@
 {
   "rewrites": [
-    { "source": "/sock-goblin", "destination": "/sock-goblin/index.html" },
-    { "source": "/sock-goblin/workshop", "destination": "/sock-goblin/workshop/index.html" },
-    { "source": "/((?!assets/|favicon|sock-goblin(?:/|$)).*)", "destination": "/index.html" }
+    {
+      "source": "/sock-goblin",
+      "destination": "/sock-goblin/index.html"
+    },
+    {
+      "source": "/sock-goblin/workshop",
+      "destination": "/sock-goblin/workshop/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/_routes_work.html"
+    },
+    {
+      "source": "/play",
+      "destination": "/_routes_play.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/_routes_about.html"
+    },
+    {
+      "source": "/work/onebook",
+      "destination": "/_routes_work_onebook.html"
+    },
+    {
+      "source": "/work/aftertaste",
+      "destination": "/_routes_work_aftertaste.html"
+    },
+    {
+      "source": "/work/common-ground",
+      "destination": "/_routes_work_common-ground.html"
+    },
+    {
+      "source": "/((?!assets/|favicon|og\\.jpg|sitemap\\.xml|robots\\.txt|_routes_|sock-goblin(?:/|$)).*)",
+      "destination": "/index.html"
+    }
   ]
 }

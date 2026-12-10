@@ -4,7 +4,7 @@ import { img } from "../lib/site"
 /**
  * Opening animation, every time the homepage is loaded or refreshed: a ring traces around my photo as it appears, my name rises,
  * hand-drawn confetti (colored-pencil stars, hearts, flowers and NCTzen notes) bursts around it,
- * then the whole thing closes into the page. It always plays through; clicks do nothing.
+ * then the whole thing closes into the page. It plays once per visit, and a click, key or scroll skips it.
  */
 // colored-pencil palette
 const COLORS = ["#e05aa8", "#4a7bd8", "#3fae7a", "#f0b81c", "#b98ae6", "#f08bb3"]
@@ -58,6 +58,7 @@ export function introWillPlay() {
         if (typeof window === "undefined") return false
         if (window.location.pathname !== "/") return false
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
+        if (window.sessionStorage.getItem("introSeen")) return false
         return true
     } catch (e) { return false }
 }
@@ -75,13 +76,17 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
     React.useEffect(() => {
         if (state === "off") return
         document.documentElement.style.overflow = "hidden"
-        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 1800 : 2500
+        try { window.sessionStorage.setItem("introSeen", "1") } catch (e) {}
+        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 1500 : 1900
         const t1 = window.setTimeout(() => setState("close"), duration)
-        return () => { clearTimeout(t1) }
+        const skip = () => setState((now) => (now === "play" ? "close" : now))
+        const events = ["pointerdown", "keydown", "wheel", "touchmove"]
+        events.forEach((name) => window.addEventListener(name, skip, { passive: true }))
+        return () => { clearTimeout(t1); events.forEach((name) => window.removeEventListener(name, skip)) }
     }, [state === "off"])
     React.useEffect(() => {
         if (state !== "close") return
-        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 320 : 720
+        const duration = window.matchMedia(MOBILE_SPLASH).matches ? 320 : 520
         const t = window.setTimeout(() => { setState("off"); document.documentElement.style.overflow = "" }, duration)
         return () => clearTimeout(t)
     }, [state])
@@ -109,6 +114,7 @@ export default function Intro({ onReveal }: { onReveal?: () => void }) {
                     <img src={img("2WWwH9GJq36AppgArpaTinwZP5Q.jpg")} alt="" />
                 </div>
             </div>
+            <p className="splash__skip">Click to skip</p>
         </div>
     )
 }

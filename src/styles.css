@@ -742,7 +742,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Opening animation (once per visit) */
 .splash { position: fixed; inset: 0; z-index: 1000; background: #fff; display: grid; place-items: center; cursor: pointer; will-change: opacity; }
 /* fade + slight zoom: runs on the GPU, so it stays smooth while the homepage loads underneath */
-.splash.is-closing { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+.splash.is-closing { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.splash__skip { position: absolute; left: 50%; bottom: 28px; margin: 0; transform: translateX(-50%); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #a3a09a; opacity: 0; animation: splashUp .4s .5s ease-out both; }
 .splash__confetti { position: absolute; inset: 0; pointer-events: none; }
 .splash__piece { position: absolute; left: var(--x); transform: translate(-50%, -50%) rotate(var(--r)) scale(0); animation: splashPop .6s cubic-bezier(.3, 1.6, .5, 1) var(--delay) both; }
 .splash__piece img, .splash__piece svg { display: block; }
