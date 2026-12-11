@@ -359,6 +359,10 @@ export default function BookingMe() {
                 </details>
 
                 <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="We haven’t tested the redesigned flow yet. Next, I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether greying out busy hours helps people choose a window that works for them, and whether they can adjust those hours when no appointments fit." />
+                <div className="at-sub">
+                    <h3 className="t-section">What was hard</h3>
+                    <p className="t-body">Choosing a time took me the longest. Not everyone works 9 to 5, and many people only have a few short windows free. I kept asking how to bring the way people already track their schedule into a booking app, when not everyone keeps that schedule on a phone. That is why connecting a calendar is optional, and anyone can still set their free time by hand.</p>
+                </div>
             </div>
 
             <ProjectNavigation />
