@@ -309,7 +309,6 @@ export default function BookingMe() {
 
                 <Caption id="visual" label="05 - Visual design" heading="Making a week of appointments easier to scan" />
                 <figure className="bm-visual-example">
-                    <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
                         <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
                     </figcaption>
