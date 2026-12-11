@@ -312,7 +312,6 @@ export default function BookingMe() {
                     <img src={screen(1)} alt="OneBook home screen showing a dental check-up and a haircut in the same appointment list" width={402} height={874} loading="lazy" />
                     <figcaption className="t-body">
                         <p>On the home screen, I used different colours and icons for a dental check-up and a haircut. The labels still name each appointment, and the colour helps you spot its type when scanning the week.</p>
-                        <p>Below are the Plus Jakarta Sans type scale, where each colour is used, and the category colours.</p>
                     </figcaption>
                     <img className="bm-visual-example__zoom" src="/assets/booking/system/home-zoom.webp" alt="Close-up: the dental check-up in blue with a tooth icon, the haircut in peach with scissors" width={1140} height={635} loading="lazy" />
                 </figure>
