@@ -73,7 +73,6 @@ const OWEN = {
 const ANSWERS: [number, string, string, number][] = [
     [2, "Every booking in one week", "Home shows everything you’ve booked, and you can turn on a reminder 24 hours before.", 1],
     [3, "One app for every kind of appointment", "Dental, beauty, physio, health and vision all start from the same booking flow.", 2],
-    [0, "Your bookings and your calendar, linked", "Busy hours from your connected calendar are greyed out before you pick a window. Once you book, the visit is added and updates if you reschedule or cancel.", 9],
 ]
 
 // the screens that carry the idea, with the part each one is about
