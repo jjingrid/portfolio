@@ -3,7 +3,6 @@ export const PROJECTS = [
         path: "/work/onebook",
         title: "OneBook",
         selected: true,
-        inProgress: true,
         description: "Every appointment in one app, booked around your free time. From interviews to a prototype tested over 8 rounds.",
         tags: ["UX research", "UX design", "Interviews", "Prototype"],
     },

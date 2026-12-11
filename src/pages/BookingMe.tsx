@@ -169,7 +169,6 @@ export default function BookingMe() {
                     <div className="at-intro__text">
                         <p className="t-meta">UX Research &amp; Design · School Project · Fall 2026</p>
                         <h1 className="case-title">OneBook</h1>
-                        <p className="bm-wip"><span aria-hidden="true" />Case study in progress</p>
                         <div className="t-body">
                             <p>Owen works full time. For this physio visit, he is free Thursday from 5 to 8 pm, and he has to check individual clinic calendars for an evening slot.</p>
                             <p>OneBook greys out busy hours from your connected calendar. Pick a window, then see which clinics have openings that fit. Once you book, it adds the visit to your calendar.</p>
@@ -359,7 +358,7 @@ export default function BookingMe() {
                     </div>
                 </details>
 
-                <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether greying out busy hours helps people choose a window that works for them, and whether they can adjust those hours when no appointments fit." />
+                <Caption id="next" label="06 - What’s next" heading="What I’d test next" body="We haven’t tested the redesigned flow yet. Next, I’d test whether people can tell the difference between setting their availability and choosing an appointment time. I’d also check whether greying out busy hours helps people choose a window that works for them, and whether they can adjust those hours when no appointments fit." />
             </div>
 
             <ProjectNavigation />
