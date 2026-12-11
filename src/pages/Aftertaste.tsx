@@ -1,4 +1,3 @@
-import { Fragment } from "react"
 import { ProjectNavigation, CaseLayout, Caption, Info, SlideDeck } from "../components/Site"
 import PhoneTrio from "../components/PhoneTrio"
 import JourneyBoard from "../components/JourneyBoard"
@@ -87,22 +86,6 @@ const REPLY_NOTES: Note[] = [
     { side: "right", phone: 1, top: 86, dot: [84, 71], title: "Mark as found", text: "Once the recipe is found, the post says so and the search is closed." },
 ]
 
-const CLUE_STEPS = [
-    {
-        label: "Request",
-        title: "Sweet, sticky, crispy",
-        description: "Sophia tells the story in her own words. The clue chips pull out what someone might recognise, and the location tags tell them where she ate it.",
-        screen: 3,
-        alt: "The request shows Sweet, Sticky, Crispy and After school as clues, with Changsha among the location tags.",
-    },
-    {
-        label: "Community replies",
-        title: "Tang you ba ba",
-        description: "A reader recognises the snack and shares her grandma’s recipe. Sophia pins the reply right under her clues.",
-        screen: 6,
-        alt: "The pinned community reply names Tang you ba ba and includes a family recipe.",
-    },
-]
 
 export default function Aftertaste() {
     return (
@@ -196,30 +179,12 @@ export default function Aftertaste() {
                 </details>
 
                 <Caption id="decisions" label="04 - Design decisions" heading="From a memory to a recipe" body="I designed the Request and Community replies screens to keep Sophia’s clues easy to spot. She can describe a snack without knowing its name, and someone who recognises it can reply with a recipe." />
-                <div className="at-pair">
-                    {CLUE_STEPS.map(({ label, title, description, screen, alt }, i) => (
-                        <Fragment key={screen}>
-                            {i === 1 && <p className="at-pair__mid">A reader replies<span aria-hidden="true">→</span></p>}
-                            <figure className="at-pair__item">
-                                <img src={phone(screen)} alt={alt} width={560} height={1149} loading="lazy" />
-                                <figcaption>
-                                    <p className="t-meta">{label}</p>
-                                    <h3 className="t-title">{title}</h3>
-                                    <p className="t-muted">{description}</p>
-                                </figcaption>
-                            </figure>
-                        </Fragment>
-                    ))}
+                <div className="at-clue-details">
+                    <h3 className="t-section">Request</h3>
+                    <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
+                    <h3 className="t-section">Community replies</h3>
+                    <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
                 </div>
-                <details className="cmp-more">
-                    <summary>See the full Request and Community replies screens</summary>
-                    <div className="at-clue-details">
-                        <h3 className="t-section">Request</h3>
-                        <AnnotatedScreens screens={[phone(3)]} notes={ASK_NOTES} alt={["Ask with clues screen"]} />
-                        <h3 className="t-section">Community replies</h3>
-                        <AnnotatedScreens screens={[phone(5), phone(6)]} notes={REPLY_NOTES} alt={["Published post with pinned clues", "Community replies with a family recipe"]} />
-                    </div>
-                </details>
 
                 <Caption id="design" label="05 - Final design" heading="Sophia finds her recipe" />
                 <div className="flow">
