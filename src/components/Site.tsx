@@ -9,7 +9,6 @@ import { caseBackTarget, usePath } from "../lib/router"
 const NAV_LINKS = [
     { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
-    { label: "Play", href: "/play" },
     { label: "About", href: "/about" },
     { label: "LinkedIn", href: LINKS.linkedin, external: true },
     { label: "Resume", href: LINKS.resume, external: true },
@@ -22,7 +21,7 @@ function SiteLinks() {
             key={label}
             className="brand-link"
             href={href}
-            aria-current={href === currentPath ? "page" : href === "/work" && currentPath.startsWith("/work/") ? "location" : href === "/play" && currentPath === "/sock-goblin" ? "location" : undefined}
+            aria-current={href === currentPath ? "page" : href === "/work" && (currentPath.startsWith("/work/") || currentPath === "/sock-goblin") ? "location" : undefined}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener" : undefined}
         >
