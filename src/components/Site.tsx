@@ -74,9 +74,35 @@ function MenuButton() {
 
 /* ---------------- top bar + footer for inner pages ---------------- */
 
+// hides the bar while the visitor reads down the page, and brings it back as soon as they scroll up
+function useHideOnScroll() {
+    const [hidden, setHidden] = React.useState(false)
+    React.useEffect(() => {
+        let last = window.scrollY
+        let ticking = false
+        const onScroll = () => {
+            if (ticking) return
+            ticking = true
+            requestAnimationFrame(() => {
+                const y = window.scrollY
+                const delta = y - last
+                if (y < 80) setHidden(false)
+                else if (delta > 6) setHidden(true)
+                else if (delta < -6) setHidden(false)
+                if (Math.abs(delta) > 6 || y < 80) last = y
+                ticking = false
+            })
+        }
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+    return hidden
+}
+
 export function SiteBar({ caseStudy = false }: { caseStudy?: boolean }) {
+    const hidden = useHideOnScroll()
     return (
-        <header className="site-bar">
+        <header className={"site-bar" + (hidden ? " is-hidden" : "")}>
             {caseStudy ? (
                 <a className="site-bar__back brand-link" href={caseBackTarget()}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
