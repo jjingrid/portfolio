@@ -112,7 +112,7 @@ const STEPS: [string, string, string][] = [
 const STORY: [string, string][] = [
     ["Check the week", "Sees what’s booked, taps Book an appointment."],
     ["Pick a type", "Physiotherapy."],
-    ["Say when he’s free", "Thursday, 5 to 8 pm."],
+    ["Say when he’s free", "His calendar greys out busy hours. He picks Thursday, 5 to 8 pm."],
     ["Pick a clinic", "Each clinic shows how many times fit."],
     ["Check the clinic", "Details, contact in a sheet, then Book."],
     ["Pick a service", "Initial assessment, $90."],
@@ -299,7 +299,7 @@ export default function BookingMe() {
                                 <span className="flow__num">{i + 1}</span>
                                 <p className="flow__title">{title}</p>
                                 <p className="flow__text">{text}</p>
-                                <img className="flow__screen" src={screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
+                                <img className="flow__screen" src={i === 2 ? "/assets/booking/step-3-calendar.webp" : screen(i + 1)} alt={title + " screen"} width={402} height={874} loading="lazy" />
                             </div>
                         ))}
                     </div>
