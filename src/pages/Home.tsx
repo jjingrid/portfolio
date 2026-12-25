@@ -5,7 +5,7 @@ import { Coords } from "../components/Site"
 import { img } from "../lib/site"
 
 const CURRENTLY = [
-    "seeking a Summer & Fall 2027 UX co-op | wishing you happy holidays | getting ready for 2027, happy new year! | coding custom interactions in TypeScript",
+    "seeking a Summer & Fall 2027 UX co-op | working on a board game I designed | wishing you happy holidays | getting ready for 2027, happy new year! | coding custom interactions in TypeScript",
     "on my third cold brew | collecting McDonald's Home Alone socks (skipping the burger, just the socks) | wrapping holiday gifts",
     "a holiday playlist on Spotify | humming holiday songs",
 ]
