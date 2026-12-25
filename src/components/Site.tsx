@@ -89,7 +89,7 @@ export function SiteBar({ caseStudy = false }: { caseStudy?: boolean }) {
                     <SiteLinks />
                 </nav>
             )}
-            {caseStudy && <MenuButton />}
+            <MenuButton />
         </header>
     )
 }
