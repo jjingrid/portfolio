@@ -53,14 +53,20 @@ export default function LogoCycle(rawProps) {
         const py = rows * z === 1 ? 50 : ((0.5 - m[1] * rows * z) / (1 - rows * z)) * 100
         return px + "% " + py + "%"
     }
+    // autoplay; any click restarts the timer, and hovering pauses it so people can look
+    const [restart, setRestart] = React.useState(0)
+    const [paused, setPaused] = React.useState(false)
     React.useEffect(() => {
+        if (paused) return
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
         const id = setInterval(() => setC((v) => (v + 1) % seq.length), seconds * 1000)
         return () => clearInterval(id)
-    }, [seq.length, seconds])
+    }, [seq.length, seconds, restart, paused])
+    const go = (n) => { setC(((n % seq.length) + seq.length) % seq.length); setRestart((v) => v + 1) }
+    const cur = c % seq.length
     return (
-        <div style={{ width: "100%" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(" + rows + ", minmax(0, 1fr))", gap }}>
+        <div style={{ width: "100%" }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(" + rows + ", minmax(0, 1fr))", gap, cursor: "pointer" }} onClick={() => go(cur + 1)} title="Next colourway">
                 {Array.from({ length: rows }).map((_, r) => (
                     <div key={r} style={{ position: "relative", aspectRatio: String(tileRatio), overflow: "hidden" }}>
                         {src && Array.from({ length: cols }).map((_, k) => (
@@ -72,20 +78,25 @@ export default function LogoCycle(rawProps) {
                                     backgroundSize: cols * z * 100 + "% " + rows * z * 100 + "%",
                                     backgroundPosition: at(r, k),
                                     boxShadow: outlinedColumns?.includes(k + 1) ? "inset 0 0 0 1px var(--line)" : undefined,
-                                    opacity: k === seq[c % seq.length] ? 1 : 0,
+                                    opacity: k === seq[cur] ? 1 : 0,
                                     transition: "opacity 1s ease",
                                 }} />
                         ))}
                     </div>
                 ))}
             </div>
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 4 }}>
+            <div className="logo-cycle__nav">
+                <button type="button" className="logo-cycle__arrow" aria-label="Previous colourway" onClick={() => go(cur - 1)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                </button>
                 {seq.map((_, k) => (
-                    <button key={k} type="button" aria-label={"Colorway " + (k + 1)} aria-pressed={k === c % seq.length} onClick={() => setC(k)}
-                        style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", cursor: "pointer" }}>
-                        <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: k === c % seq.length ? "#1a1814" : "#d6d3cd" }} />
+                    <button key={k} type="button" className="logo-cycle__dot" aria-label={"Colourway " + (k + 1)} aria-pressed={k === cur} onClick={() => go(k)}>
+                        <span aria-hidden="true" style={{ background: k === cur ? "#1a1814" : "#d6d3cd" }} />
                     </button>
                 ))}
+                <button type="button" className="logo-cycle__arrow" aria-label="Next colourway" onClick={() => go(cur + 1)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </button>
             </div>
         </div>
     )
