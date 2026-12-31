@@ -46,7 +46,7 @@ export default function TwinPaths() {
                 label="Board Game Design"
                 title="Twin Paths of Fate"
                 intro={"A strategy board game based on Shan Hai Jing, the old Chinese book of mythical creatures, made by a team of five for a course at UTM.\n\nThere was a lot going on: two paths, combat, events, HP and Qi. Our job was to keep all that depth and still let first-timers figure it out. Six playtests later, they could."}
-                info={[["My role", "Visual Design\nUX Research"], ["Team", "5 designers\nCCT419, UTM"], ["Timeline", "4 weeks\n6 playtests"], ["Methods", "Playtesting, surveys\nAffinity mapping", true]]}
+                info={[["My role", "Visual Designer\nUX Researcher"], ["Team", "5 designers\nCCT419, UTM"], ["Timeline", "4 weeks\n6 playtests"], ["Methods", "Playtesting, surveys\nAffinity mapping", true]]}
             />
 
             <div className="case-cover">
