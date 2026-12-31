@@ -177,7 +177,7 @@ export default function BookingMe() {
                         <PhoneTrio screens={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(screen)} label="OneBook app screens" ratio={[402, 874]} />
                     </div>
                 </div>
-                <Info items={[["My role", "UX Research\nUI Design\nPrototyping", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
+                <Info items={[["My role", "UX Researcher & Designer", true], ["Team", "Lillian Fan\nAisha Khan\nAman Singh"], ["Timeline", "Fall 2026"], ["Tools", "Figma\nMicrosoft Teams", true]]} />
                 <div className="bm-process" aria-label="How the work was split">
                     <p className="bm-process__legend"><span className="is-team">Team</span><span className="is-me">Me, independently</span></p>
                     <ol className="bm-process__list">
